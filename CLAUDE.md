@@ -68,3 +68,5 @@ two folders. Take the finished JD text as input, do not author it here.
 - Do not stop after one screenshot pass
 - Do not use `transition-all`
 - Do not use default Tailwind blue/indigo as primary color
+
+Pentru orice lucru legat de revamp-ul site-ului, citeste intai BRIEF-REPOZITIONARE.md si sursele din docs/surse/.
