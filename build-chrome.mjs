@@ -1,0 +1,108 @@
+// build-chrome.mjs — sincronizeaza partile comune ale site-ului.
+//
+// Rulare: node build-chrome.mjs
+//
+// In fiecare pagina .html din radacina, continutul dintre marcaje
+//   <!-- zp:head -->…<!-- /zp:head -->       <- partials/head-common.html
+//   <!-- zp:nav -->…<!-- /zp:nav -->         <- partials/nav.html
+//   <!-- zp:footer -->…<!-- /zp:footer -->   <- partials/footer.html
+//   <!-- zp:form -->…<!-- /zp:form -->       <- partials/form-angajare.html
+//   <!-- zp:faq-schema -->…<!-- /zp:faq-schema -->  <- generat din FAQ-ul vizibil
+// e inlocuit. Paginile fara marcaje nu sunt atinse.
+//
+// Scriptul nu rescrie texte. Raporteaza doar raspunsurile FAQ care ies din 40–60 de cuvinte.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+
+// ID-ul formularului Formspree pentru "Vreau să angajez". Gol = formularul nu trimite.
+const FORMSPREE_ID = '';
+
+const BLOCKS = {
+  head: 'partials/head-common.html',
+  nav: 'partials/nav.html',
+  footer: 'partials/footer.html',
+  form: 'partials/form-angajare.html',
+};
+
+const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\s+$/, '');
+
+function partial(name, file) {
+  let html = read(BLOCKS[name]);
+  if (name === 'nav') {
+    // Marcheaza pagina curenta in meniu (desktop + mobil)
+    html = html.split(`href="/${file}"`).join(`href="/${file}" aria-current="page"`);
+  }
+  if (name === 'form') {
+    html = html
+      .replace('data-formspree-id=""', `data-formspree-id="${FORMSPREE_ID}"`)
+      .replace('action="https://formspree.io/f/"', `action="https://formspree.io/f/${FORMSPREE_ID}"`);
+  }
+  return html;
+}
+
+const decode = (s) => s
+  .replace(/<[^>]+>/g, '')
+  .replace(/&nbsp;/g, ' ')
+  .replace(/&amp;/g, '&')
+  .replace(/&lt;/g, '<')
+  .replace(/&gt;/g, '>')
+  .replace(/&quot;/g, '"')
+  .replace(/\s+/g, ' ')
+  .trim();
+
+function faqSchema(html, file, warnings) {
+  const items = [];
+  const re = /<details class="zp-faq__item"[^>]*>\s*<summary class="zp-faq__q"[^>]*>\s*<span>([\s\S]*?)<\/span>[\s\S]*?<\/summary>\s*<div class="zp-faq__a"[^>]*>([\s\S]*?)<\/div>\s*<\/details>/g;
+  let m;
+  while ((m = re.exec(html))) {
+    const q = decode(m[1]);
+    const a = decode(m[2]);
+    const words = a.split(' ').filter(Boolean).length;
+    if (words < 40 || words > 60) warnings.push(`${file}: răspuns de ${words} cuvinte — „${q}”`);
+    items.push({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } });
+  }
+  if (!items.length) return null;
+  const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items };
+  return `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>`;
+}
+
+const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'));
+const warnings = [];
+let touched = 0;
+
+for (const file of pages) {
+  const full = path.join(ROOT, file);
+  const before = fs.readFileSync(full, 'utf8');
+  if (!before.includes('<!-- zp:')) continue;
+
+  let html = before;
+  for (const name of Object.keys(BLOCKS)) {
+    const re = new RegExp(`(<!-- zp:${name} -->)[\\s\\S]*?(<!-- /zp:${name} -->)`, 'g');
+    html = html.replace(re, (_, open, close) => `${open}\n${partial(name, file)}\n${close}`);
+  }
+
+  if (html.includes('<!-- zp:faq-schema -->')) {
+    const ld = faqSchema(html, file, warnings);
+    html = html.replace(
+      /(<!-- zp:faq-schema -->)[\s\S]*?(<!-- \/zp:faq-schema -->)/,
+      (_, open, close) => `${open}\n${ld ?? ''}\n${close}`,
+    );
+  }
+
+  if (html !== before) {
+    fs.writeFileSync(full, html);
+    touched++;
+    console.log(`actualizat: ${file}`);
+  }
+}
+
+console.log(`${touched} pagini actualizate.`);
+if (!FORMSPREE_ID) console.log('Atenție: FORMSPREE_ID e gol — formularul „Vreau să angajez” nu trimite.');
+if (warnings.length) {
+  console.log('\nRăspunsuri FAQ în afara intervalului 40–60 de cuvinte (doar raport, textul nu se schimbă):');
+  for (const w of warnings) console.log('  - ' + w);
+}

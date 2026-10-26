@@ -1,0 +1,42 @@
+<dialog class="zp zp-dialog" id="vreau-sa-angajez" aria-labelledby="zp-form-title" data-zp-dialog>
+  <div class="zp-dialog__inner">
+    <div class="zp-dialog__head">
+      <h2 class="zp-h3" id="zp-form-title">Vreau să angajez</h2>
+      <button class="zp-dialog__close" type="button" aria-label="Închide" data-zp-close-form>×</button>
+    </div>
+
+    <!-- ID-ul Formspree se completeaza in data-formspree-id (de ex. "abcdwxyz").
+         Cat timp e gol, formularul nu trimite nimic si afiseaza mesajul de eroare. -->
+    <form class="zp-form" method="POST" action="https://formspree.io/f/" data-formspree-id="" data-zp-form novalidate>
+      <input type="hidden" name="_subject" value="Vreau să angajez - Zebra People">
+      <div class="zp-hp" aria-hidden="true">
+        <label for="zp-gotcha">Nu completa acest câmp</label>
+        <input type="text" id="zp-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="zp-field">
+        <label for="zp-nume">Nume</label>
+        <input type="text" id="zp-nume" name="Nume" autocomplete="name" required>
+      </div>
+      <div class="zp-field">
+        <label for="zp-rol">Rolul căutat</label>
+        <input type="text" id="zp-rol" name="Rolul căutat" required>
+      </div>
+      <div class="zp-field">
+        <label for="zp-companie">Numele companiei</label>
+        <input type="text" id="zp-companie" name="Numele companiei" autocomplete="organization" required>
+      </div>
+      <div class="zp-field">
+        <label for="zp-email">Adresa de email</label>
+        <input type="email" id="zp-email" name="email" autocomplete="email" required>
+      </div>
+
+      <p class="zp-form__note">Folosim aceste date doar pentru a-ți răspunde la solicitare. Detalii în <a class="zp-link" href="/politica.html">Politica de confidențialitate</a>.</p>
+
+      <button class="zp-btn zp-btn--primary zp-form__submit" type="submit" data-zp-submit>Trimite</button>
+      <p class="zp-form__status zp-form__status--error" role="alert" hidden data-zp-error>Mesajul nu a putut fi trimis. Încearcă din nou sau scrie-ne la <a class="zp-link" href="mailto:office@zebramarket.ro">office@zebramarket.ro</a>.</p>
+    </form>
+
+    <p class="zp-form__status zp-form__status--ok" role="status" hidden data-zp-ok>Mulțumim! Am primit solicitarea și revenim cu pașii următori.</p>
+  </div>
+</dialog>
