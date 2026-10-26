@@ -7,6 +7,7 @@
 //   <!-- zp:nav -->…<!-- /zp:nav -->         <- partials/nav.html
 //   <!-- zp:footer -->…<!-- /zp:footer -->   <- partials/footer.html
 //   <!-- zp:form -->…<!-- /zp:form -->       <- partials/form-angajare.html
+//   <!-- zp:framework -->…<!-- /zp:framework --> <- partials/framework.html
 //   <!-- zp:faq-schema -->…<!-- /zp:faq-schema -->  <- generat din FAQ-ul vizibil
 // e inlocuit. Paginile fara marcaje nu sunt atinse.
 //
@@ -26,6 +27,7 @@ const BLOCKS = {
   nav: 'partials/nav.html',
   footer: 'partials/footer.html',
   form: 'partials/form-angajare.html',
+  framework: 'partials/framework.html', // cele 4 carduri „Cum lucrăm – Zebra Framework” (textul de pe homepage)
 };
 
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\s+$/, '');

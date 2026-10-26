@@ -562,3 +562,138 @@ body.zp {
 @media (prefers-reduced-motion: reduce) {
   .zp *, .zp *::before, .zp *::after { animation: none !important; transition: none !important; }
 }
+
+/* ==========================================================================
+   Pagini de servicii
+   ========================================================================== */
+
+/* Hero de pagina: H1 + subtitlu + paragrafe + CTA */
+.zp-hero__sub {
+  margin-top: var(--space-5);
+  max-width: 34ch;
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  line-height: 1.3;
+  letter-spacing: var(--tracking-snug);
+  color: var(--color-text);
+}
+.zp-hero__body { margin-top: var(--space-5); display: grid; gap: var(--space-4); max-width: var(--measure); }
+.zp-hero__body p { color: var(--color-text-muted); font-size: var(--fs-lead); line-height: 1.65; }
+.zp-hero--page .zp-hero__title { max-width: 18ch; }
+
+/* Afirmatie evidentiata (separata de paragraf) */
+.zp-callout {
+  max-width: var(--measure);
+  padding: var(--space-4) var(--space-5);
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-surface);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-h4);
+  line-height: 1.45;
+  color: var(--color-text);
+}
+.zp-hero__body .zp-callout { margin-top: var(--space-3); color: var(--color-text); font-size: var(--fs-h4); line-height: 1.45; }
+
+/* Paragraf de legatura dupa o grila de carduri */
+.zp-note { margin-top: var(--space-6); max-width: var(--measure); color: var(--color-text-muted); font-size: var(--fs-lead); line-height: 1.65; }
+.zp-note + .zp-note { margin-top: var(--space-4); }
+.zp-note--strong { color: var(--color-text); font-weight: var(--fw-medium); }
+
+/* Exemplu in card (italic, separat de text) */
+.zp-card__example {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: var(--hairline) solid var(--color-divider);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+/* Lista de roluri intr-un card */
+.zp-rolelist { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.zp-rolelist li {
+  position: relative;
+  padding-left: var(--space-4);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+.zp-rolelist li::before {
+  content: ""; position: absolute; left: 0; top: 0.6em;
+  width: 6px; height: 6px; border-radius: var(--radius-pill);
+  background: var(--color-accent);
+}
+
+/* Tabel "Colaborare si costuri" */
+.zp-table-wrap { margin-top: var(--space-2); }
+.zp-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--color-surface);
+  border: var(--hairline) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-elevated);
+  font-size: var(--fs-body);
+}
+.zp-table th, .zp-table td { text-align: left; vertical-align: top; padding: var(--space-5); line-height: 1.6; }
+.zp-table thead td { background: var(--color-surface-tint); border-bottom: var(--hairline) solid var(--color-border); }
+.zp-table thead th {
+  font-family: var(--font-display); font-size: var(--fs-h4); font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-snug);
+  background: var(--color-surface-tint);
+  border-bottom: var(--hairline) solid var(--color-border);
+}
+.zp-table tbody th {
+  font-family: var(--font-display); font-weight: var(--fw-bold); color: var(--color-text);
+  width: 24%;
+}
+.zp-table tbody td { color: var(--color-text-muted); }
+.zp-table tbody tr + tr > * { border-top: var(--hairline) solid var(--color-divider); }
+.zp-table td + td, .zp-table th + td, .zp-table thead th + th { border-left: var(--hairline) solid var(--color-divider); }
+
+@media (max-width: 719px) {
+  .zp-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .zp-table, .zp-table tbody, .zp-table tr, .zp-table th, .zp-table td { display: block; width: auto; }
+  .zp-table tbody tr + tr > * { border-top: 0; }
+  .zp-table tbody tr + tr { border-top: var(--hairline) solid var(--color-border); }
+  .zp-table tbody th { width: auto; background: var(--color-surface-tint); padding: var(--space-4) var(--space-5); }
+  .zp-table td { padding: var(--space-3) var(--space-5); border-left: 0 !important; }
+  .zp-table td:last-child { padding-bottom: var(--space-5); }
+  .zp-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-display); font-size: var(--fs-xs); font-weight: var(--fw-bold);
+    letter-spacing: var(--tracking-label); text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: var(--space-1);
+  }
+}
+
+.zp-after-table { margin-top: var(--space-6); display: grid; gap: var(--space-5); justify-items: start; }
+.zp-after-table p { color: var(--color-text-muted); font-size: var(--fs-lead); max-width: var(--measure); }
+
+/* Text simplu de sectiune */
+.zp-text { display: grid; gap: var(--space-4); max-width: var(--measure); }
+.zp-text p { color: var(--color-text-muted); font-size: var(--fs-lead); line-height: 1.65; }
+
+/* Rand "Vezi și" */
+.zp-seealso {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5);
+  padding: var(--space-5) 0;
+  border-top: var(--hairline) solid var(--color-divider);
+  border-bottom: var(--hairline) solid var(--color-divider);
+  font-size: var(--fs-sm);
+}
+.zp-seealso__label { font-family: var(--font-display); font-weight: var(--fw-bold); color: var(--color-text); }
+.zp-seealso ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+.zp-seealso a { color: var(--color-text-muted); text-decoration: underline; text-decoration-color: var(--color-border-strong); text-underline-offset: 4px; }
+.zp-seealso a:hover { color: var(--color-accent); text-decoration-color: currentColor; }
+.zp-seealso a:active { color: var(--color-accent-press); }
+.zp-seealso a:focus-visible { outline: var(--focus-ring); outline-offset: 2px; border-radius: 2px; }
+
+.zp-seealso + .zp-cta { margin-top: var(--space-8); }
