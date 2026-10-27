@@ -776,3 +776,17 @@ body.zp {
 
 .zp-subgrid { margin-top: var(--space-5); }
 .zp-card--resource .zp-card__title { margin-bottom: 0; }
+
+/* Eticheta „În curând” (pasi fara pagina inca) — discreta, fara aspect de link */
+.zp-soon {
+  display: inline-block;
+  margin-top: var(--space-2);
+  padding: 2px var(--space-2);
+  border: var(--hairline) solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+}
