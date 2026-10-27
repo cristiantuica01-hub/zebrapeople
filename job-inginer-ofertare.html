@@ -105,55 +105,72 @@
     @media (max-width: 768px) { .job-split { grid-template-columns: 1fr; } .job-list-panel { display: none; } .job-list-mobile { display: block; } .footer-grid { grid-template-columns: 1fr !important; } .job-detail-block { padding: 24px; } .job-form-block { padding: 24px; } }
     @media (max-width: 540px) { .form-row-2 { grid-template-columns: 1fr !important; } }
   </style>
+  <!-- zp:assets -->
+<!-- Doar CSS + JS comun, pentru paginile vechi (joburi, politica, termeni) care isi incarca singure fonturile -->
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/site.js" defer></script>
+<!-- /zp:assets -->
 </head>
 <body>
 
-<nav id="navbar">
-  <div class="navbar-inner">
-    <div class="navbar-left">
-      <a href="index.html"><img src="brand_assets/Zebra%20Dark.svg" alt="Zebra People" style="height:64px;width:auto;" /></a>
-    </div>
-    <div class="navbar-center hidden md:flex" style="gap:28px;">
-      <a href="index.html#ce-facem" class="nav-link">Cum Lucrăm</a>
-      <a href="index.html#servicii" class="nav-link">Soluții</a>
-      <a href="index.html#industrii" class="nav-link">Angajează</a>
-      <a href="index.html#joburi-active" class="nav-link" style="color:#E321D7;">Joburi Active</a>
-      <a href="https://diviziamedicala.ro" target="_blank" rel="noopener" class="nav-link" style="display:inline-flex;align-items:center;gap:5px;">
-        <span style="display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border:1px solid rgba(227,33,215,0.45);border-radius:2px;font-size:8px;line-height:1;flex-shrink:0;">↗</span>
-        Divizia Medicală
-        <span style="font-size:9px;font-weight:700;letter-spacing:0.05em;padding:1px 5px;border-radius:3px;background:rgba(227,33,215,0.12);color:#E321D7;border:1px solid rgba(227,33,215,0.3);">NEW</span>
-      </a>
-    </div>
-    <div class="navbar-right hidden md:flex">
-      <a href="mailto:office@zebramarket.ro" class="btn-nav-cta">Contactează-ne</a>
-      <div class="lang-nav-inner"><span class="lang-top-btn active">RO</span></div>
-    </div>
-    <button id="menu-toggle" class="md:hidden flex flex-col gap-[5px] p-2 cursor-pointer" style="margin-left:auto;" aria-label="Meniu">
-      <span class="block w-6 h-0.5 bg-gray-800 rounded transition-all duration-200" id="bar1"></span>
-      <span class="block w-6 h-0.5 bg-gray-800 rounded transition-all duration-200" id="bar2"></span>
-      <span class="block w-4 h-0.5 bg-gray-800 rounded transition-all duration-200" id="bar3"></span>
+<!-- zp:nav -->
+<a class="zp-skip" href="#continut">Sari la conținut</a>
+<header class="zp zp-nav" data-zp-nav>
+  <div class="zp-container zp-nav__inner">
+    <a class="zp-nav__logo" href="/" aria-label="Zebra People, pagina principală">
+      <img src="/brand_assets/Zebra%20Dark.svg" alt="Zebra People" width="132" height="44">
+    </a>
+
+    <nav class="zp-nav__menu" aria-label="Meniu principal">
+      <ul class="zp-nav__list">
+        <li class="zp-nav__sub-wrap">
+          <button class="zp-nav__toggle-sub" type="button" aria-expanded="false" aria-controls="zp-sub-servicii" data-zp-sub-toggle>
+            Servicii <span class="zp-nav__caret" aria-hidden="true">▾</span>
+          </button>
+          <ul class="zp-nav__sub" id="zp-sub-servicii" data-zp-sub>
+            <li><a href="/recrutare-sales.html">Sales &amp; business development</a></li>
+            <li><a href="/recrutare-finance.html">Financiar &amp; contabilitate</a></li>
+            <li><a href="/executive-search.html">Executive Search</a></li>
+            <li><a href="/consultanta-recrutare.html">Consultanță în recrutare</a></li>
+          </ul>
+        </li>
+        <li><a class="zp-nav__link" href="/#metoda-noastra">Cum lucrăm</a></li>
+        <li><a class="zp-nav__link" href="/#despre">Despre</a></li>
+        <li><a class="zp-nav__link" href="/#joburi-active">Joburi</a></li>
+        <li><a class="zp-nav__link" href="/resurse.html">Resurse</a></li>
+      </ul>
+    </nav>
+
+    <button class="zp-btn zp-btn--primary zp-btn--sm zp-nav__cta" type="button" data-zp-open-form>Vreau să angajez</button>
+
+    <button class="zp-nav__burger" type="button" aria-expanded="false" aria-controls="zp-mobile" aria-label="Deschide meniul" data-zp-burger>
+      <span class="zp-nav__burger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
   </div>
-</nav>
 
-<div id="mobile-menu">
-  <div class="flex flex-col gap-5">
-    <a href="index.html#ce-facem" class="nav-link mobile-close" style="font-size:16px;">Cum Lucrăm</a>
-    <a href="index.html#servicii" class="nav-link mobile-close" style="font-size:16px;">Soluții</a>
-    <a href="index.html#industrii" class="nav-link mobile-close" style="font-size:16px;">Angajează</a>
-    <a href="index.html#joburi-active" class="nav-link mobile-close" style="font-size:16px;color:#E321D7;">Joburi Active</a>
-    <a href="https://diviziamedicala.ro" target="_blank" rel="noopener" class="nav-link mobile-close" style="font-size:16px;display:inline-flex;align-items:center;gap:6px;">
-      <span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border:1px solid rgba(227,33,215,0.45);border-radius:2px;font-size:9px;line-height:1;flex-shrink:0;">↗</span>
-      Divizia Medicală
-      <span style="font-size:9px;font-weight:700;letter-spacing:0.05em;padding:1px 5px;border-radius:3px;background:rgba(227,33,215,0.12);color:#E321D7;border:1px solid rgba(227,33,215,0.3);">NEW</span>
-    </a>
-    <div style="border-top:1px solid #F0E6EF;padding-top:20px;">
-      <a href="mailto:office@zebramarket.ro" class="btn-nav-cta mobile-close" style="width:100%;justify-content:center;">Contactează-ne</a>
-    </div>
-  </div>
-</div>
+  <nav class="zp-mobile" id="zp-mobile" aria-label="Meniu mobil" hidden data-zp-mobile>
+    <ul class="zp-mobile__list">
+      <li>
+        <span class="zp-mobile__group-label">Servicii</span>
+        <ul class="zp-mobile__sub">
+          <li><a href="/recrutare-sales.html">Sales &amp; business development</a></li>
+          <li><a href="/recrutare-finance.html">Financiar &amp; contabilitate</a></li>
+          <li><a href="/executive-search.html">Executive Search</a></li>
+          <li><a href="/consultanta-recrutare.html">Consultanță în recrutare</a></li>
+        </ul>
+      </li>
+      <li><a href="/#metoda-noastra">Cum lucrăm</a></li>
+      <li><a href="/#despre">Despre</a></li>
+      <li><a href="/#joburi-active">Joburi</a></li>
+      <li><a href="/resurse.html">Resurse</a></li>
+      <li><button class="zp-btn zp-btn--primary zp-mobile__cta" type="button" data-zp-open-form>Vreau să angajez</button></li>
+    </ul>
+  </nav>
+</header>
+<!-- /zp:nav -->
 
-<main style="padding-top:96px;padding-bottom:80px;">
+<main style="padding-top:40px;padding-bottom:80px;">
   <div style="max-width:1280px;margin:0 auto;padding:0 24px;">
     <div class="job-split">
 
@@ -327,71 +344,105 @@
   </div>
 </main>
 
-<footer style="border-top:1px solid #F4ECF3;padding:64px 24px 40px;">
-  <div style="max-width:1280px;margin:0 auto;">
-    <div class="footer-grid">
-      <div>
-        <img src="brand_assets/Zebra%20Dark.svg" alt="Zebra People" style="height:28px;width:auto;margin-bottom:18px;opacity:0.85;">
-        <p style="color:#A1A1AA;font-size:14px;line-height:1.75;max-width:260px;margin-bottom:20px;">Behind every great business<br>is a good recruiter.</p>
-        <a href="https://www.linkedin.com/company/zebra-people-hr/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;color:#A1A1AA;font-size:13px;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#E321D7'" onmouseout="this.style.color='#A1A1AA'">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="1.5"/></svg>
-          LinkedIn
+<!-- zp:footer -->
+<footer class="zp zp-footer">
+  <div class="zp-container">
+    <div class="zp-footer__grid">
+      <div class="zp-footer__brand">
+        <a class="zp-nav__logo" href="/" aria-label="Zebra People, pagina principală">
+          <img src="/brand_assets/Zebra%20Dark.svg" alt="Zebra People" width="144" height="48" loading="lazy">
         </a>
+        <p class="zp-footer__tagline">Specialistul tău pentru recrutarea rolurilor de Sales &amp; Finance în România.</p>
       </div>
-      <div>
-        <h4 class="font-display" style="font-size:13px;font-weight:700;color:#71717A;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:18px;">Servicii</h4>
-        <ul style="display:flex;flex-direction:column;gap:10px;list-style:none;">
-          <li><a href="index.html#servicii" style="color:#A1A1AA;font-size:14px;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#E321D7'" onmouseout="this.style.color='#A1A1AA'">Success Fee</a></li>
-          <li><a href="index.html#servicii" style="color:#A1A1AA;font-size:14px;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#E321D7'" onmouseout="this.style.color='#A1A1AA'">Abonament Recrutare</a></li>
-          <li><a href="https://diviziamedicala.ro" style="color:#A1A1AA;font-size:14px;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#E321D7'" onmouseout="this.style.color='#A1A1AA'">Divizia Medicală</a></li>
+
+      <nav aria-label="Servicii">
+        <p class="zp-footer__title">Servicii</p>
+        <ul class="zp-footer__list">
+          <li><a href="/recrutare-sales.html">Sales &amp; business development</a></li>
+          <li><a href="/recrutare-finance.html">Financiar &amp; contabilitate</a></li>
+          <li><a href="/executive-search.html">Executive Search</a></li>
+          <li><a href="/consultanta-recrutare.html">Consultanță în recrutare</a></li>
         </ul>
-      </div>
-      <div>
-        <h4 class="font-display" style="font-size:13px;font-weight:700;color:#71717A;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:18px;">Companie</h4>
-        <ul style="display:flex;flex-direction:column;gap:10px;list-style:none;">
-          <li><a href="index.html#industrii" style="color:#A1A1AA;font-size:14px;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#E321D7'" onmouseout="this.style.color='#A1A1AA'">Industrii</a></li>
-          <li><a href="index.html#contact" style="color:#A1A1AA;font-size:14px;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#E321D7'" onmouseout="this.style.color='#A1A1AA'">Contact</a></li>
+      </nav>
+
+      <nav aria-label="Companie">
+        <p class="zp-footer__title">Companie</p>
+        <ul class="zp-footer__list">
+          <li><a href="/#metoda-noastra">Cum lucrăm</a></li>
+          <li><a href="/#despre">Despre</a></li>
+          <li><a href="/#joburi-active">Joburi</a></li>
+          <li><a href="/resurse.html">Resurse</a></li>
         </ul>
-      </div>
+      </nav>
+
       <div>
-        <h4 class="font-display" style="font-size:13px;font-weight:700;color:#71717A;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:18px;">Joburi</h4>
-        <ul style="display:flex;flex-direction:column;gap:10px;list-style:none;">
-          <li><a href="index.html#joburi-active" style="color:#A1A1AA;font-size:14px;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#E321D7'" onmouseout="this.style.color='#A1A1AA'">Joburi Active</a></li>
+        <p class="zp-footer__title">Contact</p>
+        <ul class="zp-footer__list">
+          <li><a href="mailto:office@zebramarket.ro">office@zebramarket.ro</a></li>
+          <li><address class="zp-footer__address">Global City, Șoseaua București Nord 10, București</address></li>
+          <li><a href="https://www.linkedin.com/company/zebra-people-hr/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://diviziamedicala.ro" target="_blank" rel="noopener">Divizia Medicală ↗</a></li>
         </ul>
       </div>
     </div>
-    <div style="border-top:1px solid #F4ECF3;padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
-      <p style="color:#A1A1AA;font-size:13px;">© 2024 Zebra People. Toate drepturile rezervate.</p>
-      <div style="display:flex;gap:20px;">
-        <a href="#" style="color:#A1A1AA;font-size:13px;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#666'" onmouseout="this.style.color='#A1A1AA'">Politică de Confidențialitate</a>
-        <a href="#" style="color:#A1A1AA;font-size:13px;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#666'" onmouseout="this.style.color='#A1A1AA'">Termeni și Condiții</a>
+
+    <div class="zp-footer__bottom">
+      <p>© 2026 Zebra People</p>
+      <div class="zp-footer__legal">
+        <a href="/politica.html">Politică de confidențialitate</a>
+        <a href="/termeni.html">Termeni și condiții</a>
       </div>
     </div>
   </div>
 </footer>
+<!-- /zp:footer -->
+
+<!-- zp:form -->
+<dialog class="zp zp-dialog" id="vreau-sa-angajez" aria-labelledby="zp-form-title" data-zp-dialog>
+  <div class="zp-dialog__inner">
+    <div class="zp-dialog__head">
+      <h2 class="zp-h3" id="zp-form-title">Vreau să angajez</h2>
+      <button class="zp-dialog__close" type="button" aria-label="Închide" data-zp-close-form>×</button>
+    </div>
+
+    <!-- ID-ul Formspree se completeaza in data-formspree-id (de ex. "abcdwxyz").
+         Cat timp e gol, formularul nu trimite nimic si afiseaza mesajul de eroare. -->
+    <form class="zp-form" method="POST" action="https://formspree.io/f/" data-formspree-id="" data-zp-form novalidate>
+      <input type="hidden" name="_subject" value="Vreau să angajez - Zebra People">
+      <div class="zp-hp" aria-hidden="true">
+        <label for="zp-gotcha">Nu completa acest câmp</label>
+        <input type="text" id="zp-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="zp-field">
+        <label for="zp-nume">Nume</label>
+        <input type="text" id="zp-nume" name="Nume" autocomplete="name" required>
+      </div>
+      <div class="zp-field">
+        <label for="zp-rol">Rolul căutat</label>
+        <input type="text" id="zp-rol" name="Rolul căutat" required>
+      </div>
+      <div class="zp-field">
+        <label for="zp-companie">Numele companiei</label>
+        <input type="text" id="zp-companie" name="Numele companiei" autocomplete="organization" required>
+      </div>
+      <div class="zp-field">
+        <label for="zp-email">Adresa de email</label>
+        <input type="email" id="zp-email" name="email" autocomplete="email" required>
+      </div>
+
+      <p class="zp-form__note">Folosim aceste date doar pentru a-ți răspunde la solicitare. Detalii în <a class="zp-link" href="/politica.html">Politica de confidențialitate</a>.</p>
+
+      <button class="zp-btn zp-btn--primary zp-form__submit" type="submit" data-zp-submit>Trimite</button>
+      <p class="zp-form__status zp-form__status--error" role="alert" hidden data-zp-error>Mesajul nu a putut fi trimis. Încearcă din nou sau scrie-ne la <a class="zp-link" href="mailto:office@zebramarket.ro">office@zebramarket.ro</a>.</p>
+    </form>
+
+    <p class="zp-form__status zp-form__status--ok" role="status" hidden data-zp-ok>Mulțumim! Am primit solicitarea și revenim cu pașii următori.</p>
+  </div>
+</dialog>
+<!-- /zp:form -->
 
 <script>
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
-  const toggle = document.getElementById('menu-toggle');
-  const menu = document.getElementById('mobile-menu');
-  let open = false;
-  toggle.addEventListener('click', () => {
-    open = !open; menu.classList.toggle('open', open);
-    document.getElementById('bar3').style.width = open ? '24px' : '16px';
-    document.getElementById('bar1').style.transform = open ? 'translateY(6px) rotate(45deg)' : '';
-    document.getElementById('bar2').style.opacity = open ? '0' : '1';
-    document.getElementById('bar3').style.transform = open ? 'translateY(-6px) rotate(-45deg)' : '';
-  });
-  document.querySelectorAll('.mobile-close').forEach(el => {
-    el.addEventListener('click', () => {
-      open = false; menu.classList.remove('open');
-      document.getElementById('bar1').style.transform = '';
-      document.getElementById('bar2').style.opacity = '1';
-      document.getElementById('bar3').style.transform = '';
-      document.getElementById('bar3').style.width = '16px';
-    });
-  });
   const mjToggle = document.getElementById('mobile-jobs-toggle');
   const mjList = document.getElementById('mobile-jobs-list');
   const mjArrow = document.getElementById('mobile-jobs-arrow');

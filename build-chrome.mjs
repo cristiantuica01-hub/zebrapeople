@@ -4,6 +4,7 @@
 //
 // In fiecare pagina .html din radacina, continutul dintre marcaje
 //   <!-- zp:head -->…<!-- /zp:head -->       <- partials/head-common.html
+//   <!-- zp:assets -->…<!-- /zp:assets -->   <- partials/head-assets.html (pagini vechi)
 //   <!-- zp:nav -->…<!-- /zp:nav -->         <- partials/nav.html
 //   <!-- zp:footer -->…<!-- /zp:footer -->   <- partials/footer.html
 //   <!-- zp:form -->…<!-- /zp:form -->       <- partials/form-angajare.html
@@ -24,6 +25,7 @@ const FORMSPREE_ID = '';
 
 const BLOCKS = {
   head: 'partials/head-common.html',
+  assets: 'partials/head-assets.html', // doar CSS + JS, pe paginile vechi
   nav: 'partials/nav.html',
   footer: 'partials/footer.html',
   form: 'partials/form-angajare.html',

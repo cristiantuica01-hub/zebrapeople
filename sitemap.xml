@@ -2,9 +2,25 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.zebrapeople.ro/</loc>
-    <lastmod>2026-08-10</lastmod>
+    <lastmod>2026-10-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.zebrapeople.ro/recrutare-sales.html</loc>
+    <lastmod>2026-10-27</lastmod>
+  </url>
+  <url>
+    <loc>https://www.zebrapeople.ro/recrutare-finance.html</loc>
+    <lastmod>2026-10-27</lastmod>
+  </url>
+  <url>
+    <loc>https://www.zebrapeople.ro/executive-search.html</loc>
+    <lastmod>2026-10-27</lastmod>
+  </url>
+  <url>
+    <loc>https://www.zebrapeople.ro/resurse.html</loc>
+    <lastmod>2026-10-27</lastmod>
   </url>
   <url>
     <loc>https://www.zebrapeople.ro/en.html</loc>
