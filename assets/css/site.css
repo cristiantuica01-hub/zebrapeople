@@ -1896,3 +1896,198 @@ body.zp {
 @media (min-width: 960px) {
   .zp-res-cand { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-7); }
 }
+
+/* ==========================================================================
+   Recrutare pe success fee — hero pe doua coloane
+   ========================================================================== */
+/* Panou roz deschis, rotunjit ca pe Solutii; inaltimea ramane ~500px pe desktop. Text 55% in stanga, tinta din fotografie
+   in dreapta 45%. Titlu scurt (44-48px), eticheta discreta deasupra, descriere 18-20px; padding interior 48-56px. */
+.zp-sf-hero { padding: var(--space-6) 0 var(--space-7); }
+.zp-sf-hero__panel {
+  display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  min-height: clamp(30rem, 26rem + 4vw, 33.75rem);
+  overflow: hidden; border-radius: 24px; background: #FAF3FB;
+}
+.zp-sf-hero__content {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  padding: clamp(3rem, 2.5rem + 1vw, 3.5rem);
+}
+.zp-sf-hero__title {
+  font-family: var(--font-display); font-size: clamp(2.25rem, 1.9rem + 1.2vw, 3rem); font-weight: var(--fw-black);
+  line-height: 1.05; letter-spacing: var(--tracking-tight); color: var(--color-text); text-wrap: balance;
+}
+/* 22px sub titlu, 30px pana la buton */
+.zp-sf-hero__text {
+  max-width: 52ch; margin-top: 1.375rem;
+  font-size: 1.125rem; line-height: 1.6; color: var(--color-text-body); text-wrap: pretty;
+}
+.zp-sf-hero .zp-btn { margin-top: 1.875rem; }
+/* Split: textul pe fondul deschis din stanga, fotografia doar in coloana din dreapta, lipita de margini. Imaginea e lata
+   (2:1), asa ca o decupam spre dreapta, ca tinta sa ramana in centrul coloanei. */
+.zp-sf-hero__media { margin: 0; position: relative; }
+.zp-sf-hero__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 95% 50%; }
+@media (max-width: 899px) {
+  .zp-sf-hero__panel { grid-template-columns: 1fr; min-height: 0; }
+  .zp-sf-hero__content { padding: var(--space-7) var(--space-5) var(--space-6); }
+  .zp-sf-hero__media { aspect-ratio: 16 / 9; }
+  .zp-sf-hero__media img { object-position: 80% 55%; }
+}
+
+/* ==========================================================================
+   Randuri numerotate — "Cand te putem ajuta" pe Success fee
+   ========================================================================== */
+/* Trei randuri orizontale, separate prin linii fine (ca .zp-rows): numar mare / titlu / explicatie. Fara carduri si fara
+   fotografii, ca sectiunea sa se parcurga dintr-o privire. Pe mobil numarul sta deasupra titlului. */
+.zp-numrows { list-style: none; margin: 0; padding: 0; border-top: var(--hairline) solid var(--color-border-neutral); }
+.zp-numrow {
+  display: grid; gap: var(--space-2);
+  padding: var(--space-6) 0;
+  border-bottom: var(--hairline) solid var(--color-border-neutral);
+}
+.zp-numrow__num {
+  font-family: var(--font-display); font-weight: var(--fw-black);
+  font-size: clamp(2.75rem, 2.2rem + 2vw, 4rem); line-height: 0.9; letter-spacing: var(--tracking-tight);
+  color: var(--color-accent); font-variant-numeric: tabular-nums;
+}
+.zp-numrow__title {
+  margin-top: var(--space-2);
+  font-size: var(--fs-h3); font-weight: var(--fw-bold); line-height: 1.25; letter-spacing: var(--tracking-snug);
+  color: var(--color-text); text-wrap: balance;
+}
+.zp-numrow__text { max-width: var(--measure); color: var(--color-text-muted); text-wrap: pretty; }
+@media (min-width: 820px) {
+  /* coloana fixa pentru numar, apoi titlu ~40% si explicatie ~60%; cele trei coloane centrate vertical */
+  .zp-numrow { grid-template-columns: 3.5rem minmax(0, 4fr) minmax(0, 6fr); column-gap: var(--space-7); align-items: center; }
+  .zp-numrow__title { margin-top: 0; }
+}
+
+/* ==========================================================================
+   Panouri editoriale pe arii — "Pentru ce roluri recrutam" pe Success fee
+   ========================================================================== */
+/* Doua panouri, fara card alb: fotografie mare (3:2), apoi titlul cu sageata si aria acoperita, aliniate la stanga.
+   Tot panoul e link. Fara umbre sau gradiente (design system). */
+.zp-areas { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-7) var(--space-6); }
+@media (min-width: 720px) { .zp-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.zp-area {
+  display: flex; flex-direction: column; height: 100%;
+  text-decoration: none; color: inherit; border-radius: var(--radius-lg);
+  -webkit-tap-highlight-color: transparent;
+}
+.zp-area__media { display: block; overflow: hidden; aspect-ratio: 3 / 2; border-radius: var(--radius-lg); background: var(--color-bg-neutral); }
+.zp-area__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
+.zp-area__body { margin-top: var(--space-5); }
+.zp-area__head { display: flex; align-items: baseline; gap: var(--space-2); }
+.zp-area__title {
+  font-family: var(--font-display); font-size: var(--fs-h3); font-weight: var(--fw-bold);
+  line-height: 1.2; letter-spacing: var(--tracking-snug); color: var(--color-text); text-wrap: balance;
+}
+.zp-area__arrow {
+  flex: none; display: inline-block;
+  font-family: var(--font-display); font-size: 1.375rem; font-weight: var(--fw-bold); line-height: 1; color: var(--color-accent-press);
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+.zp-area__text { margin-top: var(--space-2); max-width: 48ch; color: var(--color-text-muted); text-wrap: pretty; }
+.zp-area:hover .zp-area__media img { transform: scale(1.04); }
+.zp-area:hover .zp-area__arrow { transform: translate(3px, -3px); color: var(--color-accent-hover); }
+.zp-area:active .zp-area__media img { transform: scale(1.02); }
+.zp-area:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+@media (prefers-reduced-motion: reduce) { .zp-area__media img { transition: none; } }
+
+/* ==========================================================================
+   Traseul Zebra Framework — "Cum lucram" pe Success fee
+   ========================================================================== */
+/* Sase puncte numerotate unite de o linie fina. Desktop: orizontal, fiecare etapa centrata in coloana ei, linia trece prin
+   centrul punctelor (de la centrul primei coloane la centrul ultimei). Mobil: vertical, punctele in stanga. Doar etapele,
+   fara descrieri. */
+.zp-track {
+  --dot: 2.75rem;
+  position: relative; list-style: none; margin: 0; padding: 0;
+  display: grid; gap: var(--space-5);
+}
+.zp-track::before {
+  content: ""; position: absolute; z-index: 0;
+  left: calc(var(--dot) / 2 - 1px); top: calc(var(--dot) / 2); bottom: calc(var(--dot) / 2);
+  width: 1.5px; background: color-mix(in srgb, var(--color-accent) 32%, var(--color-surface));
+}
+.zp-track__step { position: relative; z-index: 1; display: grid; grid-template-columns: var(--dot) minmax(0, 1fr); align-items: center; column-gap: var(--space-4); }
+.zp-track__dot {
+  display: grid; place-items: center; width: var(--dot); height: var(--dot);
+  border: 2px solid var(--color-accent); border-radius: 50%; background: var(--color-surface);
+  font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.0625rem; line-height: 1;
+  color: var(--color-accent-press); font-variant-numeric: tabular-nums;
+}
+.zp-track__label {
+  font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.0625rem;
+  line-height: 1.3; letter-spacing: var(--tracking-snug); color: var(--color-text);
+}
+@media (min-width: 900px) {
+  .zp-track { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin-top: var(--space-6); }
+  .zp-track::before { left: calc(100% / 12); right: calc(100% / 12); top: calc(var(--dot) / 2 - 0.75px); bottom: auto; width: auto; height: 1.5px; }
+  .zp-track { --dot: 3rem; } /* 48px */
+  /* align-content: start — etapele cu eticheta pe un rand raman cu punctul pe linie, nu coboara */
+  .zp-track__step { grid-template-columns: none; align-content: start; justify-items: center; row-gap: 0.625rem; padding: 0 var(--space-2); text-align: center; }
+  .zp-track__dot { font-size: 1.125rem; }
+  .zp-track__label { font-size: 1.125rem; }
+  .zp-track__label { max-width: 12ch; text-wrap: balance; }
+}
+
+/* ==========================================================================
+   CTA intermediar discret (Success fee, inainte de FAQ)
+   ========================================================================== */
+/* Panou roz foarte deschis (ca hero-ul), fara umbre: titlu 28-32px si o fraza in stanga, butonul magenta in dreapta pe
+   desktop; pe mobil butonul trece dedesubt. Padding moderat — nu concureaza cu bannerul antracit de la final. */
+.zp-inline-cta {
+  display: grid; gap: var(--space-5); justify-items: start;
+  padding: var(--space-6) var(--space-5);
+  border-radius: 24px; background: #FAF3FB;
+}
+.zp-inline-cta__title {
+  font-family: var(--font-display); font-size: clamp(1.75rem, 1.6rem + 0.5vw, 2rem); font-weight: var(--fw-bold);
+  line-height: 1.15; letter-spacing: var(--tracking-tight); color: var(--color-text); text-wrap: balance;
+}
+.zp-inline-cta__text { margin-top: var(--space-3); max-width: 56ch; color: var(--color-text-muted); text-wrap: pretty; }
+@media (min-width: 820px) {
+  .zp-inline-cta { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-7); padding: var(--space-7) var(--space-8); }
+}
+/* Sectiunea metodologiei: ~18% mai putin spatiu vertical decat o sectiune obisnuita */
+.zp-method { padding-block: calc(var(--space-section) * 0.82); }
+/* Antetul metodologiei pe toata latimea: subtitlul lung (~200 caractere) iese pe doua randuri egale pe desktop,
+   nu pe trei randuri inghesuite in 760px cu gol in dreapta */
+.zp-method .zp-section__head { max-width: none; }
+.zp-method .zp-lead { max-width: 68rem; text-wrap: balance; }
+
+/* ==========================================================================
+   FAQ Success fee — tipografie uniformizata (doar pe aceasta pagina)
+   ========================================================================== */
+/* Desktop: titlu ~42px, intrebari 22px semibold, raspunsuri 19px regular cu line-height 1.6.
+   Magenta DOAR pentru intrebarea deschisa: la hover textul ramane negru, iar indicatorul de hover trece pe iconita
+   (fond mai intens). Inainte, hover-ul colora textul, asa ca o intrebare inchisa ramanea magenta sub cursor. */
+.zp-sf-faq .zp-h2 { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem); }
+.zp-sf-faq .zp-faq__q {
+  padding: 1.375rem 0;
+  font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem); font-weight: var(--fw-semibold); line-height: 1.35;
+}
+.zp-sf-faq .zp-faq__q:hover,
+.zp-sf-faq .zp-faq__q:active { color: var(--color-text); }
+.zp-sf-faq .zp-faq__item[open] > .zp-faq__q { color: var(--color-accent-press); }
+.zp-sf-faq .zp-faq__q:hover .zp-faq__icon { background: color-mix(in srgb, var(--color-accent) 22%, var(--color-surface)); }
+.zp-sf-faq .zp-faq__q:active .zp-faq__icon { transform: scale(0.94); }
+.zp-sf-faq .zp-faq__icon { transition: transform var(--duration-base) var(--ease-spring); }
+/* Raspunsul ocupa toata latimea randului, pana in dreptul iconitei (32px + spatiu), ca sa se alinieze cu intrebarea si
+   liniile; limita de 900px il oprea la ~3/4 din latime si marginea dreapta parea taiata la intamplare */
+.zp-sf-faq .zp-faq__a {
+  max-width: none; padding: 0 calc(32px + var(--space-6)) 1.625rem 0; text-wrap: pretty;
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.1875rem); font-weight: 400; line-height: 1.6;
+}
+@media (max-width: 599px) { .zp-sf-faq .zp-faq__a { padding-right: 0; } }
+/* Link secundar sub subtitlu: 15-16px, greutate medie, magenta, sageata discreta; fara fundal sau chenar */
+.zp-method__more {
+  display: inline-flex; align-items: center; gap: 0.375rem; margin-top: var(--space-3);
+  font-family: var(--font-display); font-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem); font-weight: var(--fw-medium);
+  line-height: 1.4; color: var(--color-accent-press); text-decoration: none; border-radius: var(--radius-sm);
+}
+.zp-method__more-icon { display: inline-block; transition: transform var(--duration-base) var(--ease-spring); }
+.zp-method__more:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.zp-method__more:hover .zp-method__more-icon { transform: translateX(3px); }
+.zp-method__more:active .zp-method__more-icon { transform: translateX(1px); }
+.zp-method__more:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
