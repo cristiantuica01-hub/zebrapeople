@@ -2034,18 +2034,20 @@ body.zp {
 /* ==========================================================================
    CTA intermediar discret (Success fee, inainte de FAQ)
    ========================================================================== */
-/* Panou roz foarte deschis (ca hero-ul), fara umbre: titlu 28-32px si o fraza in stanga, butonul magenta in dreapta pe
-   desktop; pe mobil butonul trece dedesubt. Padding moderat — nu concureaza cu bannerul antracit de la final. */
+/* Panou antracit, ca bannerul CTA de la final (cerut de Cristian, ca sa nu urmeze direct dupa panoul roz al
+   evaluarii): titlu 28-32px si o fraza in stanga, butonul magenta in dreapta pe desktop; pe mobil butonul trece
+   dedesubt. Fara umbre. */
 .zp-inline-cta {
   display: grid; gap: var(--space-5); justify-items: start;
   padding: var(--space-6) var(--space-5);
-  border-radius: 24px; background: #FAF3FB;
+  border-radius: 24px; background: var(--color-surface-dark);
 }
 .zp-inline-cta__title {
   font-family: var(--font-display); font-size: clamp(1.75rem, 1.6rem + 0.5vw, 2rem); font-weight: var(--fw-bold);
-  line-height: 1.15; letter-spacing: var(--tracking-tight); color: var(--color-text); text-wrap: balance;
+  line-height: 1.15; letter-spacing: var(--tracking-tight); color: var(--color-on-dark); text-wrap: balance;
 }
-.zp-inline-cta__text { margin-top: var(--space-3); max-width: 56ch; color: var(--color-text-muted); text-wrap: pretty; }
+.zp-inline-cta__text { margin-top: var(--space-3); max-width: 56ch; color: var(--color-on-dark-muted); text-wrap: pretty; }
+.zp-inline-cta .zp-btn:focus-visible { outline-color: var(--color-on-dark); }
 @media (min-width: 820px) {
   .zp-inline-cta { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-7); padding: var(--space-7) var(--space-8); }
 }
@@ -2093,25 +2095,31 @@ body.zp {
 .zp-method__more:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
 
 /* ==========================================================================
-   „Mai mult decat un CV” — evaluarea candidatilor (Success fee)
+   „Cerem dovezi, nu doar declaratii” — evaluarea candidatilor (Success fee)
    ========================================================================== */
-/* Sectiune compacta pe alb: fotografie editoriala (4:5, colturi rotunjite) in stanga, text scurt in dreapta, centrat
-   vertical. Fara fisa detaliata — aceea merge in Resurse. Pe mobil textul vine inaintea fotografiei. */
-.zp-eval-sec__grid { display: grid; gap: var(--space-6); }
-.zp-eval-sec__media { margin: 0; overflow: hidden; border-radius: var(--radius-lg); background: var(--color-bg-neutral); aspect-ratio: 4 / 3; }
-/* Fotografia e lata (4:3); pe desktop o decupam 4:5 centrat pe persoana si documente (~62% pe orizontala) */
-.zp-eval-sec__media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
-.zp-eval-sec__body { order: -1; }
-.zp-eval-sec__body .zp-kicker { margin-bottom: var(--space-3); }
-.zp-eval-sec__text { margin-top: var(--space-4); max-width: 46ch; font-size: var(--fs-lead); line-height: 1.6; color: var(--color-text-muted); text-wrap: pretty; }
-.zp-eval-list { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; gap: var(--space-3); }
-.zp-eval-list li {
-  display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); column-gap: var(--space-3); align-items: center;
-  font-family: var(--font-display); font-weight: var(--fw-semibold); line-height: 1.4; color: var(--color-text);
+/* Un singur panou roz pal (ca hero-ul), colturi 24px, fara umbre: textul in stanga, centrat vertical; fotografia in
+   dreapta, incadrata cu acelasi padding si colturi rotunjite. Mai scurta decat metodologia. Pe mobil: text, apoi foto. */
+.zp-eval-panel { display: grid; gap: var(--space-5); padding: var(--space-5); border-radius: 24px; background: #FAF3FB; }
+.zp-eval-panel__body { padding: var(--space-3) var(--space-2) 0; }
+.zp-eval-panel__kicker { margin-bottom: var(--space-3); }
+.zp-eval-panel__title {
+  font-family: var(--font-display); font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem); font-weight: var(--fw-bold);
+  line-height: 1.12; letter-spacing: var(--tracking-tight); color: var(--color-text); text-wrap: balance;
 }
-.zp-eval-list__icon { width: 1.25rem; height: 1.25rem; color: var(--color-accent-press); }
+.zp-eval-panel__text { margin-top: var(--space-4); max-width: 34rem; font-size: 1.125rem; line-height: 1.6; color: var(--color-text-body); text-wrap: pretty; }
+.zp-eval-panel__media { margin: 0; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--radius-lg); background: var(--color-bg-neutral); }
+.zp-eval-panel__media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
 @media (min-width: 860px) {
-  .zp-eval-sec__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--space-8); align-items: center; }
-  .zp-eval-sec__media { aspect-ratio: 4 / 5; max-width: 460px; }
-  .zp-eval-sec__body { order: 0; }
+  /* coloana de text putin mai lata, ca afirmatia sa incapa pe doua randuri */
+  .zp-eval-panel { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); column-gap: var(--space-6); align-items: center; padding: var(--space-4); }
+  /* textul porneste de sus (eticheta si titlul aliniate cu marginea de sus a fotografiei), nu centrat vertical */
+  .zp-eval-panel { align-items: stretch; }
+  .zp-eval-panel__body { align-self: start; padding: var(--space-6) 0 var(--space-6) var(--space-7); }
+  .zp-eval-panel__media { aspect-ratio: auto; height: 100%; min-height: 24rem; }
 }
+/* Trei intrebari cu bife sub descriere: bifa magenta, numele bold, intrebarea dedesubt */
+.zp-eval-checks { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; gap: var(--space-4); }
+.zp-eval-checks li { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); column-gap: var(--space-3); align-items: start; }
+.zp-eval-checks__icon { width: 1.25rem; height: 1.25rem; margin-top: 0.125rem; color: var(--color-accent-press); }
+.zp-eval-checks__name { font-family: var(--font-display); font-weight: var(--fw-bold); line-height: 1.4; color: var(--color-text); }
+.zp-eval-checks__q { margin-top: 0.125rem; font-size: 0.9375rem; line-height: 1.5; color: var(--color-text-muted); }
