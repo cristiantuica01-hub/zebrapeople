@@ -157,7 +157,7 @@
           </button>
           <div class="zp-nav__panel" id="zp-sub-solutii" data-zp-sub>
             <ul class="zp-nav__sub">
-              <li><a class="zp-nav__item" href="/recrutare-success-fee.html"><span class="zp-nav__item-title">Success fee</span><span class="zp-nav__item-desc">Pentru una sau câteva poziții de ocupat.</span></a></li>
+              <li><a class="zp-nav__item" href="/recrutare-success-fee.html"><span class="zp-nav__item-title">Success fee</span><span class="zp-nav__item-desc">Pentru o poziție specifică de ocupat.</span></a></li>
               <li><a class="zp-nav__item" href="/fractional-recruiting.html"><span class="zp-nav__item-title">Fractional Recruiting</span><span class="zp-nav__item-desc">Capacitate de recrutare integrată în echipa ta, printr-un parteneriat lunar.</span></a></li>
               <li><a class="zp-nav__item" href="/consultanta-recrutare.html"><span class="zp-nav__item-title">Consultanță în recrutare</span><span class="zp-nav__item-desc">Procese mai clare, mai puțină muncă manuală și o echipă mai bine pregătită.</span></a></li>
             </ul>
@@ -207,7 +207,7 @@
           Soluții <span class="zp-nav__caret" aria-hidden="true">▾</span>
         </button>
         <ul class="zp-mobile__sub" id="zp-m-solutii" hidden>
-          <li><a class="zp-mobile__item" href="/recrutare-success-fee.html"><span class="zp-nav__item-title">Success fee</span><span class="zp-nav__item-desc">Pentru una sau câteva poziții de ocupat.</span></a></li>
+          <li><a class="zp-mobile__item" href="/recrutare-success-fee.html"><span class="zp-nav__item-title">Success fee</span><span class="zp-nav__item-desc">Pentru o poziție specifică de ocupat.</span></a></li>
           <li><a class="zp-mobile__item" href="/fractional-recruiting.html"><span class="zp-nav__item-title">Fractional Recruiting</span><span class="zp-nav__item-desc">Capacitate de recrutare integrată în echipa ta, printr-un parteneriat lunar.</span></a></li>
           <li><a class="zp-mobile__item" href="/consultanta-recrutare.html"><span class="zp-nav__item-title">Consultanță în recrutare</span><span class="zp-nav__item-desc">Procese mai clare, mai puțină muncă manuală și o echipă mai bine pregătită.</span></a></li>
           <li><a class="zp-mobile__all" href="/solutii.html">Vezi toate soluțiile <span aria-hidden="true">→</span></a></li>
@@ -280,8 +280,8 @@
     </div>
   </section>
 
-  <!-- Specializarile (imediat dupa „Joburi active”): titlul de brand; trei carduri (fotografie 4:3, titlu cu sageata;
-       tot cardul e link); dedesubt, un bloc centrat pe o singura axa: titlu, text, doua cifre si clientii. -->
+  <!-- Specializarile (imediat dupa „Joburi active”): titlul de brand si trei carduri (fotografie 4:3, titlu cu sageata;
+       tot cardul e link). -->
   <section class="zp-section zp-home-specs" id="specializari" aria-labelledby="specializari-title">
     <div class="zp-container">
       <div class="zp-home-specs__head">
@@ -307,8 +307,15 @@
           </a>
         </li>
       </ul>
+    </div>
+  </section>
+
+  <!-- Construim echipe: sectiune separata (fundal gri), ca specializarile de deasupra sa respire; bloc centrat:
+       titlu, text, doua cifre si clientii -->
+  <section class="zp-home-proof zp-section--neutral" aria-labelledby="proof-title">
+    <div class="zp-container">
       <div class="zp-home-specs__proof">
-        <h3 class="zp-proof__title">Construim echipe comerciale și financiare</h3>
+        <h2 class="zp-proof__title" id="proof-title">Construim echipe comerciale și financiare</h2>
         <p class="zp-proof__text">Zebra People este o agenție de recrutare pentru specialiști, manageri și directori din echipele de vânzări, dezvoltare de afaceri, finanțe și contabilitate. Ajutăm echipele interne de HR și Talent Acquisition să definească mai clar rolurile, să evalueze candidații după criterii comune și să automatizeze sarcinile repetitive.</p>
         <dl class="zp-stats">
           <div class="zp-stats__item"><dt class="zp-stats__value">6+</dt><dd class="zp-stats__label">ani în recrutare</dd></div>
@@ -439,104 +446,39 @@
     </div>
   </section>
 
-  <!-- Cum putem colabora: intro scurt + trei panouri albe. Antetul (nume, ajutorul oferit, „+” in dreapta) se deschide la
-       click oriunde pe el; inauntru: ce preluam, ce primesti, apoi linkul catre pagina serviciului. Se pot deschide mai
-       multe, si din tastatura; comportamentul e in site.js. -->
-  <section class="zp-section zp-section--neutral" id="solutii" aria-labelledby="solutii-title">
+  <!-- Solutii: acelasi banner ca pe pagina Solutii (titlu + buton peste fotografia cu cuburi), apoi subtitlul centrat
+       si cele trei carduri in stilul paginii Solutii (eticheta, titlu, text, link; tot cardul e clicabil).
+       Detaliile fiecarui serviciu sunt pe paginile lor. -->
+  <section class="zp-section zp-section--neutral zp-home-sol" id="solutii" aria-labelledby="solutii-title">
     <div class="zp-container">
-      <div class="zp-offers__head">
-        <h2 class="zp-h2" id="solutii-title">Cum putem colabora</h2>
-        <p class="zp-offers__sub">Preluăm recrutările specializate, extindem capacitatea echipei tale sau îmbunătățim procesul intern de recrutare.</p>
-      </div>
-      <div class="zp-acc">
-        <div class="zp-acc__item" data-zp-collab>
-          <div class="zp-acc__head">
-            <div class="zp-acc__text">
-              <h3 class="zp-acc__title">Success fee</h3>
-              <p class="zp-acc__lead">Preluăm căutarea și selecția pentru rolurile pe care echipa ta nu are timpul sau expertiza necesară să le acopere.</p>
-            </div>
-            <button class="zp-acc__toggle" type="button" aria-expanded="false" aria-controls="colaborare-success-fee" data-zp-collab-toggle>
-              <span class="zp-visually-hidden">Ce preluăm și ce primești: Success fee</span>
-              <span class="zp-acc__icon" aria-hidden="true"></span>
-            </button>
-          </div>
-          <div class="zp-acc__body" id="colaborare-success-fee" hidden>
-            <div class="zp-acc__cols">
-              <div>
-                <h3 class="zp-acc__label">Ce preluăm</h3>
-                <p>Definim profilul împreună cu managerul, identificăm și abordăm candidații, evaluăm experiența relevantă și coordonăm interviurile și feedbackul.</p>
-              </div>
-              <div>
-                <h3 class="zp-acc__label">Ce primești</h3>
-                <ul class="zp-acc__list">
-                  <li>Criterii de selecție stabilite înainte de căutare.</li>
-                  <li>Candidați recomandați cu argumente, așteptări salariale și informații relevante pentru decizie.</li>
-                  <li>Actualizări despre progresul căutării și dificultățile întâlnite.</li>
-                </ul>
-              </div>
-            </div>
-            <a class="zp-link-arrow zp-acc__link" href="/recrutare-success-fee.html">Vezi serviciul de recrutare <span class="zp-link-arrow__icon" aria-hidden="true">→</span></a>
-          </div>
-        </div>
-        <div class="zp-acc__item" data-zp-collab>
-          <div class="zp-acc__head">
-            <div class="zp-acc__text">
-              <h3 class="zp-acc__title">Fractional Recruiting</h3>
-              <p class="zp-acc__lead">Lucrăm ca o extensie a echipei tale și gestionăm recrutările prioritare, fără angajarea unui recrutor intern cu normă întreagă.</p>
-            </div>
-            <button class="zp-acc__toggle" type="button" aria-expanded="false" aria-controls="colaborare-fractional" data-zp-collab-toggle>
-              <span class="zp-visually-hidden">Ce preluăm și ce primești: Fractional Recruiting</span>
-              <span class="zp-acc__icon" aria-hidden="true"></span>
-            </button>
-          </div>
-          <div class="zp-acc__body" id="colaborare-fractional" hidden>
-            <div class="zp-acc__cols">
-              <div>
-                <h3 class="zp-acc__label">Ce preluăm</h3>
-                <p>Stabilim prioritățile împreună cu tine și gestionăm rolurile și etapele de recrutare agreate. Lucrăm direct cu managerii implicați și urmărim progresul fiecărei recrutări.</p>
-              </div>
-              <div>
-                <h3 class="zp-acc__label">Ce primești</h3>
-                <ul class="zp-acc__list">
-                  <li>Capacitate de recrutare alocată, cu responsabilități clare.</li>
-                  <li>O evidență comună a candidaților, feedbackului și următorilor pași.</li>
-                  <li>Continuitate în identificarea și contactarea candidaților pentru rolurile recurente.</li>
-                </ul>
-              </div>
-            </div>
-            <a class="zp-link-arrow zp-acc__link" href="/fractional-recruiting.html">Vezi parteneriatul de recrutare <span class="zp-link-arrow__icon" aria-hidden="true">→</span></a>
-          </div>
-        </div>
-        <div class="zp-acc__item" data-zp-collab>
-          <div class="zp-acc__head">
-            <div class="zp-acc__text">
-              <h3 class="zp-acc__title">Consultanță în recrutare</h3>
-              <p class="zp-acc__lead">Organizăm procesul de selecție și reducem munca manuală prin instrumente și automatizări adaptate echipei.</p>
-            </div>
-            <button class="zp-acc__toggle" type="button" aria-expanded="false" aria-controls="colaborare-consultanta" data-zp-collab-toggle>
-              <span class="zp-visually-hidden">Ce preluăm și ce primești: Consultanță în recrutare</span>
-              <span class="zp-acc__icon" aria-hidden="true"></span>
-            </button>
-          </div>
-          <div class="zp-acc__body" id="colaborare-consultanta" hidden>
-            <div class="zp-acc__cols">
-              <div>
-                <h3 class="zp-acc__label">Ce preluăm</h3>
-                <p>Analizăm procesul existent și clarificăm responsabilitățile și criteriile de evaluare. Implementăm fluxurile agreate și pregătim echipa să le folosească.</p>
-              </div>
-              <div>
-                <h3 class="zp-acc__label">Ce poți primi, în funcție de proiect</h3>
-                <ul class="zp-acc__list">
-                  <li>Un proces documentat, cu etape, responsabilități și reguli de feedback.</li>
-                  <li>Fișe de rol, ghiduri de interviu și modele de evaluare.</li>
-                  <li>Automatizări pentru centralizarea aplicărilor, notițe, notificări și raportare.</li>
-                </ul>
-              </div>
-            </div>
-            <a class="zp-link-arrow zp-acc__link" href="/consultanta-recrutare.html">Vezi consultanța în recrutare <span class="zp-link-arrow__icon" aria-hidden="true">→</span></a>
-          </div>
+      <div class="zp-sol-hero__panel">
+        <img class="zp-sol-hero__img" src="/brand_assets/solutii-hero.jpg" srcset="/brand_assets/solutii-hero-900.jpg 900w, /brand_assets/solutii-hero.jpg 1774w" sizes="(min-width: 1200px) 1120px, 100vw" alt="" width="1774" height="887" loading="lazy">
+        <div class="zp-sol-hero__content">
+          <h2 class="zp-sol-hero__title" id="solutii-title">Soluții de recrutare și consultanță pentru compania ta</h2>
+          <a class="zp-btn zp-btn--primary" href="/contact.html">Hai să discutăm</a>
         </div>
       </div>
+      <p class="zp-home-sol__intro">Preluăm recrutările specializate, extindem capacitatea echipei tale sau îmbunătățim procesul intern de recrutare.</p>
+      <ul class="zp-sol-cards__list">
+        <li class="zp-sol-card">
+          <p class="zp-sol-card__label">Pentru angajări punctuale</p>
+          <h3 class="zp-sol-card__title">Success fee</h3>
+          <p class="zp-sol-card__text">Preluăm căutarea și selecția pentru rolurile pe care echipa ta nu are timpul sau expertiza necesară să le acopere.</p>
+          <a class="zp-sol-card__link" href="/recrutare-success-fee.html">Despre Success fee&nbsp;<span class="zp-sol-card__arrow" aria-hidden="true">→</span></a>
+        </li>
+        <li class="zp-sol-card">
+          <p class="zp-sol-card__label">Pentru nevoi recurente</p>
+          <h3 class="zp-sol-card__title">Fractional Recruiting</h3>
+          <p class="zp-sol-card__text">Lucrăm ca o extensie a echipei tale și gestionăm recrutările prioritare, fără angajarea unui recrutor intern cu normă întreagă.</p>
+          <a class="zp-sol-card__link" href="/fractional-recruiting.html">Despre Fractional Recruiting&nbsp;<span class="zp-sol-card__arrow" aria-hidden="true">→</span></a>
+        </li>
+        <li class="zp-sol-card">
+          <p class="zp-sol-card__label">Pentru echipe interne</p>
+          <h3 class="zp-sol-card__title">Consultanță în recrutare</h3>
+          <p class="zp-sol-card__text">Organizăm procesul de selecție și reducem munca manuală prin instrumente și automatizări adaptate echipei.</p>
+          <a class="zp-sol-card__link" href="/consultanta-recrutare.html">Despre consultanță&nbsp;<span class="zp-sol-card__arrow" aria-hidden="true">→</span></a>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -689,7 +631,7 @@
     <div class="zp-container">
       <div class="zp-cta">
         <h2 class="zp-h2" id="cta-title">Ce urmează pentru echipa ta?</h2>
-        <p class="zp-cta__text">Construiești o echipă, recrutezi pentru o poziție cheie sau vrei să îmbunătățești modul în care recrutezi?</p>
+        <p class="zp-cta__text">De la recrutarea unei poziții cheie la dezvoltarea echipei și îmbunătățirea proceselor interne, găsim împreună forma potrivită de colaborare.</p>
         <a class="zp-btn zp-btn--primary" href="/contact.html">Hai să discutăm</a>
       </div>
     </div>
