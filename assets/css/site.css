@@ -2091,3 +2091,27 @@ body.zp {
 .zp-method__more:hover .zp-method__more-icon { transform: translateX(3px); }
 .zp-method__more:active .zp-method__more-icon { transform: translateX(1px); }
 .zp-method__more:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+
+/* ==========================================================================
+   „Mai mult decat un CV” — evaluarea candidatilor (Success fee)
+   ========================================================================== */
+/* Sectiune compacta pe alb: fotografie editoriala (4:5, colturi rotunjite) in stanga, text scurt in dreapta, centrat
+   vertical. Fara fisa detaliata — aceea merge in Resurse. Pe mobil textul vine inaintea fotografiei. */
+.zp-eval-sec__grid { display: grid; gap: var(--space-6); }
+.zp-eval-sec__media { margin: 0; overflow: hidden; border-radius: var(--radius-lg); background: var(--color-bg-neutral); aspect-ratio: 4 / 3; }
+/* Fotografia e lata (4:3); pe desktop o decupam 4:5 centrat pe persoana si documente (~62% pe orizontala) */
+.zp-eval-sec__media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+.zp-eval-sec__body { order: -1; }
+.zp-eval-sec__body .zp-kicker { margin-bottom: var(--space-3); }
+.zp-eval-sec__text { margin-top: var(--space-4); max-width: 46ch; font-size: var(--fs-lead); line-height: 1.6; color: var(--color-text-muted); text-wrap: pretty; }
+.zp-eval-list { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; gap: var(--space-3); }
+.zp-eval-list li {
+  display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); column-gap: var(--space-3); align-items: center;
+  font-family: var(--font-display); font-weight: var(--fw-semibold); line-height: 1.4; color: var(--color-text);
+}
+.zp-eval-list__icon { width: 1.25rem; height: 1.25rem; color: var(--color-accent-press); }
+@media (min-width: 860px) {
+  .zp-eval-sec__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--space-8); align-items: center; }
+  .zp-eval-sec__media { aspect-ratio: 4 / 5; max-width: 460px; }
+  .zp-eval-sec__body { order: 0; }
+}
