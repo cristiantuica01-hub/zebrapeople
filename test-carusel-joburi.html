@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test: carusel joburi</title>
+  <!-- Pagina de test, nelistata: nu intra in sitemap si nu se indexeaza. Se sterge dupa ce decidem. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <style>
+    /* ---------- Bara de test (nu face parte din componenta) ---------- */
+    .zp-test-bar {
+      display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); align-items: center; justify-content: space-between;
+      padding: var(--space-3) var(--gutter); background: var(--color-surface-dark); color: var(--color-on-dark);
+      font-size: var(--fs-sm);
+    }
+    .zp-test-bar a { color: var(--color-on-dark); }
+    .zp-test-bar label { display: inline-flex; gap: var(--space-2); align-items: center; cursor: pointer; }
+
+    /* ---------- Caruselul ---------- */
+    .zp-carousel {
+      --card-w: clamp(15.5rem, 12rem + 9vw, 19rem);
+      --card-h: 19.5rem;
+      --cut: 1.75rem;             /* coltul taiat, dreapta sus */
+      --edge: 1.5px;              /* conturul cardului */
+      --ink: var(--color-text);
+      background: var(--color-bg-neutral);
+      padding: var(--space-section-tight) 0;
+      overflow: hidden;
+    }
+    /* Varianta cu grila de fundal, doar pentru comparatie (design systemul interzice texturile) */
+    .zp-carousel--grid {
+      background-color: #ECEBEC;
+      background-image:
+        linear-gradient(to right, rgba(26, 26, 26, 0.10) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(26, 26, 26, 0.10) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    @media (max-width: 639px) { .zp-carousel { --card-h: 16.5rem; } }
+    .zp-carousel__head { display: flex; justify-content: center; margin-bottom: var(--space-6); }
+    .zp-carousel__title {
+      display: inline-block; max-width: 100%; padding: var(--space-2) var(--space-5); text-align: center; text-wrap: balance;
+      background: var(--color-bg); border: var(--edge) solid var(--ink);
+      font-family: var(--font-display); font-weight: var(--fw-bold);
+      font-size: var(--fs-h3); letter-spacing: var(--tracking-snug); line-height: 1.25;
+    }
+    .zp-carousel__title em { font-style: normal; color: var(--color-accent-press); }
+
+    .zp-carousel__stage {
+      position: relative; height: calc(var(--card-h) + 4rem);
+      touch-action: pan-y; user-select: none;
+    }
+    .zp-carousel__stage:focus-visible { outline: var(--focus-ring); outline-offset: -4px; }
+    .zp-carousel__list { list-style: none; margin: 0; padding: 0; }
+
+    .zp-ccard {
+      position: absolute; left: 50%; top: 2rem;
+      width: var(--card-w); height: var(--card-h);
+      margin-left: calc(var(--card-w) / -2);
+      transform: translate3d(var(--x, 0), var(--y, 0), 0) rotate(var(--r, 0deg)) scale(var(--s, 1));
+      transition: transform 620ms var(--ease-spring), opacity 320ms var(--ease-out);
+      cursor: pointer;
+    }
+    .zp-ccard[data-hidden] { opacity: 0; pointer-events: none; }
+    @media (prefers-reduced-motion: reduce) { .zp-ccard { transition: opacity 200ms linear; } }
+
+    /* Conturul cu colt taiat: stratul exterior e cerneala, cel interior e fata cardului */
+    .zp-ccard__frame, .zp-ccard__face, .zp-ccard__fill {
+      position: absolute; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+    }
+    .zp-ccard__frame { inset: 0; background: var(--ink); }
+    .zp-ccard__face { inset: var(--edge); background: var(--color-bg); }
+    /* Umplerea magenta a cardului activ apare prin opacitate (fara tranzitii de culoare) */
+    .zp-ccard__fill { inset: var(--edge); background: var(--color-surface-accent); opacity: 0; transition: opacity 320ms var(--ease-out); }
+    .zp-ccard.is-active .zp-ccard__fill { opacity: 1; }
+
+    .zp-ccard__body {
+      position: relative; height: 100%;
+      display: flex; flex-direction: column;
+      padding: var(--space-5) var(--space-5) var(--space-3);
+    }
+    .zp-ccard__kicker {
+      font-size: var(--fs-xs); font-weight: var(--fw-semibold); letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--color-accent-press);
+    }
+    .zp-ccard__title {
+      margin-top: var(--space-2);
+      font-family: var(--font-display); font-weight: var(--fw-bold);
+      font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); line-height: 1.2; letter-spacing: var(--tracking-snug);
+      color: var(--ink);
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .zp-ccard__place { margin-top: var(--space-2); font-size: var(--fs-sm); color: var(--color-text-muted); }
+    .zp-ccard.is-active .zp-ccard__kicker,
+    .zp-ccard.is-active .zp-ccard__place { color: var(--color-on-dark-muted); }
+    .zp-ccard.is-active .zp-ccard__title { color: var(--color-on-dark); }
+
+    /* Bara de jos: gri pe cardurile din spate, alba si cu contur pe cel activ */
+    .zp-ccard__cta {
+      margin-top: auto;
+      display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+      min-height: 3.25rem; padding: 0 var(--space-4);
+      background: var(--color-bg-neutral); border: var(--edge) solid color-mix(in srgb, var(--ink) 35%, transparent);
+      font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-sm);
+      letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; color: var(--color-text-muted);
+    }
+    .zp-ccard.is-active .zp-ccard__cta { background: var(--color-bg); border-color: var(--ink); color: var(--ink); }
+    .zp-ccard__arrow { display: inline-block; font-size: 1.1rem; transition: transform var(--duration-base) var(--ease-spring); }
+    .zp-ccard.is-active .zp-ccard__cta:hover .zp-ccard__arrow { transform: translateX(4px); }
+    .zp-ccard.is-active .zp-ccard__cta:hover { color: var(--color-accent-press); }
+    .zp-ccard.is-active .zp-ccard__cta:active { transform: translateY(1px); }
+    .zp-ccard__cta:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+
+    /* Sagetile */
+    .zp-carousel__nav { display: flex; justify-content: center; gap: var(--space-4); margin-top: var(--space-5); }
+    .zp-carousel__btn {
+      display: grid; place-items: center; width: 3.25rem; height: 3.25rem;
+      border: 0; background: var(--ink); color: var(--color-on-dark); cursor: pointer;
+      transition: transform var(--duration-base) var(--ease-spring);
+    }
+    .zp-carousel__btn svg { width: 22px; height: 22px; }
+    .zp-carousel__btn:hover { background: var(--color-accent-press); }
+    .zp-carousel__btn:hover svg { transform: translateX(var(--nudge)); }
+    .zp-carousel__btn svg { transition: transform var(--duration-base) var(--ease-spring); }
+    .zp-carousel__btn--prev { --nudge: -3px; }
+    .zp-carousel__btn--next { --nudge: 3px; }
+    .zp-carousel__btn:active { transform: scale(0.94); }
+    .zp-carousel__btn:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
+
+    .zp-carousel__foot { display: flex; justify-content: center; margin-top: var(--space-5); }
+    .zp-carousel__count { font-size: var(--fs-sm); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+    .zp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  </style>
+</head>
+<body class="zp">
+
+<div class="zp-test-bar">
+  <span><strong>Pagină de test</strong> · caruselul „Joburi active” în stilul pozei „model”. Homepage-ul nu e modificat.</span>
+  <span>
+    <label><input type="checkbox" data-test-grid> Fundal cu grilă</label>
+    &nbsp;·&nbsp; <a href="/">Homepage actual</a>
+  </span>
+</div>
+
+<main>
+  <section class="zp-carousel" aria-labelledby="carousel-title" aria-roledescription="carusel" data-carousel>
+    <div class="zp-container zp-carousel__head">
+      <h2 class="zp-carousel__title" id="carousel-title"><em>Joburi active.</em> Roluri deschise acum.</h2>
+    </div>
+
+    <div class="zp-carousel__stage" tabindex="0" aria-label="Joburi active. Folosește săgețile stânga și dreapta." data-stage>
+      <ul class="zp-carousel__list" data-list></ul>
+    </div>
+
+    <div class="zp-carousel__nav">
+      <button class="zp-carousel__btn zp-carousel__btn--prev" type="button" aria-label="Jobul anterior" data-prev>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </button>
+      <button class="zp-carousel__btn zp-carousel__btn--next" type="button" aria-label="Jobul următor" data-next>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="zp-carousel__foot">
+      <p class="zp-carousel__count" aria-live="polite" data-count></p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var root = document.querySelector('[data-carousel]');
+  var list = root.querySelector('[data-list]');
+  var stage = root.querySelector('[data-stage]');
+  var count = root.querySelector('[data-count]');
+  var domains = { sales: 'Sales', finance: 'Finance', executive: 'Executive Search' };
+  /* Inclinari si decalaje mici, fixe per pozitie, ca teancul sa para asezat de mana */
+  var tilts = [-2.4, 1.9, -1.3, 2.6, -1.9, 1.3, -2.8, 2.1];
+  var drops = [10, -4, 14, 2, -6, 12, 4, -2];
+  var cards = [];
+  var active = 0;
+
+  document.querySelector('[data-test-grid]').addEventListener('change', function (e) {
+    root.classList.toggle('zp-carousel--grid', e.target.checked);
+  });
+
+  /* Aceeasi sursa ca banda de pe homepage: lista #joburi-active din index.html */
+  fetch('/').then(function (r) { return r.text(); }).then(function (html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    doc.querySelectorAll('#joburi-active [data-category]').forEach(function (li) {
+      var domain = domains[li.getAttribute('data-category')];
+      var link = li.querySelector('a'), title = li.querySelector('.zp-job__title'), meta = li.querySelector('.zp-job__meta');
+      if (!domain || !link || !title) return;
+      var parts = meta ? meta.textContent.split('·') : [];
+      cards.push({ domain: domain, href: link.getAttribute('href'), title: title.textContent.trim(),
+        place: parts.length ? parts[parts.length - 1].trim() : '' });
+    });
+    build();
+  });
+
+  function build() {
+    cards.forEach(function (c, i) {
+      var li = document.createElement('li');
+      li.className = 'zp-ccard';
+      li.setAttribute('aria-roledescription', 'card');
+      li.setAttribute('aria-label', (i + 1) + ' din ' + cards.length);
+      li.innerHTML =
+        '<span class="zp-ccard__frame" aria-hidden="true"></span><span class="zp-ccard__face" aria-hidden="true"></span><span class="zp-ccard__fill" aria-hidden="true"></span>' +
+        '<div class="zp-ccard__body">' +
+          '<p class="zp-ccard__kicker"></p><h3 class="zp-ccard__title"></h3><p class="zp-ccard__place"></p>' +
+          '<a class="zp-ccard__cta"><span>Vezi rolul</span><span class="zp-ccard__arrow" aria-hidden="true">→</span></a>' +
+        '</div>';
+      li.querySelector('.zp-ccard__kicker').textContent = c.domain;
+      li.querySelector('.zp-ccard__title').textContent = c.title;
+      li.querySelector('.zp-ccard__place').textContent = c.place || ' ';
+      var a = li.querySelector('a');
+      a.href = c.href;
+      a.setAttribute('aria-label', 'Vezi rolul: ' + c.title);
+      /* Un card din spate se aduce in fata la click; doar cel activ deschide rolul */
+      li.addEventListener('click', function (e) {
+        if (swiped) { e.preventDefault(); swiped = false; return; }
+        if (i !== active) { e.preventDefault(); go(i); }
+      });
+      list.appendChild(li);
+    });
+    layout();
+  }
+
+  function offset(i) {
+    var n = cards.length, d = i - active;
+    if (d > n / 2) d -= n;
+    if (d < -n / 2) d += n;
+    return d;
+  }
+
+  function layout() {
+    var w = list.children[0] ? list.children[0].offsetWidth : 300;
+    var narrow = window.innerWidth < 640;
+    var step = w * (narrow ? 0.86 : 0.84);
+    var reach = narrow ? 1 : 4;
+    Array.prototype.forEach.call(list.children, function (li, i) {
+      var d = offset(i), isActive = d === 0;
+      li.classList.toggle('is-active', isActive);
+      li.style.zIndex = 100 - Math.abs(d);
+      li.style.setProperty('--x', (d * step) + 'px');
+      li.style.setProperty('--y', (isActive ? -16 : drops[i % drops.length]) + 'px');
+      li.style.setProperty('--r', (isActive ? 0 : tilts[i % tilts.length]) + 'deg');
+      li.style.setProperty('--s', isActive ? 1.04 : 1);
+      li.toggleAttribute('data-hidden', Math.abs(d) > reach);
+      li.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+      li.querySelector('a').tabIndex = isActive ? 0 : -1;
+    });
+    var c = cards[active];
+    if (c) count.textContent = (active + 1) + ' / ' + cards.length + ' · ' + c.title;
+  }
+
+  function go(i) {
+    var n = cards.length;
+    if (!n) return;
+    active = (i + n) % n;
+    layout();
+  }
+
+  root.querySelector('[data-prev]').addEventListener('click', function () { go(active - 1); });
+  root.querySelector('[data-next]').addEventListener('click', function () { go(active + 1); });
+  stage.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); }
+  });
+
+  /* Glisare pe telefon / trackpad */
+  var startX = null, swiped = false;
+  stage.addEventListener('pointerdown', function (e) { startX = e.clientX; });
+  stage.addEventListener('pointerup', function (e) {
+    if (startX === null) return;
+    var dx = e.clientX - startX; startX = null;
+    if (Math.abs(dx) > 40) { swiped = true; go(active + (dx < 0 ? 1 : -1)); setTimeout(function () { swiped = false; }, 0); }
+  });
+  window.addEventListener('resize', layout);
+})();
+</script>
+</body>
+</html>
