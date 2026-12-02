@@ -132,20 +132,44 @@
     <nav class="zp-nav__menu" aria-label="Meniu principal">
       <ul class="zp-nav__list">
         <li class="zp-nav__sub-wrap">
-          <button class="zp-nav__toggle-sub" type="button" aria-expanded="false" aria-controls="zp-sub-servicii" data-zp-sub-toggle>
-            Servicii <span class="zp-nav__caret" aria-hidden="true">▾</span>
+          <button class="zp-nav__toggle-sub" type="button" aria-expanded="false" aria-controls="zp-sub-solutii" data-zp-sub-toggle>
+            Soluții <span class="zp-nav__caret" aria-hidden="true">▾</span>
           </button>
-          <ul class="zp-nav__sub" id="zp-sub-servicii" data-zp-sub>
-            <li><a href="/recrutare-sales.html" aria-current="page">Sales &amp; business development</a></li>
-            <li><a href="/recrutare-finance.html">Financiar &amp; contabilitate</a></li>
-            <li><a href="/executive-search.html">Executive Search</a></li>
-            <li><a href="/consultanta-recrutare.html">Consultanță în recrutare</a></li>
-          </ul>
+          <div class="zp-nav__panel" id="zp-sub-solutii" data-zp-sub>
+            <ul class="zp-nav__sub">
+              <li><a class="zp-nav__item" href="/recrutare-success-fee.html"><span class="zp-nav__item-title">Success fee</span><span class="zp-nav__item-desc">Pentru una sau câteva poziții de ocupat.</span></a></li>
+              <li><a class="zp-nav__item" href="/fractional-recruiting.html"><span class="zp-nav__item-title">Fractional Recruiting</span><span class="zp-nav__item-desc">Capacitate de recrutare integrată în echipa ta, printr-un parteneriat lunar.</span></a></li>
+              <li><a class="zp-nav__item" href="/consultanta-recrutare.html"><span class="zp-nav__item-title">Consultanță în recrutare</span><span class="zp-nav__item-desc">Procese mai clare, mai puțină muncă manuală și o echipă mai bine pregătită.</span></a></li>
+            </ul>
+            <a class="zp-nav__all" href="/solutii.html">Vezi toate soluțiile <span aria-hidden="true">→</span></a>
+          </div>
         </li>
-        <li><a class="zp-nav__link" href="/#metoda-noastra">Cum lucrăm</a></li>
+        <li class="zp-nav__sub-wrap">
+          <button class="zp-nav__toggle-sub" type="button" aria-expanded="false" aria-controls="zp-sub-expertiza" data-zp-sub-toggle>
+            Expertiză <span class="zp-nav__caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="zp-nav__panel" id="zp-sub-expertiza" data-zp-sub>
+            <ul class="zp-nav__sub">
+              <li><a class="zp-nav__item" href="/recrutare-sales.html" aria-current="page"><span class="zp-nav__item-title">Sales &amp; business development</span><span class="zp-nav__item-desc">Roluri comerciale, de la specialiști la directori.</span></a></li>
+              <li><a class="zp-nav__item" href="/recrutare-finance.html"><span class="zp-nav__item-title">Financiar &amp; contabilitate</span><span class="zp-nav__item-desc">Roluri de contabilitate, control și conducere financiară.</span></a></li>
+              <li><a class="zp-nav__item" href="/executive-search.html"><span class="zp-nav__item-title">Executive Search</span><span class="zp-nav__item-desc">Recrutare pentru poziții de conducere.</span></a></li>
+            </ul>
+          </div>
+        </li>
         <li><a class="zp-nav__link" href="/#despre">Despre</a></li>
+        <li class="zp-nav__sub-wrap">
+          <button class="zp-nav__toggle-sub" type="button" aria-expanded="false" aria-controls="zp-sub-resurse" data-zp-sub-toggle>
+            Resurse <span class="zp-nav__caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="zp-nav__panel" id="zp-sub-resurse" data-zp-sub>
+            <ul class="zp-nav__sub">
+              <li><a class="zp-nav__item" href="/resurse.html#pentru-angajatori"><span class="zp-nav__item-title">Pentru angajatori</span><span class="zp-nav__item-desc">Ghiduri și instrumente pentru procesul de recrutare.</span></a></li>
+              <li><a class="zp-nav__item" href="/resurse.html#pentru-candidati"><span class="zp-nav__item-title">Pentru candidați</span><span class="zp-nav__item-desc">Modele de CV și materiale pentru aplicare și interviuri.</span></a></li>
+            </ul>
+          </div>
+        </li>
         <li><a class="zp-nav__link" href="/#joburi-active">Joburi</a></li>
-        <li><a class="zp-nav__link" href="/resurse.html">Resurse</a></li>
+        <li><a class="zp-nav__link" href="/contact.html">Contact</a></li>
       </ul>
     </nav>
 
@@ -159,20 +183,42 @@
   <nav class="zp-mobile" id="zp-mobile" aria-label="Meniu mobil" hidden data-zp-mobile>
     <ul class="zp-mobile__list">
       <li>
-        <span class="zp-mobile__group-label">Servicii</span>
-        <ul class="zp-mobile__sub">
-          <li><a href="/recrutare-sales.html" aria-current="page">Sales &amp; business development</a></li>
-          <li><a href="/recrutare-finance.html">Financiar &amp; contabilitate</a></li>
-          <li><a href="/executive-search.html">Executive Search</a></li>
-          <li><a href="/consultanta-recrutare.html">Consultanță în recrutare</a></li>
+        <button class="zp-mobile__toggle" type="button" aria-expanded="false" aria-controls="zp-m-solutii" data-zp-acc>
+          Soluții <span class="zp-nav__caret" aria-hidden="true">▾</span>
+        </button>
+        <ul class="zp-mobile__sub" id="zp-m-solutii" hidden>
+          <li><a class="zp-mobile__item" href="/recrutare-success-fee.html"><span class="zp-nav__item-title">Success fee</span><span class="zp-nav__item-desc">Pentru una sau câteva poziții de ocupat.</span></a></li>
+          <li><a class="zp-mobile__item" href="/fractional-recruiting.html"><span class="zp-nav__item-title">Fractional Recruiting</span><span class="zp-nav__item-desc">Capacitate de recrutare integrată în echipa ta, printr-un parteneriat lunar.</span></a></li>
+          <li><a class="zp-mobile__item" href="/consultanta-recrutare.html"><span class="zp-nav__item-title">Consultanță în recrutare</span><span class="zp-nav__item-desc">Procese mai clare, mai puțină muncă manuală și o echipă mai bine pregătită.</span></a></li>
+          <li><a class="zp-mobile__all" href="/solutii.html">Vezi toate soluțiile <span aria-hidden="true">→</span></a></li>
         </ul>
       </li>
-      <li><a href="/#metoda-noastra">Cum lucrăm</a></li>
-      <li><a href="/#despre">Despre</a></li>
-      <li><a href="/#joburi-active">Joburi</a></li>
-      <li><a href="/resurse.html">Resurse</a></li>
-      <li><button class="zp-btn zp-btn--primary zp-mobile__cta" type="button" data-zp-open-form>Vreau să angajez</button></li>
+      <li>
+        <button class="zp-mobile__toggle" type="button" aria-expanded="false" aria-controls="zp-m-expertiza" data-zp-acc>
+          Expertiză <span class="zp-nav__caret" aria-hidden="true">▾</span>
+        </button>
+        <ul class="zp-mobile__sub" id="zp-m-expertiza" hidden>
+          <li><a class="zp-mobile__item" href="/recrutare-sales.html" aria-current="page"><span class="zp-nav__item-title">Sales &amp; business development</span><span class="zp-nav__item-desc">Roluri comerciale, de la specialiști la directori.</span></a></li>
+          <li><a class="zp-mobile__item" href="/recrutare-finance.html"><span class="zp-nav__item-title">Financiar &amp; contabilitate</span><span class="zp-nav__item-desc">Roluri de contabilitate, control și conducere financiară.</span></a></li>
+          <li><a class="zp-mobile__item" href="/executive-search.html"><span class="zp-nav__item-title">Executive Search</span><span class="zp-nav__item-desc">Recrutare pentru poziții de conducere.</span></a></li>
+        </ul>
+      </li>
+      <li><a class="zp-mobile__link" href="/#despre">Despre</a></li>
+      <li>
+        <button class="zp-mobile__toggle" type="button" aria-expanded="false" aria-controls="zp-m-resurse" data-zp-acc>
+          Resurse <span class="zp-nav__caret" aria-hidden="true">▾</span>
+        </button>
+        <ul class="zp-mobile__sub" id="zp-m-resurse" hidden>
+          <li><a class="zp-mobile__item" href="/resurse.html#pentru-angajatori"><span class="zp-nav__item-title">Pentru angajatori</span><span class="zp-nav__item-desc">Ghiduri și instrumente pentru procesul de recrutare.</span></a></li>
+          <li><a class="zp-mobile__item" href="/resurse.html#pentru-candidati"><span class="zp-nav__item-title">Pentru candidați</span><span class="zp-nav__item-desc">Modele de CV și materiale pentru aplicare și interviuri.</span></a></li>
+        </ul>
+      </li>
+      <li><a class="zp-mobile__link" href="/#joburi-active">Joburi</a></li>
+      <li><a class="zp-mobile__link" href="/contact.html">Contact</a></li>
     </ul>
+    <div class="zp-mobile__cta-bar">
+      <button class="zp-btn zp-btn--primary zp-mobile__cta" type="button" data-zp-open-form>Vreau să angajez</button>
+    </div>
   </nav>
 </header>
 <!-- /zp:nav -->
@@ -382,25 +428,25 @@
           <thead>
             <tr>
               <td></td>
-              <th scope="col">Proiect individual</th>
-              <th scope="col">Abonament de recrutare</th>
+              <th scope="col"><a class="zp-link" href="/recrutare-success-fee.html">Recrutare pe success fee</a></th>
+              <th scope="col"><a class="zp-link" href="/fractional-recruiting.html">Fractional Recruiting</a></th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <th scope="row">Potrivit când</th>
-              <td data-label="Proiect individual">Ai una sau câteva poziții de ocupat.</td>
-              <td data-label="Abonament de recrutare">Ai nevoi recurente de recrutare.</td>
+              <td data-label="Recrutare pe success fee">Ai una sau câteva poziții de ocupat.</td>
+              <td data-label="Fractional Recruiting">Ai nevoi recurente de recrutare.</td>
             </tr>
             <tr>
               <th scope="row">Ce primești</th>
-              <td data-label="Proiect individual">Căutare dedicată, evaluarea candidaților și coordonarea selecției.</td>
-              <td data-label="Abonament de recrutare">Suport continuu, cu priorități și raportare stabilite împreună.</td>
+              <td data-label="Recrutare pe success fee">Căutare dedicată, evaluarea candidaților și coordonarea selecției.</td>
+              <td data-label="Fractional Recruiting">Suport continuu, cu priorități și raportare stabilite împreună.</td>
             </tr>
             <tr>
               <th scope="row">Cum stabilim costul</th>
-              <td data-label="Proiect individual">În funcție de rol și implicarea necesară, cu condițiile de plată precizate în propunere.</td>
-              <td data-label="Abonament de recrutare">În funcție de volumul și responsabilitățile agreate pentru colaborare.</td>
+              <td data-label="Recrutare pe success fee">În funcție de rol și implicarea necesară, cu condițiile de plată precizate în propunere.</td>
+              <td data-label="Fractional Recruiting">În funcție de volumul și responsabilitățile agreate pentru colaborare.</td>
             </tr>
           </tbody>
         </table>
@@ -461,7 +507,7 @@
       <nav class="zp-seealso" aria-label="Vezi și">
         <span class="zp-seealso__label">Vezi și:</span>
         <ul>
-          <li><a href="/#metoda-noastra">Cum lucrăm</a></li>
+          <li><a href="/recrutare-success-fee.html#cum-lucram">Cum lucrăm</a></li>
           <li><a href="/recrutare-finance.html">Financiar &amp; contabilitate</a></li>
           <li><a href="/resurse.html">Resurse</a></li>
           <li><a href="/#joburi-active">Joburi</a></li>
@@ -485,26 +531,35 @@
         <a class="zp-nav__logo" href="/" aria-label="Zebra People, pagina principală">
           <img src="/brand_assets/Zebra%20Dark.svg" alt="Zebra People" width="144" height="48" loading="lazy">
         </a>
-        <p class="zp-footer__tagline">Specialistul tău pentru recrutarea rolurilor de Sales &amp; Finance în România.</p>
+        <p class="zp-footer__tagline">Specialistul tău pentru recrutarea rolurilor comerciale și financiare în România.</p>
       </div>
 
-      <nav aria-label="Servicii">
-        <p class="zp-footer__title">Servicii</p>
+      <nav aria-label="Soluții">
+        <p class="zp-footer__title">Soluții</p>
+        <ul class="zp-footer__list">
+          <li><a href="/recrutare-success-fee.html">Success fee</a></li>
+          <li><a href="/fractional-recruiting.html">Fractional Recruiting</a></li>
+          <li><a href="/consultanta-recrutare.html">Consultanță în recrutare</a></li>
+          <li><a href="/solutii.html">Toate soluțiile →</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Expertiză">
+        <p class="zp-footer__title">Expertiză</p>
         <ul class="zp-footer__list">
           <li><a href="/recrutare-sales.html">Sales &amp; business development</a></li>
           <li><a href="/recrutare-finance.html">Financiar &amp; contabilitate</a></li>
           <li><a href="/executive-search.html">Executive Search</a></li>
-          <li><a href="/consultanta-recrutare.html">Consultanță în recrutare</a></li>
         </ul>
       </nav>
 
       <nav aria-label="Companie">
         <p class="zp-footer__title">Companie</p>
         <ul class="zp-footer__list">
-          <li><a href="/#metoda-noastra">Cum lucrăm</a></li>
           <li><a href="/#despre">Despre</a></li>
           <li><a href="/#joburi-active">Joburi</a></li>
           <li><a href="/resurse.html">Resurse</a></li>
+          <li><a href="/contact.html">Contact</a></li>
         </ul>
       </nav>
 

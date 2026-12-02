@@ -502,6 +502,15 @@ Confirmat de Cristian (20 octombrie 2026): pe pagina RO titlurile pozitiilor sun
 
 Decis (20 octombrie 2026): modul de plata **se discuta individual** pentru fiecare mandat si nu se detaliaza pe site. Confidentialitatea are o sectiune scurta, cu textul aprobat de Cristian (principiul, fara procedura detaliata); detaliile se agreeaza pe fiecare mandat.
 
+## Pagina Consultanță în recrutare (aprobata de Cristian, 31 octombrie 2026)
+
+URL: /consultanta-recrutare (ramane). Se scoate noindex la publicare, intra in sitemap, schema Service + FAQPage.
+Title: Consultanță în recrutare | Zebra People
+Meta description: Consultanță în recrutare pentru echipele interne din România: procese clare, evaluare pe criterii, automatizări cu verificare umană și training în recrutare.
+Buton: acelasi ca pe tot site-ul, „Vreau să angajez", acelasi formular. Pe aceasta pagina, campul „Rolul căutat" se afiseaza ca „Ce vrei să îmbunătățești?" (camp ascuns sursa=consultanta).
+Decis: categoria 03 se numeste „Training în recrutare"; strict procesul de recrutare, fara coaching sau mentorat pentru conducerea echipelor de vanzari. Public: recruiteri, talent partneri, HR manageri si managerii care angajeaza, inclusiv din vanzari.
+Textul complet: in fisierul `docs/pagini/consultanta-recrutare.md` (sursa de adevar pentru pagina). Linkurile interne trimit la /recrutare-success-fee si /fractional-recruiting.
+
 ## Pagina Resurse (structura stabilita de Cristian, 22 octombrie 2026)
 
 Inspiratie: thomasleerecruitment.co.uk/resources (voce personala, titluri ca intrebari reale, continut liber, consecventa).
@@ -625,6 +634,29 @@ DESCHIS in arhitectura (nu se creeaza fara decizie):
 - **LinkedIn personal (Cristian Tuica)** = zona de consultanta si AI, cu consultanta pe primul plan; AI-ul e instrumentul, nu produsul. Nu face obiectul acestui repo, dar mesajul trebuie sa fie consecvent cu site-ul.
 - Inspiratii (se adapteaza, nu se copiaza): remade.md (Leandro Gomes da Silva), 3searchgroup.com (structura pe functii, intrare dupa nevoie, resurse), recruitergtm.com (metoda cu nume, niveluri de implicare, dovezi reale).
 
+## Arhitectura noua a site-ului (decisa de Cristian, 31 octombrie 2026)
+
+Inlocuieste structura "Servicii" (4 carduri) si "Cum lucrăm" de pe homepage. Textele deja aprobate raman; se reorganizeaza.
+
+Trei niveluri:
+- **Soluții** ("Ce puteți prelua sau îmbunătăți pentru mine?"): **Recrutare pe success fee** · **Fractional Recruiting** · **Consultanță în recrutare**
+- **Expertiză** ("Pentru ce roluri aveți expertiză?"): Sales & business development · Financiar & contabilitate · Executive Search
+- **Proces** ("Cum livrați concret?"): Zebra Framework (4 pasi, textul aprobat, neschimbat) pe pagina **Recrutare pe success fee**; consultanta are proces propriu
+
+Denumiri (decis 31 octombrie 2026): "Talent Partner" **nu** e numele unui serviciu; poate descrie relatia cu clientul, in text. Plata exclusiv la angajare se aplica doar ofertei success fee; eventualele mandate cu avans au conditii distincte. In texte se scrie "recrutori" (nu "recruiteri").
+
+Meniu: Zebra People · **Soluții ▾** (Recrutare pe success fee · Fractional Recruiting · Consultanță în recrutare) · **Expertiză ▾** (Sales & business development · Financiar & contabilitate · Executive Search) · Despre · Joburi · Resurse · [Vreau să angajez]
+
+Homepage: 1. Hero (ramane „Recrutare Sales & Finance în România") · 2. Intro · 3. **Expertiza noastră** (3 carduri) · 4. **Cum putem colabora** (3 carduri, solutiile) · 5. Despre · 6. Studii de caz (ascunse la lansare) · 7. Joburi · 8. FAQ (de recitit, trimiteri la "Cum lucrăm" si la "proiect individual / abonament") · 9. CTA final
+
+Pagini (textele complete in `docs/pagini/`, sursa de adevar):
+- **/solutii**: pagina hub (`solutii-si-homepage.md`).
+- **/recrutare-success-fee**: pagina noua, contine Zebra Framework (`recrutare-success-fee.md`).
+- **/fractional-recruiting**: pagina noua (`fractional-recruiting.md`). Doar roluri de Sales & Finance (decis 31 octombrie 2026), ca success fee.
+- Ordinea pe homepage confirmata: Expertiza noastră (3), apoi Cum putem colabora (4).
+- **/consultanta-recrutare**: (`consultanta-recrutare.md`).
+- Sales, Finance, Executive Search: raman paginile pilon, cu continutul aprobat. Tabelele "Colaborare și costuri" (Proiect individual / Abonament de recrutare) se redenumesc in "Recrutare pe success fee / Fractional Recruiting", cu link spre paginile lor. Butonul ramane „Vreau să angajez" pe toate paginile.
+
 ## 6. Surse obligatorii pentru constructia si optimizarea site-ului
 
 Revamp-ul urmeaza doua surse, ambele de la Reyhan Khan (RecruiterGTM). Originalele sunt in `docs/surse/`: checklist-ul (`checklist-recruitergtm.md`) si rezumatul scris al sesiunii SEO Playbook (`seo-playbook-rezumat.md`).
@@ -674,6 +706,40 @@ Cum se aplica in lucru:
 - Inainte de publicare: se trece prin **verificarea finala** (sectiunea 17).
 - Afirmatiile care nu au inca dovada se marcheaza intern "de validat" si nu apar in textul public.
 
+### 6.5 Sursa pentru oferta: RecruiterGTM System - Stage 1 (Positioning)
+
+Fisier: `RecruiterOS - stage 1.pdf` (manualul de curs Reyhan Khan, lectiile 1-6, in proiectul Claude "Recruitment Hiring Pack"). Adaugat ca sursa pe 27 octombrie 2026, la cererea lui Cristian.
+
+**Separare obligatorie (31 octombrie 2026):** manualul si meniul de oferte (Oferta 1 / Oferta 2 / backup, preturi, garantii, discovery) sunt pentru **documentul privat de oferta**, nu pentru site. Pe site nu apar termenii, structura sau logica interna din manual. Site-ul urmeaza arhitectura Solutii / Expertiza / Proces.
+
+Ce preluam (adaptat, nu copiat):
+- **Meniul de oferte**: 2 oferte principale + cel putin 1 backup, fiecare cu nume propriu, durerea pe care o rezolva si ce livreaza concret (SOP). Clientul nu decide *daca* lucreaza cu noi, ci *ce nivel* alege.
+- **Maparea pe Zebra People (decis de Cristian, 31 octombrie 2026)**:
+  - **Oferta 1**: recrutarea clasica cu success fee (Sales & Finance).
+  - **Oferta 2**: alternativa la success fee pentru aceleasi roluri (modelul engaged/retained din curs). **Nu este Executive Search.** Numele, structura si livrabilele: DESCHIS.
+  - **Backup**: Consultanța în recrutare, care cuprinde "Systems Partner" (instalarea sistemului de recrutare al clientului) si produsele one-off (diagnostic). Se definesc concret la pagina de consultanta.
+  - **Executive Search** ramane un **serviciu distinct**, separat de acest meniu.
+- **Pricing pe rezultat** + cel putin o garantie scrisa (garantia de inlocuire exista deja in FAQ-urile aprobate). Preturile stau in one-pager-ul trimis dupa discutie, nu pe site (regula din sectiunea 2 ramane).
+- **Discovery call diagnostic** (cele 10 intrebari) si **colectarea dovezilor** (cerere de recomandare la 7 zile, check-in la 30/60/90 de zile) - instrumente interne, nu texte de site.
+- **Checkpoint Stage 1**: nisa definita (facut), TAM count, offer one-pager, pricing stabilit, cerere pentru 3 testimoniale.
+
+Adaptari obligatorii:
+- Cifrele din curs (piata UK/SUA, date Bullhorn, exemple in $) **nu apar pe site** (filtrul "verificabil" din standardul editorial).
+- Consultanța ramane **strict pe procesul de recrutare** (sectiunea 2). Varianta "Recruitment Coaching" din curs nu se preia ca atare; ce se preia din ea se decide de Cristian.
+- Zebra Framework (4 pasi, se opreste la acceptarea ofertei) ramane neschimbat public; check-in-urile 30/60/90 sunt proces intern.
+
+### 6.6 Surse pentru pagina Consultanță în recrutare (31 octombrie 2026)
+
+Doua surse principale, stabilite de Cristian:
+1. **Manualul Reyhan Khan** (6.5): categoria de backup (Systems Partner, one-off products, instruirea echipei interne).
+2. **Webinarul Leandro Gomes da Silva** (Prompt Mates Live, transcript + slide-uri): fluxul de recrutare asistat de AI, de la pregatirea intake-ului la oferta si analiza dupa angajare, si principiile operationale: dovezi, nu scoruri; AI-ul nu respinge (orice "nu" sau "nesigur" ajunge la un om); aceleasi criterii pentru toti (doar cerintele esentiale, niciodata varsta, poza sau numele); candidatii sunt informati ca un om ia fiecare decizie; agentul se prezinta ca agent, nu ca persoana.
+
+Adaptari obligatorii:
+- Pe site nu apar nume de instrumente (ChatGPT, Exa, Juicebox etc.), cifre din webinar sau afilieri ale lui Leandro.
+- Pe pagina apare doar ce poate livra Zebra People acum (validat de Cristian); restul ramane intern.
+- Principiile operationale pot aparea public; grilele, ponderile si scorurile interne nu (sectiunea 8).
+- Ramane strict procesul de recrutare: fara coaching pentru manageri.
+
 ## 7. Starea site-ului (16 octombrie 2026)
 
 Facut (Etapa 0, curatenie tehnica):
@@ -704,7 +770,7 @@ Ramas din starea veche:
 - Se construieste **local, fara publicare**: pe un branch separat (`revamp-2026`), fara push, fara commit pe `main`. Vercel publica orice push, inclusiv branch-uri (preview), deci **nu se face push** pana la aprobarea lui Cristian.
 - Verificarea se face local (Live Server / browser), pe desktop si mobil.
 - **Identitatea vizuala nu e decisa**: se construieste cu identitatea actuala (logo, culoarea de accent, fontul existent), intr-un layout curat, cu toate culorile si fonturile definite ca variabile CSS, ca refresh-ul ulterior sa fie o schimbare intr-un singur loc.
-- **Consultanță în recrutare**: pagina se creeaza doar cu textul aprobat (cardul 4 si raspunsurile din FAQ-ul homepage-ului despre consultanta), marcata noindex pana la definirea ofertei. Nu se inventeaza livrabile.
+- **Consultanță în recrutare**: textul complet e aprobat (31 octombrie 2026, `docs/pagini/consultanta-recrutare.md`). Pagina se indexeaza; nu se adauga livrabile peste cele din text.
 - **Resurse**: se construieste hub-ul complet; paginile pasilor si articolele nu se creeaza pana nu exista text aprobat (cardurile lor nu au link activ).
 - **Formularul „Vreau să angajez"**: Formspree, ca la Fisa de rol; ID-ul formularului nou il furnizeaza Cristian.
 - **Politica de confidentialitate**: nu se rescrie textul juridic; se marcheaza locul unde trebuie adaugate scopurile noi (formular, resurse contra email).
@@ -715,7 +781,8 @@ Ramas din starea veche:
 ## 9. DESCHIS (nu se completeaza fara decizia lui Cristian)
 
 - Preturile interne (fee recrutare, executive search, audit, module de implementare) - nu se publica; se stabilesc separat, nu blocheaza site-ul
-- Structura ofertei de consultanta: in reflectie. Alternativa analizata de Cristian: cateva **produse cu pret fix** (ex. automatizarea mesajelor, standardizarea procesului de recrutare) in locul unei oferte stufoase. Pagina de consultanta **nu se scrie** pana nu se decide
+- Produsele concrete si preturile de consultanta (in documentul privat de oferta). Pagina publica e decisa (vezi "Pagina Consultanță în recrutare")
+- Documentul privat de oferta (meniul intern din 6.5): se lucreaza separat de site
 - Studiile de caz: care, cu acordul cui, anonimizate sau nu
 - Resurse: folosirea adreselor colectate (doar trimiterea resursei sau si newsletter). Gating-ul e decis (prima resursa libera, restul contra email); daca se adauga newsletter: bifa separata nebifata, dovada consimtamantului, dezabonare
 - Identitatea vizuala noua (logo, culori, tipografie)

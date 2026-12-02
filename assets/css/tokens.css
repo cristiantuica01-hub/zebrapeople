@@ -8,20 +8,27 @@
 
 :root {
   /* ---- Culori: suprafete (base -> elevated -> floating) ---- */
-  --color-bg: #FAFAFA;            /* base: fundalul paginii */
+  --color-bg: #FFFFFF;            /* base: fundalul paginii (predominant alb) */
+  --color-bg-neutral: #F6F5F6;    /* singura zona neutra a unei pagini (ex. „Cum putem colabora”) */
   --color-surface: #FFFFFF;       /* elevated: carduri, panouri */
   --color-surface-tint: #FCF0FB;  /* sectiuni accentuate (hero, CTA) */
   --color-surface-floating: rgba(255, 255, 255, 0.88); /* meniu sticky */
+  --color-surface-dark: #1F1F23;  /* antracit: blocul CTA final */
+  --color-surface-accent: var(--color-accent-press); /* #C417B9 — banda magenta cu text alb: ~5:1 (WCAG AA); --color-accent are doar 3,8:1 cu alb */
 
   /* ---- Culori: text ---- */
   --color-text: #1A1A1A;
-  --color-text-muted: #71717A;
+  --color-text-muted: #52525B;    /* ~7.7:1 pe alb, peste pragul WCAG AA */
+  --color-text-body: #3F3F46;     /* text de lectura mai inchis decat muted, ~10:1 pe alb */
+  --color-on-dark: #FFFFFF;
+  --color-on-dark-muted: rgba(255, 255, 255, 0.78);
   --color-text-subtle: #A1A1AA;
 
   /* ---- Culori: linii ---- */
   --color-border: #F0E6EF;
   --color-divider: #F4ECF3;
   --color-border-strong: #DBC0D8;
+  --color-border-neutral: #E4E4E7; /* contur discret pentru carduri si randuri */
 
   /* ---- Culori: accent ---- */
   --color-accent: #E321D7;
@@ -52,9 +59,13 @@
   --fs-body: 1rem;                               /* 16 */
   --fs-lead: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);   /* 17 -> 20 */
   --fs-h4: 1.125rem;                             /* 18 */
+  --fs-row-title: clamp(1.25rem, 1.15rem + 0.25vw, 1.375rem); /* 20 -> 22: titlurile randurilor „Cum putem colabora” */
   --fs-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);      /* 20 -> 24 */
-  --fs-h2: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);       /* 28 -> 44 */
+  --fs-h2: clamp(1.5rem, 1.2rem + 1.3vw, 2.25rem);      /* 24 -> 36, vizibil sub H1 */
+  --fs-h2-lg: clamp(1.875rem, 1.3rem + 2.2vw, 2.95rem); /* 30 -> 47: titlu de sectiune accentuat (Expertiza noastră) */
+  --fs-h2-sm: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem); /* 22 -> 28: subtitlu in interiorul unei sectiuni (Expertiza noastră) */
   --fs-h1: clamp(2.5rem, 1.6rem + 4.2vw, 5rem);         /* 40 -> 80 */
+  --fs-h1-compact: clamp(2.25rem, 1.8rem + 2vw, 3.25rem); /* 36 -> 52: H1 pe paginile utilitare (Contact) */
 
   --lh-tight: 1.05;
   --lh-heading: 1.15;
@@ -77,7 +88,8 @@
   --space-8: 3.5rem;   /* 56 */
   --space-9: 4.5rem;   /* 72 */
   --space-10: 6rem;    /* 96 */
-  --space-section: clamp(4rem, 3rem + 5vw, 7.5rem); /* 64 -> 120 */
+  --space-section: clamp(3.5rem, 2.5rem + 4.5vw, 6.5rem); /* 56 -> 104: spatiul mare ramane doar intre sectiuni */
+  --space-section-tight: clamp(2.5rem, 1.75rem + 2.8vw, 4.5rem); /* 40 -> 72: inceputul homepage-ului (hero -> joburi -> intro -> expertiza) */
   --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);    /* 16 -> 40 */
   --container: 1200px;
   --container-narrow: 860px;
@@ -85,6 +97,7 @@
   /* ---- Forme ---- */
   --radius-sm: 6px;
   --radius-md: 8px;
+  --radius-card: 10px;
   --radius-lg: 16px;
   --radius-pill: 999px;
   --hairline: 1px;

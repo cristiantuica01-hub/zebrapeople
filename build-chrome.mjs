@@ -8,6 +8,7 @@
 //   <!-- zp:nav -->…<!-- /zp:nav -->         <- partials/nav.html
 //   <!-- zp:footer -->…<!-- /zp:footer -->   <- partials/footer.html
 //   <!-- zp:form -->…<!-- /zp:form -->       <- partials/form-angajare.html
+//   <!-- zp:contact-form -->…<!-- /zp:contact-form --> <- partials/form-contact.html (pagina Contact)
 //   <!-- zp:framework -->…<!-- /zp:framework --> <- partials/framework.html
 //   <!-- zp:faq-schema -->…<!-- /zp:faq-schema -->  <- generat din FAQ-ul vizibil
 // e inlocuit. Paginile fara marcaje nu sunt atinse.
@@ -20,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 
-// ID-ul formularului Formspree pentru "Vreau să angajez". Gol = formularul nu trimite.
+// ID-ul formularului Formspree pentru "Vreau să angajez" si pentru formularul de pe pagina Contact. Gol = formularele nu trimit.
 const FORMSPREE_ID = '';
 
 const BLOCKS = {
@@ -29,6 +30,7 @@ const BLOCKS = {
   nav: 'partials/nav.html',
   footer: 'partials/footer.html',
   form: 'partials/form-angajare.html',
+  'contact-form': 'partials/form-contact.html',
   framework: 'partials/framework.html', // cele 4 carduri „Cum lucrăm – Zebra Framework” (textul de pe homepage)
 };
 
@@ -40,10 +42,18 @@ function partial(name, file) {
     // Marcheaza pagina curenta in meniu (desktop + mobil)
     html = html.split(`href="/${file}"`).join(`href="/${file}" aria-current="page"`);
   }
-  if (name === 'form') {
+  if (name === 'form' || name === 'contact-form') {
     html = html
       .replace('data-formspree-id=""', `data-formspree-id="${FORMSPREE_ID}"`)
       .replace('action="https://formspree.io/f/"', `action="https://formspree.io/f/${FORMSPREE_ID}"`);
+  }
+  if (name === 'form') {
+    if (file === 'consultanta-recrutare.html') {
+      // Acelasi formular; pe consultanta campul de rol se afiseaza altfel si cererea poarta sursa (brief, pagina Consultanță)
+      html = html
+        .replace('<label for="zp-rol">Rolul căutat</label>', '<label for="zp-rol">Ce vrei să îmbunătățești?</label>')
+        .replace('<input type="hidden" name="_subject"', '<input type="hidden" name="sursa" value="consultanta">\n      <input type="hidden" name="_subject"');
+    }
   }
   return html;
 }
@@ -105,7 +115,7 @@ for (const file of pages) {
 }
 
 console.log(`${touched} pagini actualizate.`);
-if (!FORMSPREE_ID) console.log('Atenție: FORMSPREE_ID e gol — formularul „Vreau să angajez” nu trimite.');
+if (!FORMSPREE_ID) console.log('Atenție: FORMSPREE_ID e gol — formularele „Vreau să angajez” și Contact nu trimit.');
 if (warnings.length) {
   console.log('\nRăspunsuri FAQ în afara intervalului 40–60 de cuvinte (doar raport, textul nu se schimbă):');
   for (const w of warnings) console.log('  - ' + w);
