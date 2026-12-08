@@ -469,4 +469,45 @@
       submit.disabled = false;
     });
   });
+
+  // Zebra Talent System, varianta circulara (Fractional). Clic, focus si hover (doar pe desktop cu mouse) selecteaza
+  // o componenta; pe mobil, swipe stanga/dreapta pe panou. Fara JS ramane vizibila doar componenta implicita.
+  Array.prototype.forEach.call(document.querySelectorAll('[data-zp-circle]'), function (root) {
+    var order = ['mapping', 'database', 'sourcing', 'evaluare', 'nurturing'], cur = null;
+    var hover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    function q(sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+    function select(key) {
+      if (key === cur) return;
+      cur = key;
+      q('[data-key]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-key') === key ? 'true' : 'false'); });
+      q('[data-spoke]').forEach(function (l) { l.classList.toggle('is-on', l.getAttribute('data-spoke') === key || key === 'database'); });
+      q('[data-chip]').forEach(function (c) { c.classList.toggle('is-on', c.getAttribute('data-chip') === key); });
+      q('[data-dot]').forEach(function (d) { d.classList.toggle('is-on', d.getAttribute('data-dot') === key); });
+      q('[data-content]').forEach(function (c) {
+        var on = c.getAttribute('data-content') === key;
+        c.hidden = !on;
+        if (on) {
+          c.classList.add('is-entering');
+          requestAnimationFrame(function () { requestAnimationFrame(function () { c.classList.remove('is-entering'); }); });
+        }
+      });
+    }
+    q('[data-key]').forEach(function (b) {
+      var key = b.getAttribute('data-key');
+      b.addEventListener('click', function () { select(key); });
+      b.addEventListener('focus', function () { select(key); });
+      if (hover) b.addEventListener('mouseenter', function () { select(key); });
+    });
+    var panel = root.querySelector('.zp-tc__panel'), x0 = null, y0 = null;
+    panel.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    panel.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+      var i = order.indexOf(cur);
+      select(order[(i + (dx < 0 ? 1 : -1) + order.length) % order.length]);
+    });
+    select('mapping');
+  });
 })();
