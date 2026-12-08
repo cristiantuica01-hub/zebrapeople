@@ -710,34 +710,40 @@ body.zp {
 .zp-sol .zp-sol-cta .zp-cta__text { max-width: 880px; font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem); text-wrap: pretty; }
 
 /* ---- FAQ (details/summary) ----
-   Intrebarea si raspunsul formeaza un singur bloc: fara contur la deschidere (doar focus pentru tastatura), intrebarea
-   activa in magenta, „+” devine „−”, spatiere constanta intre intrebare si raspuns, raspuns pe ~900px. */
+   Acelasi FAQ pe toate paginile, dupa reperul de pe Success fee (dec 2026), pe scara restului paginii: titlul are
+   marimea H2 a paginii, aliniat la stanga peste tot (si pe homepage/Solutii, unde celelalte titluri sunt centrate);
+   intrebari 18px semibold (ca titlurile de card), raspunsuri 16px (ca textul de baza) pe toata latimea randului,
+   pana in dreptul iconitei, fara limita de 900px care le rupea la ~3/4.
+   Magenta DOAR pentru intrebarea deschisa; la hover indicatorul trece pe iconita (fond mai intens), textul ramane negru.
+   Contur de focus doar la navigarea cu tastatura. */
+#intrebari-frecvente .zp-section__head { margin-inline: 0; text-align: left; }
 .zp-faq { border-top: var(--hairline) solid var(--color-border-neutral); }
 .zp-faq__item { border-bottom: var(--hairline) solid var(--color-border-neutral); }
 .zp-faq__q {
   list-style: none;
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
-  padding: var(--space-4) 0;
+  padding: 1.125rem 0;
   cursor: pointer;
   font-family: var(--font-display);
-  font-size: var(--fs-h4);
-  font-weight: var(--fw-bold);
+  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+  font-weight: var(--fw-semibold);
   letter-spacing: var(--tracking-snug);
   line-height: 1.35;
   transition: color var(--duration-base) var(--ease-out);
 }
 .zp-faq__q::-webkit-details-marker { display: none; }
-.zp-faq__q:hover { color: var(--color-accent-press); }
-.zp-faq__q:active { color: var(--color-accent-press); }
+.zp-faq__q:hover, .zp-faq__q:active { color: var(--color-text); }
 .zp-faq__item[open] > .zp-faq__q { color: var(--color-accent-press); }
-/* Conturul de focus apare doar la navigarea cu tastatura, niciodata dupa click */
 .zp-faq__q:focus { outline: none; }
 .zp-faq__q:focus-visible { outline: var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-sm); }
 .zp-faq__q:focus:not(:focus-visible) { outline: none; }
 .zp-faq__icon {
   position: relative; flex-shrink: 0; width: 32px; height: 32px; border-radius: var(--radius-pill);
   background: var(--color-accent-soft);
+  transition: transform var(--duration-base) var(--ease-spring);
 }
+.zp-faq__q:hover .zp-faq__icon { background: color-mix(in srgb, var(--color-accent) 22%, var(--color-surface)); }
+.zp-faq__q:active .zp-faq__icon { transform: scale(0.94); }
 .zp-faq__icon::before, .zp-faq__icon::after {
   content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px;
   background: var(--color-accent-press); border-radius: 2px;
@@ -747,13 +753,13 @@ body.zp {
 /* Deschis: bara verticala dispare, ramane „−” */
 .zp-faq__item[open] .zp-faq__icon::after { transform: rotate(90deg) scaleX(0); }
 .zp-faq__a {
-  max-width: 900px; padding: 0 var(--space-7) var(--space-5) 0;
-  font-size: 0.9375rem; line-height: 1.65; color: var(--color-text-muted);
+  max-width: none; padding: 0 calc(32px + var(--space-6)) 1.375rem 0; text-wrap: pretty;
+  font-size: var(--fs-body); font-weight: 400; line-height: 1.65; color: var(--color-text-muted);
 }
 .zp-faq__a p + p { margin-top: var(--space-3); }
 @media (max-width: 599px) { .zp-faq__a { padding-right: 0; } }
 .zp-faq__item[open] .zp-faq__a { animation: zp-fade-in var(--duration-base) var(--ease-out); }
-@media (prefers-reduced-motion: reduce) { .zp-faq__item[open] .zp-faq__a { animation: none; } .zp-faq__icon::before, .zp-faq__icon::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .zp-faq__item[open] .zp-faq__a { animation: none; } .zp-faq__icon, .zp-faq__icon::before, .zp-faq__icon::after { transition: none; } }
 @keyframes zp-fade-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
 /* ---- CTA final: bloc antracit, text in stanga si buton in dreapta pe desktop ---- */
@@ -2058,30 +2064,6 @@ body.zp {
 .zp-method .zp-section__head { max-width: none; }
 .zp-method .zp-lead { max-width: 68rem; text-wrap: balance; }
 
-/* ==========================================================================
-   FAQ Success fee — tipografie uniformizata (doar pe aceasta pagina)
-   ========================================================================== */
-/* Desktop: titlu ~42px, intrebari 22px semibold, raspunsuri 19px regular cu line-height 1.6.
-   Magenta DOAR pentru intrebarea deschisa: la hover textul ramane negru, iar indicatorul de hover trece pe iconita
-   (fond mai intens). Inainte, hover-ul colora textul, asa ca o intrebare inchisa ramanea magenta sub cursor. */
-.zp-sf-faq .zp-h2 { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem); }
-.zp-sf-faq .zp-faq__q {
-  padding: 1.375rem 0;
-  font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem); font-weight: var(--fw-semibold); line-height: 1.35;
-}
-.zp-sf-faq .zp-faq__q:hover,
-.zp-sf-faq .zp-faq__q:active { color: var(--color-text); }
-.zp-sf-faq .zp-faq__item[open] > .zp-faq__q { color: var(--color-accent-press); }
-.zp-sf-faq .zp-faq__q:hover .zp-faq__icon { background: color-mix(in srgb, var(--color-accent) 22%, var(--color-surface)); }
-.zp-sf-faq .zp-faq__q:active .zp-faq__icon { transform: scale(0.94); }
-.zp-sf-faq .zp-faq__icon { transition: transform var(--duration-base) var(--ease-spring); }
-/* Raspunsul ocupa toata latimea randului, pana in dreptul iconitei (32px + spatiu), ca sa se alinieze cu intrebarea si
-   liniile; limita de 900px il oprea la ~3/4 din latime si marginea dreapta parea taiata la intamplare */
-.zp-sf-faq .zp-faq__a {
-  max-width: none; padding: 0 calc(32px + var(--space-6)) 1.625rem 0; text-wrap: pretty;
-  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.1875rem); font-weight: 400; line-height: 1.6;
-}
-@media (max-width: 599px) { .zp-sf-faq .zp-faq__a { padding-right: 0; } }
 /* Link secundar sub subtitlu: 15-16px, greutate medie, magenta, sageata discreta; fara fundal sau chenar */
 .zp-method__more {
   display: inline-flex; align-items: center; gap: 0.375rem; margin-top: var(--space-3);
