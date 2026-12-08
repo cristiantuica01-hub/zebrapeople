@@ -1,134 +1,147 @@
 # Pagina Fractional Recruiting – text final
 
-Propus de Cristian, corectat: 31 octombrie 2026. Sursa de adevăr pentru /fractional-recruiting.
+Propus de Cristian, corectat: 31 octombrie 2026. Restructurat de Cristian: 8 decembrie 2026. Text rescris de Cristian: 8 decembrie 2026 (runda 3, varianta de testat). Sursa de adevăr pentru /fractional-recruiting.
 
 - URL: /fractional-recruiting
 - Title: Fractional Recruiting | Zebra People
-- Meta description: Fractional Recruiting: capacitate de recrutare integrată în echipa ta, pentru angajări recurente de Sales & Finance în România, cu onorariu lunar.
+- Meta description: Fractional Recruiting pentru angajări recurente: preluăm recrutarea, lucrăm direct cu managerii și construim procese care susțin recrutarea pe termen lung.
 - Schema: Service + FAQPage (din FAQ-ul vizibil)
-- Buton: „Vreau să angajez” (același formular ca pe tot site-ul)
+- Butoane: „Hai să discutăm” în hero și în CTA-ul final, spre pagina Contact. Butonul din meniu rămâne „Vreau să angajez”.
 - „Talent Partner” nu e numele serviciului; poate descrie relația cu clientul, în text.
+- Poziționare (8 dec 2026): „partener de recrutare”, nu promisiunea unui recruiter exclusiv/dedicat full-time. Lasă loc atât pentru capacitate partajată, cât și pentru suport mai amplu.
+- Regulă (8 dec 2026): un ATS complet sau instrumente AI dedicate NU se prezintă ca incluse automat în orice abonament. Sunt posibilități definite în funcție de proiect.
+
+Ordinea secțiunilor: 1. Hero cu fotografie · 2. Cum te putem ajuta · 3. Ce putem prelua și ce putem construi · 4. Cum lucrăm împreună · 5. Exemplu de raportare · 6. Modelul comercial, FAQ și CTA final. Secțiunea „Pentru ce roluri” a fost eliminată (8 dec 2026): Sales & Finance nu trebuie să limiteze percepția asupra recrutărilor pe care le putem prelua.
 
 ---
 
-# Fractional Recruiting: capacitate de recrutare integrată în echipa ta
+Etichetă deasupra H1: FRACTIONAL RECRUITING (păstrată pentru căutări; H1-ul e beneficiul clientului — Cristian, 8 dec 2026)
 
-Ai mai multe angajări de gestionat sau o perioadă în care echipa internă are nevoie de sprijin? Preluăm o parte sau întregul proces de recrutare pentru rolurile de Sales & Finance agreate și lucrăm direct cu managerii tăi. Este o formă flexibilă de externalizare a recrutării.
+# Un partener dedicat recrutării, integrat în echipa ta
 
-Stabilim prioritățile, capacitatea alocată și responsabilitățile, într-o colaborare cu onorariu lunar.
+Beneficiezi de expertiză și capacitate suplimentară de recrutare, fără să angajezi un recruiter intern. Preluăm recrutările recurente și te ajutăm să construiești procese, sisteme de sourcing și instrumente care susțin creșterea companiei.
 
-[Vreau să angajez]
+[Hai să discutăm] → /contact
 
-## Când are sens această colaborare
+Vizual: două coloane, ca pe Success fee. Fundal roz pal în stânga, fotografia (`brand_assets/fractional-hero.jpg`) în dreapta.
 
-### Ai un plan de angajare pentru următoarele luni
+## Cum te putem ajuta
 
-Ai mai multe poziții de ocupat și ai nevoie de continuitate în căutare, evaluare și coordonarea proceselor.
+Înlocuiește „Când are sens această colaborare” (Cristian, 8 dec 2026): cele trei rânduri spun ce face Zebra People pentru client, nu situațiile în care ar avea nevoie de noi, și introduc secțiunea următoare.
 
-### Echipa internă nu poate prelua tot volumul
+Vizual: rânduri editoriale numerotate (1, 2, 3), nu carduri, ca să se diferențieze de panourile care urmează.
 
-Recrutările se suprapun, apar proiecte noi sau există perioade aglomerate. Preluăm activitățile pentru care ai nevoie de capacitate suplimentară.
+### 1. Susținem planurile tale de angajare
 
-### Nu ai o funcție internă dedicată recrutării
+Preluăm recrutarea pentru pozițiile prioritare și oferim continuitate în căutarea și evaluarea candidaților.
 
-Lucrăm cu managerii care angajează și organizăm activitatea pentru rolurile agreate, cu responsabilități și informații centralizate.
+### 2. Extindem capacitatea echipei tale
 
-## Pentru ce roluri
+Preluăm activități de recrutare atunci când volumul crește sau apar roluri dificil de ocupat, fără să fie nevoie de o angajare internă suplimentară.
 
-Lucrăm pe aceleași specializări ca în recrutarea pe success fee: [Sales & business development](/recrutare-sales) și [Financiar & contabilitate](/recrutare-finance), de la specialiști la conducere. Pentru poziții de conducere din alte funcții, vezi [Executive Search](/executive-search).
+### 3. Construim procese și sisteme de recrutare
 
-## Ce putem prelua
+Te ajutăm să organizezi sourcingul, să dezvolți pipeline-uri de candidați și să utilizezi mai eficient ATS-ul, automatizările și instrumentele AI.
 
-### Planificarea recrutărilor
+## Ce putem prelua și ce putem construi
 
-Transformăm nevoile de angajare într-o listă de priorități, un calendar și o ordine de lucru realistă.
+Vizual: două panouri contrastante (roz pal / antracit), unul lângă altul. Fără etichete deasupra titlurilor. Mesajul central al paginii (Cristian, 8 dec 2026): clientul care vrea doar un recruiter extern nu trebuie să creadă că primește obligatoriu ATS sau automatizări; clientul care vrea un Talent Partner nu trebuie să creadă că oferim doar sourcing și interviuri.
 
-**Primești:** un plan de recrutare actualizat împreună cu echipa ta.
+### Preluăm recrutarea
 
-### Căutarea și evaluarea candidaților
+**Capacitate de recrutare, fără extinderea permanentă a echipei.**
 
-Gestionăm căutarea, abordările și evaluările pentru rolurile incluse în colaborare. Fiecare rol trece prin [Zebra Framework](/recrutare-success-fee), de la definirea profilului până la acceptarea ofertei.
+Ne ocupăm de activitățile agreate, de la planificarea căutărilor până la evaluarea candidaților și coordonarea proceselor.
 
-**Primești:** candidați recomandați pe criteriile agreate și vizibilitate asupra evoluției fiecărei căutări.
+- Planificarea și prioritizarea recrutărilor
+- Market mapping și abordare directă
+- Evaluarea și recomandarea candidaților
+- Coordonarea interviurilor și a feedbackului
+- Raportarea progresului și ajustarea priorităților
 
-### Coordonarea proceselor
+### Construim un sistem de recrutare mai bun
 
-Organizăm interviurile, urmărim feedbackul și menținem comunicarea cu managerii și candidații.
+**Procese și instrumente care îți ajută echipa să recruteze mai eficient.**
 
-**Primești:** un responsabil pentru activitățile preluate și o evidență clară a pașilor următori.
+În funcție de infrastructura existentă, putem dezvolta sau îmbunătăți:
 
-### Raportarea și ajustarea priorităților
+- Sisteme de sourcing și talent pipelines
+  Explicație: Păstrăm candidații buni identificați în căutări, ca următoarele angajări să nu înceapă de la zero.
+- Procese de abordare și comunicare cu candidații
+- Job descriptions și criterii de evaluare
+- Configurarea și utilizarea ATS-ului
+- Automatizări, raportare și instrumente AI
+  Explicație: Doar acolo unde simplifică munca echipei. Le alegem împreună, după ce vedem cum funcționează procesele.
 
-Analizăm progresul, blocajele și capacitatea disponibilă. Ajustăm ordinea rolurilor și activitățile atunci când nevoile companiei se schimbă.
+Sub cele două zone:
 
-**Primești:** actualizări periodice și recomandări concrete pentru proiectele în derulare.
+**Cele două componente pot fi combinate.** Stabilim de la început ce activități sunt incluse în colaborarea lunară și ce implementări necesită un proiect separat.
 
-## Cum funcționează colaborarea
+## Cum lucrăm împreună
 
-### 1. Clarificăm nevoia de recrutare
+Vizual: traseu orizontal cu trei etape conectate.
 
-Discutăm despre rolurile planificate, complexitatea lor, termene și capacitatea internă. Identificăm activitățile pe care merită să le preluăm.
+### 1. Înțelegem planul de angajări
 
-### 2. Stabilim capacitatea și responsabilitățile
+Analizăm rolurile prioritare, volumul estimat, capacitatea internă și modul în care funcționează recrutarea în prezent.
 
-Agreăm numărul de roluri gestionate simultan, activitățile incluse, persoanele implicate și modul de raportare.
+### 2. Stabilim responsabilitățile și capacitatea alocată
 
-### 3. Ne integrăm în modul de lucru al echipei
+Definim ce preluăm, cum colaborăm cu managerii, ce instrumente utilizăm și cum urmărim rezultatele.
 
-Stabilim accesul la instrumente, comunicarea cu managerii și regulile pentru evidența candidaților. Începem cu prioritățile agreate.
+### 3. Gestionăm recrutarea și ajustăm prioritățile
 
-### 4. Livrăm și ajustăm
+Lucrăm pe proiectele agreate, comunicăm progresul și adaptăm activitățile pe măsură ce nevoile companiei evoluează.
 
-Gestionăm recrutările și analizăm periodic progresul. Dacă volumul sau complexitatea se schimbă, discutăm ajustarea capacității și a colaborării.
+## Vizibilitate asupra recrutărilor
 
-## Un onorariu lunar, cu un scop clar
+**Știi ce se întâmplă cu fiecare recrutare și unde este nevoie de o decizie.**
 
-Onorariul reflectă capacitatea alocată, complexitatea rolurilor și activitățile pe care le preluăm.
+Urmărim rolurile active, progresul candidaților, răspunsurile din piață și blocajele procesului. Ai informațiile necesare pentru a stabili priorități și pentru a interveni acolo unde recrutarea are nevoie de sprijin.
 
-Propunerea precizează durata colaborării, rolurile gestionate simultan, responsabilitățile, raportarea și condițiile în care putem extinde volumul. Licențele și alte costuri externe sunt evidențiate separat, dacă sunt necesare.
+Vizual: mockup de raport, apropiat de interfața unui ATS, marcat „Exemplu ilustrativ”. Fără cifre și fără rezultate prezentate ca reale. Patru zone:
 
-Ai doar unul sau câteva roluri de ocupat? Vezi [Recrutare pe success fee](/recrutare-success-fee). Vrei să îmbunătățești procesul echipei tale? Vezi [Consultanță în recrutare](/consultanta-recrutare).
+- Roluri active: priorități și responsabilități
+- Pipeline candidați: etape și progres
+- Informații din piață: reacții și disponibilitate
+- Blocaje și decizii: acțiuni și pași următori
 
-[Vreau să angajez]
+(Ideea: transparență asupra candidaților, pipeline-ului și progresului — Manual RecruiterOS, Reyhan Khan.)
+
+## Un model lunar, adaptat nevoilor companiei
+
+Colaborarea este construită în jurul capacității și responsabilităților agreate. Onorariul lunar depinde de complexitatea rolurilor, resursele alocate și nivelul de implicare.
+
+Implementările tehnice suplimentare și eventualele costuri ale instrumentelor externe sunt stabilite separat.
 
 ## Întrebări frecvente
 
-### Trebuie să avem deja o echipă de recrutare?
+Nu apare în textul din runda 3; păstrat până decide Cristian. Obiecțiile reale ale clientului (Cristian, 8 dec 2026). Răspunsurile 1, 3, 4 și 5 sunt propuse pe 8 dec 2026 și așteaptă validarea lui Cristian.
 
-Nu. Putem lucra alături de o echipă existentă sau direct cu managerii care angajează. Stabilim de la început cine definește nevoia de angajare, cine evaluează candidații și cine ia decizia finală, ca fiecare parte să știe ce are de făcut.
+### De ce un onorariu lunar?
 
-### Primim un recrutor dedicat exclusiv?
-
-Alocarea este stabilită în propunere. Modelul fracțional presupune o capacitate agreată, care nu înseamnă automat o persoană dedicată exclusiv, cu normă întreagă. Știi de la început cine lucrează pe rolurile tale, cât timp alocăm și cum raportăm progresul.
-
-### Câte angajări sunt incluse?
-
-Stabilim capacitatea de lucru și numărul de roluri gestionate simultan. Numărul angajărilor depinde și de complexitatea pozițiilor, de oferta companiei și de ritmul deciziilor. Nu propunem un volum nelimitat de recrutări, pentru că am promite ceva ce nu putem livra bine.
-
-### Cum se stabilește onorariul lunar?
-
-Onorariul reflectă capacitatea alocată, numărul de roluri gestionate simultan, complexitatea lor și activitățile pe care le preluăm. Îl afli în propunere, împreună cu durata colaborării, responsabilitățile și raportarea. Licențele și alte costuri externe sunt evidențiate separat.
-
-### Lucrați în ATS-ul nostru?
-
-Putem lucra în instrumentele companiei, în funcție de accesul și configurația disponibile. Agreăm de la început unde sunt păstrate informațiile, cine le actualizează și cum se face predarea la finalul colaborării, ca datele despre candidați să rămână organizate.
+Pentru că plătești o capacitate de recrutare continuă, nu fiecare angajare separat. Onorariul acoperă activitățile agreate pentru rolurile incluse: planificare, căutare, evaluare, coordonare și raportare. Valoarea lui depinde de complexitatea rolurilor, de resursele alocate și de nivelul de implicare, și o afli în propunere.
 
 ### Ce se întâmplă dacă volumul de recrutare scade?
 
-Revizuim prioritățile și capacitatea necesară. Condițiile pentru reducerea, prelungirea sau încheierea colaborării sunt stabilite contractual, de la început. Dacă rămâi cu un singur rol, putem continua și prin recrutare pe success fee.
+Revizuim prioritățile și capacitatea necesară. Condițiile pentru reducerea, prelungirea sau încheierea colaborării sunt stabilite contractual, de la început. Dacă rămâi cu un singur rol, putem continua și prin [recrutare pe success fee](/recrutare-success-fee), unde plătești doar la angajare.
 
-### Este inclusă și consultanța pentru procese sau automatizări?
+### Putem colabora dacă avem deja recrutori interni?
 
-Includem coordonarea și ajustările necesare activităților de recrutare preluate. Proiectele distincte de implementare ATS, automatizare sau training în recrutare sunt definite și ofertate separat, ca parte a consultanței în recrutare, dacă nu au fost incluse expres.
+Da. Putem prelua rolurile pentru care echipa ta nu are timp sau care cer căutare directă, ori putem lucra împreună la procese și instrumente. Stabilim de la început cine definește nevoia de angajare, cine evaluează candidații și cine ia decizia finală, ca fiecare parte să știe ce are de făcut.
 
-### Care este diferența dintre Fractional Recruiting și success fee?
+### Cine deține informațiile despre candidați?
 
-Fractional Recruiting e potrivit pentru angajări recurente: preluăm o parte din activitatea de recrutare a companiei, cu o capacitate agreată și un onorariu lunar. Recrutarea pe success fee e potrivită pentru una sau câteva poziții: plătești doar la angajare, pentru fiecare rol.
+Stabilim acest lucru în contract, înainte de începerea colaborării. Putem lucra direct în ATS-ul și instrumentele companiei, ca informațiile să rămână în sistemele tale. Agreăm unde sunt păstrate datele, cine le actualizează și cum sunt protejate, cu respectarea regulilor privind datele personale.
+
+### Ce se întâmplă după încheierea colaborării?
+
+Predăm activitatea după regulile agreate la început. Primești situația fiecărui rol și a candidaților aflați în proces, precum și materialele construite împreună, cum ar fi criteriile de evaluare sau procesele de sourcing. Condițiile de încheiere și de predare sunt stabilite contractual, înainte de începerea colaborării.
 
 ## CTA final
 
-## Ai nevoie de sprijin pentru următoarele angajări?
+## Ai nevoie de mai multă capacitate de recrutare sau de procese mai eficiente?
 
-Discutăm despre rolurile planificate, capacitatea echipei și activitățile pe care le putem prelua.
+Discutăm despre planul tău de angajări, resursele existente și ce putem prelua sau îmbunătăți.
 
-[Vreau să angajez]
+[Hai să discutăm] → /contact
