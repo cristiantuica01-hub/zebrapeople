@@ -2183,6 +2183,35 @@ body.zp {
 .zp-co-hero .zp-sf-hero__text + .zp-sf-hero__text { margin-top: var(--space-3); }
 .zp-co-hero .zp-sf-hero__media img { object-position: 50% 58%; }
 @media (max-width: 899px) { .zp-co-hero .zp-sf-hero__media img { object-position: 50% 60%; } }
+/* Consultanta — „Unde se blocheaza”: intrebarea si explicatia in stanga, blocajele pe randuri separate in dreapta
+   (linie fina intre ele, marcaj magenta scurt), apoi nota despre cu cine lucram, pe toata latimea */
+.zp-blockers { display: grid; gap: var(--space-6); }
+.zp-blockers__lead { margin-top: var(--space-4); max-width: 44ch; font-size: var(--lead-home, var(--fs-lead)); line-height: 1.6; color: var(--color-text-muted); text-wrap: pretty; }
+.zp-blockers__lead + .zp-blockers__lead { margin-top: var(--space-3); }
+.zp-blockers__list { list-style: none; margin: 0; padding: 0; border-top: var(--hairline) solid var(--color-border-neutral); }
+.zp-blockers__item {
+  position: relative; padding: var(--space-4) 0 var(--space-4) var(--space-6);
+  border-bottom: var(--hairline) solid var(--color-border-neutral);
+  font-size: var(--fs-body); line-height: 1.55; color: var(--color-text); text-wrap: pretty;
+}
+.zp-blockers__item::before {
+  content: ""; position: absolute; left: 0; top: calc(var(--space-4) + 0.7em); width: 14px; height: 2px;
+  border-radius: 2px; background: var(--color-accent-press);
+}
+.zp-blockers__note {
+  margin-top: var(--space-7); max-width: 72ch; font-size: var(--fs-body); line-height: 1.7; color: var(--color-text-muted); text-wrap: pretty;
+}
+@media (min-width: 900px) {
+  .zp-blockers { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--space-9); align-items: start; }
+  .zp-blockers__item { font-size: 1.0625rem; }
+}
+/* Pe mobil, „Putem incepe cu unul dintre aceste blocaje” vine dupa lista, in ordinea textului */
+@media (max-width: 899px) {
+  .zp-blockers { display: flex; flex-direction: column; gap: 0; }
+  .zp-blockers__intro { display: contents; }
+  .zp-blockers__list { order: 1; margin-top: var(--space-6); }
+  .zp-blockers__lead + .zp-blockers__lead { order: 2; margin-top: var(--space-6); }
+}
 /* Eticheta cu numele serviciului (pastrat pentru cautari). Pe roz pal folosim nuanta inchisa a accentului, pentru contrast. */
 .zp-fr-hero__kicker { color: var(--color-accent-press); }
 
