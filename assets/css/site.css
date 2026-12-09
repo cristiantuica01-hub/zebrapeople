@@ -1060,6 +1060,29 @@ body.zp {
   font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); line-height: 1.55; text-wrap: balance;
 }
 .zp-home-cta .zp-cta > .zp-btn { margin-top: 1.75rem; }
+/* CTA final pe homepage (dupa Cta4, shadcnblocks): caseta antracit cat containerul (latimea FAQ-ului); stanga titlul
+   (pe un rand de la 1200px), textul si butonul; dreapta formele de colaborare cu bife. Celelalte pagini pastreaza .zp-cta. */
+.zp-cta-split { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: var(--space-6);
+  border-radius: var(--radius-card); background: var(--color-surface-dark); color: var(--color-on-dark); padding: var(--space-7) var(--space-5); }
+.zp-cta-split__title { margin: 0; font-family: var(--font-display); font-size: var(--h2-std); font-weight: var(--fw-bold);
+  line-height: 1.18; letter-spacing: var(--tracking-tight); color: var(--color-on-dark); text-wrap: balance; }
+.zp-cta-split__text { margin: var(--space-4) 0 0; font-size: var(--lead-home); line-height: 1.6; color: var(--color-on-dark-muted); text-wrap: pretty; }
+.zp-cta-split__btn { margin-top: 1.75rem; gap: var(--space-2); }
+.zp-cta-split__arrow { display: inline-block; vertical-align: -2px; margin-left: var(--space-2); width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform var(--duration-base) var(--ease-spring); }
+.zp-cta-split__btn:hover .zp-cta-split__arrow { transform: translateX(3px); }
+.zp-cta-split__btn:active .zp-cta-split__arrow { transform: translateX(1px); }
+.zp-cta-split__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-4); font-size: var(--lead-home); line-height: 1.5; font-weight: var(--fw-medium); }
+.zp-cta-split__list li { display: flex; align-items: flex-start; }
+.zp-cta-split__check { flex: none; width: 20px; height: 20px; margin: 4px var(--space-3) 0 0; fill: none; stroke: var(--color-accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.zp-cta-split__list a { color: var(--color-on-dark); text-decoration: none; border-radius: 4px; }
+.zp-cta-split__list a:hover { color: var(--color-accent-hover); }
+.zp-cta-split__list a:active { color: var(--color-accent); }
+.zp-cta-split__list a:focus-visible, .zp-cta-split__btn:focus-visible { outline: 2px solid var(--color-on-dark); outline-offset: 3px; }
+@media (max-width: 479px) { .zp-cta-split__btn { width: 100%; justify-content: center; text-align: center; line-height: 1.35; text-wrap: balance; } }
+@media (min-width: 768px) { .zp-cta-split { flex-direction: row; align-items: center; gap: var(--space-8); } .zp-cta-split__main { flex: 1 1 auto; min-width: 0; } .zp-cta-split__list { flex: none; } }
+@media (min-width: 1200px) { .zp-cta-split__main { flex-shrink: 0; } .zp-cta-split__title { white-space: nowrap; } .zp-cta-split__text { max-width: 36rem; } }
+@media (min-width: 1024px) { .zp-cta-split { padding: var(--space-9) 5rem; } }
 
 /* ==========================================================================
    Resurse
