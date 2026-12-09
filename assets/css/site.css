@@ -594,7 +594,7 @@ body.zp {
 @media (max-width: 599px) { .zp-stats { gap: var(--space-7); } }
 /* Eticheta pe doua tonuri sub cifre; dedesubt, separata de o linie discreta, banda cu logo-urile
    (siluete PNG colorate din CSS prin mask) */
-.zp-trust { position: relative; border-top: 1px solid var(--color-border-neutral); padding: var(--space-5) 0; }
+.zp-trust { position: relative; border-top: 1px solid var(--color-border-neutral); padding: var(--space-7) 0; }
 .zp-trust__label {
   margin: var(--space-7) auto 0; max-width: 62rem; text-align: center; font-family: var(--font-display);
   font-size: clamp(1rem, 0.94rem + 0.3vw, 1.1875rem); font-weight: var(--fw-semibold); letter-spacing: var(--tracking-snug); color: var(--color-text-muted);
@@ -602,7 +602,8 @@ body.zp {
 .zp-trust__label strong { color: var(--color-text); font-weight: var(--fw-semibold); }
 .zp-marquee { display: flex; overflow: hidden; }
 .zp-marquee__track { flex: none; display: flex; margin: 0; padding: 0; list-style: none; animation: zp-marquee 40s linear infinite; }
-.zp-marquee__track li { flex: none; display: flex; align-items: center; height: 56px; padding: 0 2.5rem; }
+.zp-marquee__track li { flex: none; display: flex; align-items: center; height: 64px; padding: 0 3.25rem; }
+@media (max-width: 599px) { .zp-trust { padding: var(--space-6) 0; } .zp-marquee__track li { padding: 0 2.25rem; } }
 .zp-marquee:hover .zp-marquee__track { animation-play-state: paused; }
 .zp-logo {
   display: block; color: var(--color-text-muted); opacity: .85; background-color: currentColor;
