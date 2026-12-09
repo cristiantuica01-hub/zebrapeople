@@ -2178,6 +2178,11 @@ body.zp {
 }
 .zp-fr-hero .zp-sf-hero__media img { object-position: 58% 50%; }
 .zp-fr-hero .zp-sf-hero__title { max-width: 17ch; }
+/* Consultanta: acelasi panou; doua paragrafe sub titlu (al doilea mai aproape de primul); fotografia e verticala,
+   decupata pe graficele de pe masa */
+.zp-co-hero .zp-sf-hero__text + .zp-sf-hero__text { margin-top: var(--space-3); }
+.zp-co-hero .zp-sf-hero__media img { object-position: 50% 58%; }
+@media (max-width: 899px) { .zp-co-hero .zp-sf-hero__media img { object-position: 50% 60%; } }
 /* Eticheta cu numele serviciului (pastrat pentru cautari). Pe roz pal folosim nuanta inchisa a accentului, pentru contrast. */
 .zp-fr-hero__kicker { color: var(--color-accent-press); }
 
