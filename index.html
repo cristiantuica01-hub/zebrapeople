@@ -310,18 +310,52 @@
     </div>
   </section>
 
-  <!-- Construim echipe: sectiune separata (fundal gri), ca specializarile de deasupra sa respire; bloc centrat:
-       titlu, text, doua cifre si clientii -->
-  <section class="zp-home-proof zp-section--neutral" aria-labelledby="proof-title">
-    <div class="zp-container">
-      <div class="zp-home-specs__proof">
-        <h2 class="zp-proof__title" id="proof-title">Construim echipe comerciale și financiare</h2>
-        <p class="zp-proof__text">Zebra People este o agenție de recrutare pentru specialiști, manageri și directori din echipele de vânzări, dezvoltare de afaceri, finanțe și contabilitate. Ajutăm echipele interne de HR și Talent Acquisition să definească mai clar rolurile, să evalueze candidații după criterii comune și să automatizeze sarcinile repetitive.</p>
-        <dl class="zp-stats">
-          <div class="zp-stats__item"><dt class="zp-stats__value">6+</dt><dd class="zp-stats__label">ani în recrutare</dd></div>
-          <div class="zp-stats__item"><dt class="zp-stats__value">200+</dt><dd class="zp-stats__label">proiecte finalizate</dd></div>
-        </dl>
-        <p class="zp-proof__clients">Companii antreprenoriale, start&#8209;upuri, fonduri de investiții și companii din Fortune 500.</p>
+  <!-- Construim echipe: dupa Call to Action 01 (21st.dev); fond neutru cu forme estompate, bloc centrat (titlu, text,
+       doua cifre), apoi banda cu clientii care defileaza (logo-uri in brand_assets/clienti, siluete colorate din CSS) -->
+  <section class="zp-home-proof" aria-labelledby="proof-title">
+    <div class="zp-home-proof__bg" aria-hidden="true">
+      <span class="zp-home-proof__blob zp-home-proof__blob--1"></span><span class="zp-home-proof__blob zp-home-proof__blob--2"></span>
+      <span class="zp-home-proof__blob zp-home-proof__blob--3"></span><span class="zp-home-proof__blob zp-home-proof__blob--4"></span>
+    </div>
+    <div class="zp-container zp-home-proof__inner">
+      <h2 class="zp-proof__title" id="proof-title">Construim echipe comerciale și financiare</h2>
+      <p class="zp-proof__text">Zebra People este o agenție de recrutare pentru specialiști, manageri și directori din echipele de vânzări, dezvoltare de afaceri, finanțe și contabilitate. Ajutăm echipele interne de HR și Talent Acquisition să definească mai clar rolurile, să evalueze candidații după criterii comune și să automatizeze sarcinile repetitive.</p>
+      <dl class="zp-stats">
+        <div class="zp-stats__item"><dt class="zp-stats__value">6+</dt><dd class="zp-stats__label">ani în recrutare</dd></div>
+        <div class="zp-stats__item"><dt class="zp-stats__value">200+</dt><dd class="zp-stats__label">proiecte finalizate</dd></div>
+      </dl>
+      <p class="zp-trust__label">Companii antreprenoriale, start&#8209;upuri, fonduri de investiții și <strong>companii din Fortune 500.</strong></p>
+    </div>
+    <div class="zp-trust">
+      <div class="zp-marquee">
+        <ul class="zp-marquee__track" aria-label="Clienți cu care am lucrat">
+          <li><span class="zp-logo" role="img" aria-label="Avon" style="--logo:url('/brand_assets/clienti/avon.png');width:116px;height:26px"></span></li>
+          <li><span class="zp-logo" role="img" aria-label="Cargus" style="--logo:url('/brand_assets/clienti/cargus.png');width:63px;height:48px"></span></li>
+          <li><span class="zp-logo" role="img" aria-label="Signify" style="--logo:url('/brand_assets/clienti/signify.png');width:94px;height:32px"></span></li>
+          <li><span class="zp-logo" role="img" aria-label="TCL" style="--logo:url('/brand_assets/clienti/tcl.png');width:80px;height:24px"></span></li>
+          <li><span class="zp-logo" role="img" aria-label="Foundever" style="--logo:url('/brand_assets/clienti/foundever.png');width:128px;height:24px"></span></li>
+          <li><span class="zp-logo" role="img" aria-label="TotalSoft" style="--logo:url('/brand_assets/clienti/totalsoft.png');width:115px;height:26px"></span></li>
+          <li><span class="zp-logo" role="img" aria-label="NCH" style="--logo:url('/brand_assets/clienti/nch.png');width:72px;height:28px"></span></li>
+          <li><span class="zp-logo" role="img" aria-label="Ascensos" style="--logo:url('/brand_assets/clienti/ascensos.png');width:128px;height:24px"></span></li>
+          <li><span class="zp-logo" role="img" aria-label="Magnor" style="--logo:url('/brand_assets/clienti/magnor.png');width:81px;height:37px"></span></li>
+          <li><span class="zp-logo" role="img" aria-label="Morphosis Capital" style="--logo:url('/brand_assets/clienti/morphosis.png');width:58px;height:52px"></span></li>
+          <li><span class="zp-logo" role="img" aria-label="Pick" style="--logo:url('/brand_assets/clienti/pick.png');width:82px;height:37px"></span></li>
+          <li><span class="zp-logo" role="img" aria-label="Stay Fit Gym" style="--logo:url('/brand_assets/clienti/stayfit.png');width:118px;height:26px"></span></li>
+        </ul>
+        <ul class="zp-marquee__track" aria-hidden="true">
+          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/avon.png');width:116px;height:26px"></span></li>
+          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/cargus.png');width:63px;height:48px"></span></li>
+          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/signify.png');width:94px;height:32px"></span></li>
+          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/tcl.png');width:80px;height:24px"></span></li>
+          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/foundever.png');width:128px;height:24px"></span></li>
+          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/totalsoft.png');width:115px;height:26px"></span></li>
+          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/nch.png');width:72px;height:28px"></span></li>
+          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/ascensos.png');width:128px;height:24px"></span></li>
+          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/magnor.png');width:81px;height:37px"></span></li>
+          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/morphosis.png');width:58px;height:52px"></span></li>
+          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/pick.png');width:82px;height:37px"></span></li>
+          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/stayfit.png');width:118px;height:26px"></span></li>
+        </ul>
       </div>
     </div>
   </section>

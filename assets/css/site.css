@@ -569,13 +569,20 @@ body.zp {
 
 /* Construim echipe: sectiune separata pe fundal gri, sub specializari; bloc centrat pe o singura coloana — titlu 34px,
    la 24px de text (max. 3 randuri), cele doua cifre (magenta) pe acelasi rand, apoi o linie despre clienti. */
-.zp-home-proof { padding: clamp(3.5rem, 2.5rem + 3vw, 5rem) 0; }
-.zp-home-specs__proof { text-align: center; }
+/* „Construim echipe”: dupa Call to Action 01 (21st.dev). Fond neutru cu forme albe estompate, bloc centrat
+   (titlu, text, doua cifre), apoi banda cu clientii care defileaza continuu. */
+.zp-home-proof { position: relative; overflow: hidden; background: var(--color-bg-neutral); border-top: 1px solid var(--color-border-neutral); border-bottom: 1px solid var(--color-border-neutral); }
+.zp-home-proof__bg { position: absolute; inset: 0; pointer-events: none; }
+.zp-home-proof__blob { position: absolute; border-radius: 12px; background: var(--color-surface); opacity: .55; filter: blur(28px); }
+.zp-home-proof__blob--1 { left: 6%;  top: 18%; width: 30%; height: 42%; }
+.zp-home-proof__blob--2 { left: 34%; top: 10%; width: 38%; height: 30%; opacity: .7; }
+.zp-home-proof__blob--3 { left: 42%; top: 62%; width: 30%; height: 40%; opacity: .45; }
+.zp-home-proof__blob--4 { right: 4%; top: 30%; width: 22%; height: 36%; opacity: .4; }
+.zp-home-proof__inner { position: relative; padding: clamp(3rem, 2.25rem + 2.5vw, 4.5rem) 0 clamp(2.5rem, 2rem + 2vw, 3.5rem); text-align: center; }
 .zp-proof__title {
-  font-family: var(--font-display); font-size: clamp(1.625rem, 1.43rem + 0.76vw, 2.125rem); font-weight: var(--fw-bold);
-  line-height: 1.2; letter-spacing: var(--tracking-tight); color: var(--color-text); text-wrap: balance;
+  margin: 0 auto; font-family: var(--font-display); font-size: var(--h2-std); font-weight: var(--fw-bold);
+  line-height: 1.18; letter-spacing: var(--tracking-tight); color: var(--color-text); text-wrap: balance;
 }
-/* Lat cat sa ramana pe maximum 3 randuri pe desktop, cu randurile echilibrate */
 .zp-proof__text { max-width: 960px; margin: var(--space-5) auto 0; font-size: var(--lead-home); line-height: 1.6; color: var(--color-text-body); text-wrap: balance; }
 .zp-stats { display: flex; justify-content: center; gap: var(--space-9); margin: var(--space-7) 0 0; }
 .zp-stats__item { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
@@ -584,8 +591,31 @@ body.zp {
   line-height: 1; letter-spacing: var(--tracking-tight); color: var(--color-accent-press);
 }
 .zp-stats__label { margin: 0; font-size: var(--fs-body); line-height: 1.5; color: var(--color-text-muted); }
-.zp-proof__clients { margin-top: var(--space-5); font-size: var(--fs-body); line-height: 1.6; color: var(--color-text-muted); }
 @media (max-width: 599px) { .zp-stats { gap: var(--space-7); } }
+/* Eticheta pe doua tonuri sub cifre; dedesubt, separata de o linie discreta, banda cu logo-urile
+   (siluete PNG colorate din CSS prin mask) */
+.zp-trust { position: relative; border-top: 1px solid var(--color-border-neutral); padding: var(--space-5) 0; }
+.zp-trust__label {
+  margin: var(--space-7) auto 0; max-width: 62rem; text-align: center; font-family: var(--font-display);
+  font-size: clamp(1rem, 0.94rem + 0.3vw, 1.1875rem); font-weight: var(--fw-semibold); letter-spacing: var(--tracking-snug); color: var(--color-text-muted);
+}
+.zp-trust__label strong { color: var(--color-text); font-weight: var(--fw-semibold); }
+.zp-marquee { display: flex; overflow: hidden; }
+.zp-marquee__track { flex: none; display: flex; margin: 0; padding: 0; list-style: none; animation: zp-marquee 40s linear infinite; }
+.zp-marquee__track li { flex: none; display: flex; align-items: center; height: 56px; padding: 0 2.5rem; }
+.zp-marquee:hover .zp-marquee__track { animation-play-state: paused; }
+.zp-logo {
+  display: block; color: var(--color-text-muted); opacity: .85; background-color: currentColor;
+  -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat;
+  transition: opacity .25s ease, transform .35s cubic-bezier(.34, 1.56, .64, 1);
+}
+.zp-logo:hover { color: var(--color-accent-press); opacity: 1; transform: scale(1.06); }
+@keyframes zp-marquee { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .zp-marquee__track { animation: none; }
+  .zp-marquee { justify-content: center; flex-wrap: wrap; }
+  .zp-marquee__track[aria-hidden] { display: none; }
+}
 
 /* ---- Pagina Soluții: acelasi sistem ca homepage-ul ----
    Hero compact, alb si centrat; trei carduri cu eticheta (pentru cine), titlu, descriere si link descriptiv; tabel
