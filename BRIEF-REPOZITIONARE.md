@@ -57,7 +57,7 @@ Fraza de brand se foloseste **identic, cuvant cu cuvant**, in: titlul sectiunii 
 ### 3.4 Ariile vechi
 - Inginerie & Productie, Energie, Tehnologie, BPO: **nu se mai promoveaza ca arii de expertiza**. Industriile (ex. constructii, energie) pot aparea ca industrii in care recrutam.
 - Joburile active din aceste arii **raman pe site** cat timp proiectele sunt active.
-- Divizia Medicala ramane brand separat, pe domeniul propriu (diviziamedicala.ro).
+- Divizia Medicala e complet separata de Zebra People: site-ul nu o mentioneaza si nu are link catre ea nicaieri (meniu, footer, pagini). Decizie Cristian, 9 dec 2026.
 
 ## 4. Arhitectura site-ului
 
@@ -598,9 +598,9 @@ Adaptari fata de macheta: diacritice peste tot; titlul seriei "Fix Broken Recrui
 
 > Meniu: **Zebra People** · **Servicii ▾** (Sales & business development · Financiar & contabilitate · Executive Search · Consultanță în recrutare) · Cum lucrăm (ancora "Metoda noastră") · Despre (ancora sectiunii de pe homepage) · Joburi · Resurse · buton **[Vreau să angajez]** (formularul) · RO / EN
 
-> Footer: **Zebra People** + fraza de brand („Specialistul tău pentru recrutarea rolurilor de Sales & Finance în România.") · **Servicii** (cele 4 pagini) · **Companie** (Cum lucrăm · Despre · Joburi · Resurse) · **Contact** (office@zebramarket.ro · Global City, Șoseaua București Nord 10, București · LinkedIn) · **Divizia Medicală ↗** · © 2026 Zebra People · Politică de confidențialitate · Termeni și condiții
+> Footer: **Zebra People** + fraza de brand („Specialistul tău pentru recrutarea rolurilor de Sales & Finance în România.") · **Servicii** (cele 4 pagini) · **Companie** (Cum lucrăm · Despre · Joburi · Resurse) · **Contact** (office@zebramarket.ro · Global City, Șoseaua București Nord 10, București · LinkedIn) · © 2026 Zebra People · Politică de confidențialitate · Termeni și condiții
 
-Implicit, pana la decizia lui Cristian: Divizia Medicală apare **doar in footer** (meniul ramane pe Sales & Finance); emailul ramane office@zebramarket.ro.
+Emailul ramane office@zebramarket.ro.
 
 DESCHIS: Consultanță în recrutare in meniu si cardul 4 de pe homepage, cat timp pagina nu e scrisa (ascunse la lansare sau pagina scurta).
 

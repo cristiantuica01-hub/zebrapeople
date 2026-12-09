@@ -112,11 +112,9 @@ function head(titlu, descriere, url, extra = '') {
 
 // navbar cu "Blog" evidentiat
 const navBlog = chrome.nav
-  .replace('style="color:#E321D7;">Joburi Active</a>', '>Joburi Active</a>')
-  .replace('<a href="https://diviziamedicala.ro"', '<a href="blog.html" class="nav-link" style="color:#E321D7;">Blog</a>\n      <a href="https://diviziamedicala.ro"');
+  .replace('style="color:#E321D7;">Joburi Active</a>', '>Joburi Active</a>\n      <a href="blog.html" class="nav-link" style="color:#E321D7;">Blog</a>');
 const mobBlog = chrome.mob
-  .replace('style="font-size:16px;color:#E321D7;">Joburi Active</a>', 'style="font-size:16px;">Joburi Active</a>')
-  .replace('<a href="https://diviziamedicala.ro"', '<a href="blog.html" class="nav-link mobile-close" style="font-size:16px;color:#E321D7;">Blog</a>\n    <a href="https://diviziamedicala.ro"');
+  .replace('style="font-size:16px;color:#E321D7;">Joburi Active</a>', 'style="font-size:16px;">Joburi Active</a>\n    <a href="blog.html" class="nav-link mobile-close" style="font-size:16px;color:#E321D7;">Blog</a>');
 
 const STIL = `
   <style>
