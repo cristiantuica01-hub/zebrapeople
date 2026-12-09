@@ -1490,7 +1490,11 @@ body.zp {
   text-decoration: none; color: inherit; border-radius: var(--radius-lg);
   -webkit-tap-highlight-color: transparent;
 }
-.zp-spec__media { display: block; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--radius-lg); background: var(--color-bg-neutral); }
+.zp-spec__media { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--radius-lg); background: var(--color-bg-neutral); }
+/* Fotografiile stau aproape decolorate; la hover (sau focus) stratul dispare si culoarea revine. Se anima doar opacitatea. */
+.zp-spec__media::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  -webkit-backdrop-filter: saturate(0.3); backdrop-filter: saturate(0.3); transition: opacity 500ms var(--ease-out); }
+.zp-spec__card:hover .zp-spec__media::after, .zp-spec__card:focus-visible .zp-spec__media::after { opacity: 0; }
 .zp-spec__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
 /* Titlul si sageata pe acelasi rand: sageata magenta, in dreapta, semnaleaza ca tot cardul e link */
 /* Titlul si sageata centrate sub fotografie */
@@ -1512,7 +1516,7 @@ body.zp {
 .zp-spec__card:hover .zp-spec__arrow { transform: translate(3px, -3px); color: var(--color-accent-hover); }
 .zp-spec__card:active .zp-spec__media img { transform: scale(1.02); }
 .zp-spec__card:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
-@media (prefers-reduced-motion: reduce) { .zp-spec__media img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .zp-spec__media img, .zp-spec__media::after { transition: none; } }
 
 
 /* „Cum putem colabora”: intro + trei panouri albe cu contur fin pe fundalul gri al sectiunii. Un singur control pe
