@@ -612,6 +612,10 @@ body.zp {
 }
 .zp-logo:hover { color: var(--color-accent-press); opacity: 1; transform: scale(1.06); }
 @keyframes zp-marquee { to { transform: translateX(-100%); } }
+/* Aceeasi banda pe paginile Success fee, Fractional si Consultanta, imediat sub hero (cerut de Cristian, 10 dec 2026):
+   eticheta deasupra, linia discreta, logo-urile; o linie fina si dedesubt, ca pe Acasa */
+.zp-logos-band { padding-top: var(--space-7); border-bottom: 1px solid var(--color-border-neutral); }
+.zp-logos-band .zp-trust__label { margin-top: 0; margin-bottom: var(--space-6); }
 @media (prefers-reduced-motion: reduce) {
   .zp-marquee__track { animation: none; }
   .zp-marquee { justify-content: center; flex-wrap: wrap; }
@@ -1994,12 +1998,9 @@ body.zp {
    (2:1), asa ca o decupam spre dreapta, ca tinta sa ramana in centrul coloanei. */
 .zp-sf-hero__media { margin: 0; position: relative; }
 .zp-sf-hero__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 95% 50%; }
-/* Tenta calda si stinsa, ca fotografia de pe Fractional (bej, lumina naturala): pe Success fee si Consultanta scoatem din
-   culoare (rozul, albastrul) si adaugam putina caldura. Fractional ramane neatinsa (cerut de Cristian, 10 dec 2026). */
-.zp-sf-hero:not(.zp-fr-hero) .zp-sf-hero__media img,
-.zp-sol-hero__img { filter: saturate(0.35) sepia(0.3) brightness(1.02); }
-/* Fotografia de pe Consultanta e mai rece (geam, camasa albastra): o incalzim mai mult si o luminam putin */
-.zp-sf-hero.zp-co-hero .zp-sf-hero__media img { filter: saturate(0.5) sepia(0.4) brightness(1.12) contrast(0.94); }
+/* Fotografiile din hero (Success fee, Fractional, Consultanta) si panoul de solutii (Acasa, Solutii) folosesc variantele
+   „-rece”: tenta albastru-gri, ca fotografia cu lacatul de pe Consultanta (cerut de Cristian, 10 dec 2026). Tenta e
+   aplicata direct in fisiere; originalele raman in brand_assets. */
 @media (max-width: 899px) {
   .zp-sf-hero__panel { grid-template-columns: 1fr; min-height: 0; }
   .zp-sf-hero__content { padding: var(--space-7) var(--space-5) var(--space-6); }
