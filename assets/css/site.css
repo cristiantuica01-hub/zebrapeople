@@ -612,10 +612,9 @@ body.zp {
 }
 .zp-logo:hover { color: var(--color-accent-press); opacity: 1; transform: scale(1.06); }
 @keyframes zp-marquee { to { transform: translateX(-100%); } }
-/* Aceeasi banda pe paginile Success fee, Fractional si Consultanta, imediat sub hero (cerut de Cristian, 10 dec 2026):
-   eticheta deasupra, linia discreta, logo-urile; o linie fina si dedesubt, ca pe Acasa */
-.zp-logos-band { padding-top: var(--space-7); border-bottom: 1px solid var(--color-border-neutral); }
-.zp-logos-band .zp-trust__label { margin-top: 0; margin-bottom: var(--space-6); }
+/* Aceeasi banda pe paginile Success fee, Fractional, Consultanta si Solutii, imediat sub hero (cerut de Cristian, 10 dec 2026):
+   fara eticheta (ramane doar pe Acasa), doar logo-urile intre doua linii fine */
+.zp-logos-band { margin-top: var(--space-7); border-bottom: 1px solid var(--color-border-neutral); }
 @media (prefers-reduced-motion: reduce) {
   .zp-marquee__track { animation: none; }
   .zp-marquee { justify-content: center; flex-wrap: wrap; }
@@ -658,6 +657,8 @@ body.zp {
 }
 
 .zp-sol-cards { padding: 0 0 var(--space-section-tight); }
+/* Pe Solutii, cardurile vin dupa banda cu clienti: acelasi spatiu deasupra ca dedesubt */
+.zp-logos-band + .zp-sol-cards { padding-top: var(--space-section-tight); }
 .zp-sol-cards__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); }
 @media (min-width: 900px) { .zp-sol-cards__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .zp-sol-card {
@@ -1510,41 +1511,38 @@ body.zp {
   font-size: clamp(1rem, 0.954rem + 0.19vw, 1.125rem); font-weight: var(--fw-regular); line-height: 1.5;
   color: var(--color-text-muted); text-wrap: pretty;
 }
-.zp-home-specs__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-7) var(--space-5); }
-@media (min-width: 720px) { .zp-home-specs__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-/* Cardul: fotografie 4:3 fara text peste ea, apoi titlul cu sageata si descrierea. Tot cardul e link. */
-.zp-spec__card {
-  display: flex; flex-direction: column; height: 100%;
-  text-decoration: none; color: inherit; border-radius: var(--radius-lg);
-  -webkit-tap-highlight-color: transparent;
+.zp-home-specs__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+@media (min-width: 720px) { .zp-home-specs__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); } }
+/* Cardul: fotografia ocupa tot cardul, titlul mare, alb, centrat peste ea (dupa inspiratia trimisa de Cristian, 10 dec
+   2026). Fotografia sta aproape decolorata, sub un strat inchis plat pentru contrastul titlului; la hover (sau focus)
+   culoarea revine si imaginea se apropie putin. Se animeaza doar opacitatea si transform. Tot cardul e link. */
+.zp-spec-tile {
+  position: relative; isolation: isolate; display: grid; place-items: center; overflow: hidden;
+  aspect-ratio: 4 / 3; border-radius: var(--radius-lg); background: var(--color-surface-dark);
+  text-decoration: none; -webkit-tap-highlight-color: transparent;
 }
-.zp-spec__media { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--radius-lg); background: var(--color-bg-neutral); }
-/* Fotografiile stau aproape decolorate; la hover (sau focus) stratul dispare si culoarea revine. Se anima doar opacitatea. */
-.zp-spec__media::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  -webkit-backdrop-filter: saturate(0.3); backdrop-filter: saturate(0.3); transition: opacity 500ms var(--ease-out); }
-.zp-spec__card:hover .zp-spec__media::after, .zp-spec__card:focus-visible .zp-spec__media::after { opacity: 0; }
-.zp-spec__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
-/* Titlul si sageata pe acelasi rand: sageata magenta, in dreapta, semnaleaza ca tot cardul e link */
-/* Titlul si sageata centrate sub fotografie */
-.zp-spec__head { display: flex; align-items: baseline; justify-content: center; gap: var(--space-2); margin-top: var(--space-4); text-align: center; }
-/* Titlurile specializarilor: 18 -> 21px, ca „Sales & business development” sa incapa pe un rand */
-.zp-spec__title {
-  font-family: var(--font-display); font-size: clamp(1.125rem, 1.06rem + 0.27vw, 1.3125rem); white-space: nowrap; font-weight: var(--fw-bold);
-  line-height: 1.2; letter-spacing: var(--tracking-snug); color: var(--color-text); text-wrap: balance;
+@media (min-width: 720px) { .zp-spec-tile { aspect-ratio: 16 / 15; } }
+.zp-spec-tile__img {
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover;
+  transition: transform 600ms var(--ease-out);
 }
-.zp-spec__arrow {
-  flex: none; display: inline-block;
-  font-family: var(--font-display); font-size: 1.375rem; font-weight: var(--fw-bold); line-height: 1; color: var(--color-accent-press);
+.zp-spec-tile::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  -webkit-backdrop-filter: saturate(0.3); backdrop-filter: saturate(0.3); transition: opacity 500ms var(--ease-out);
+}
+.zp-spec-tile::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: rgba(20, 20, 24, 0.38); }
+.zp-spec-tile__title {
+  padding: 0 var(--space-6); text-align: center; color: #fff;
+  font-family: var(--font-display); font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.375rem); font-weight: var(--fw-semibold);
+  line-height: 1.12; letter-spacing: var(--tracking-tight); text-wrap: balance;
   transition: transform var(--duration-base) var(--ease-spring);
 }
-/* Descrierea: 15px, pe un rand pe desktop; cand trece pe doua, randurile sunt echilibrate */
-/* Pe tableta (3 carduri inguste) titlul poate trece pe doua randuri, centrat; pe desktop si mobil ramane pe unul */
-@media (min-width: 720px) and (max-width: 1099px) { .zp-spec__title { white-space: normal; text-wrap: balance; } }
-.zp-spec__card:hover .zp-spec__media img { transform: scale(1.04); }
-.zp-spec__card:hover .zp-spec__arrow { transform: translate(3px, -3px); color: var(--color-accent-hover); }
-.zp-spec__card:active .zp-spec__media img { transform: scale(1.02); }
-.zp-spec__card:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
-@media (prefers-reduced-motion: reduce) { .zp-spec__media img, .zp-spec__media::after { transition: none; } }
+.zp-spec-tile:hover .zp-spec-tile__img { transform: scale(1.04); }
+.zp-spec-tile:hover::before, .zp-spec-tile:focus-visible::before { opacity: 0; }
+.zp-spec-tile:hover .zp-spec-tile__title { transform: translateY(-2px); }
+.zp-spec-tile:active .zp-spec-tile__img { transform: scale(1.02); }
+.zp-spec-tile:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+@media (prefers-reduced-motion: reduce) { .zp-spec-tile__img, .zp-spec-tile::before, .zp-spec-tile__title { transition: none; } }
 
 
 /* „Cum putem colabora”: intro + trei panouri albe cu contur fin pe fundalul gri al sectiunii. Un singur control pe
