@@ -2178,39 +2178,34 @@ body.zp {
 }
 .zp-fr-hero .zp-sf-hero__media img { object-position: 58% 50%; }
 .zp-fr-hero .zp-sf-hero__title { max-width: 17ch; }
-/* Consultanta: acelasi panou; doua paragrafe sub titlu (al doilea mai aproape de primul); fotografia e verticala,
-   decupata pe graficele de pe masa */
+/* Consultanta: acelasi panou; doua paragrafe sub titlu (al doilea mai aproape de primul); fotografia e lata (doi oameni
+   care isi dau mana), decupata pe strangerea de mana */
 .zp-co-hero .zp-sf-hero__text + .zp-sf-hero__text { margin-top: var(--space-3); }
-.zp-co-hero .zp-sf-hero__media img { object-position: 50% 58%; }
-@media (max-width: 899px) { .zp-co-hero .zp-sf-hero__media img { object-position: 50% 60%; } }
-/* Consultanta — „Unde se blocheaza”: intrebarea si explicatia in stanga, blocajele pe randuri separate in dreapta
-   (linie fina intre ele, marcaj magenta scurt), apoi nota despre cu cine lucram, pe toata latimea */
-.zp-blockers { display: grid; gap: var(--space-6); }
-.zp-blockers__lead { margin-top: var(--space-4); max-width: 44ch; font-size: var(--lead-home, var(--fs-lead)); line-height: 1.6; color: var(--color-text-muted); text-wrap: pretty; }
-.zp-blockers__lead + .zp-blockers__lead { margin-top: var(--space-3); }
-.zp-blockers__list { list-style: none; margin: 0; padding: 0; border-top: var(--hairline) solid var(--color-border-neutral); }
-.zp-blockers__item {
-  position: relative; padding: var(--space-4) 0 var(--space-4) var(--space-6);
-  border-bottom: var(--hairline) solid var(--color-border-neutral);
-  font-size: var(--fs-body); line-height: 1.55; color: var(--color-text); text-wrap: pretty;
+.zp-co-hero .zp-sf-hero__media img { object-position: 42% 50%; }
+@media (max-width: 899px) { .zp-co-hero .zp-sf-hero__media img { object-position: 50% 40%; } }
+/* Consultanta — „Unde se blocheaza”: fotografia pe toata latimea, cu lacatul in partea stanga; cardul alb in dreapta are
+   intrebarea sus si blocajele numerotate jos, separate prin linii fine. Pe mobil fotografia sta deasupra, cardul sub ea. */
+.zp-blockstage { position: relative; overflow: hidden; border-radius: var(--radius-lg); background: var(--color-bg-neutral); }
+.zp-blockstage__img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; object-position: 0% 50%; }
+.zp-blockstage__card {
+  display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-7);
+  padding: var(--space-6) var(--space-5); background: var(--color-surface);
 }
-.zp-blockers__item::before {
-  content: ""; position: absolute; left: 0; top: calc(var(--space-4) + 0.7em); width: 14px; height: 2px;
-  border-radius: 2px; background: var(--color-accent-press);
+.zp-blockstage__title { font-size: clamp(1.625rem, 1.45rem + 0.75vw, 2.125rem); text-wrap: balance; }
+.zp-blockstage__list { list-style: none; margin: 0; padding: 0; }
+.zp-blockstage__list li {
+  display: flex; gap: var(--space-4); align-items: baseline; padding: var(--space-3) 0;
+  border-top: var(--hairline) solid var(--color-border-neutral);
+  font-size: var(--fs-body); line-height: 1.5; color: var(--color-text); text-wrap: pretty;
 }
-.zp-blockers__note {
-  margin-top: var(--space-7); max-width: 72ch; font-size: var(--fs-body); line-height: 1.7; color: var(--color-text-muted); text-wrap: pretty;
+.zp-blockstage__num {
+  flex: none; width: 1.5rem; font-size: var(--fs-xs); font-weight: var(--fw-semibold); letter-spacing: 0.04em;
+  color: var(--color-accent-press); font-variant-numeric: tabular-nums;
 }
 @media (min-width: 900px) {
-  .zp-blockers { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--space-9); align-items: start; }
-  .zp-blockers__item { font-size: 1.0625rem; }
-}
-/* Pe mobil, „Putem incepe cu unul dintre aceste blocaje” vine dupa lista, in ordinea textului */
-@media (max-width: 899px) {
-  .zp-blockers { display: flex; flex-direction: column; gap: 0; }
-  .zp-blockers__intro { display: contents; }
-  .zp-blockers__list { order: 1; margin-top: var(--space-6); }
-  .zp-blockers__lead + .zp-blockers__lead { order: 2; margin-top: var(--space-6); }
+  .zp-blockstage { display: grid; justify-items: end; min-height: 40rem; padding: var(--space-5); }
+  .zp-blockstage__img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+  .zp-blockstage__card { position: relative; width: min(50%, 36rem); padding: var(--space-7) var(--space-7) var(--space-6); border-radius: 12px; }
 }
 /* Eticheta cu numele serviciului (pastrat pentru cautari). Pe roz pal folosim nuanta inchisa a accentului, pentru contrast. */
 .zp-fr-hero__kicker { color: var(--color-accent-press); }
