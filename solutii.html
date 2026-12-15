@@ -301,24 +301,55 @@
     </div>
   </section>
 
-  <!-- Comparatia: criterii pe randuri (valoarea intai, modelul comercial spre final), modelele pe coloane, avantajul principal la final -->
+  <!-- Comparatia: criterii pe randuri, modelele pe coloane, avantajul principal la final; in fiecare celula ideea principala
+       e ingrosata, cu detaliul dedesubt. Pe telefon se alege un singur model, din butoane (site.js). -->
   <section class="zp-sol-compare" aria-labelledby="compare-title">
     <div class="zp-container">
       <div class="zp-sol-compare__head">
         <h2 class="zp-sol-compare__title" id="compare-title">Ce model de colaborare ți se potrivește?</h2>
         <p class="zp-sol-compare__sub">Compară cele trei modele de colaborare în funcție de nevoile companiei tale.</p>
       </div>
-      <div class="zp-compare" role="region" aria-labelledby="compare-title" tabindex="0">
-        <table class="zp-compare__table">
+      <div class="zp-cmp" data-zp-cmp data-show="1">
+        <div class="zp-cmp__tabs" role="group" aria-label="Alege modelul de colaborare">
+          <button type="button" class="zp-cmp__tab" data-col="1" aria-pressed="true">Success fee</button>
+          <button type="button" class="zp-cmp__tab" data-col="2" aria-pressed="false">Fractional</button>
+          <button type="button" class="zp-cmp__tab" data-col="3" aria-pressed="false">Consultanță</button>
+        </div>
+        <table class="zp-cmp__table" aria-labelledby="compare-title">
           <thead>
-            <tr><td></td><th scope="col">Success fee</th><th scope="col">Fractional Recruiting</th><th scope="col">Consultanță în recrutare</th></tr>
+            <tr><td></td><th scope="col" data-col="1">Success fee</th><th scope="col" data-col="2">Fractional Recruiting</th><th scope="col" data-col="3">Consultanță în recrutare</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Când se potrivește</th><td data-label="Success fee">Când ai o poziție de ocupat și vrei să externalizezi recrutarea</td><td data-label="Fractional Recruiting">Când ai angajări recurente și ai nevoie de capacitate suplimentară</td><td data-label="Consultanță în recrutare">Când vrei să îmbunătățești modul în care echipa ta recrutează</td></tr>
-            <tr><th scope="row">Cum te ajutăm</th><td data-label="Success fee">Gestionăm căutarea, evaluarea și prezentarea candidaților</td><td data-label="Fractional Recruiting">Preluăm activități recurente de recrutare, în limitele agreate</td><td data-label="Consultanță în recrutare">Analizăm procesele, construim soluții și sprijinim implementarea</td></tr>
-            <tr><th scope="row">Ce obții</th><td data-label="Success fee">Candidați evaluați și recomandați pentru rolul căutat</td><td data-label="Fractional Recruiting">Capacitate de recrutare agreată și vizibilitate asupra progresului</td><td data-label="Consultanță în recrutare">Procese mai clare, instrumente configurate și mai puțină muncă manuală</td></tr>
-            <tr><th scope="row">Model comercial</th><td data-label="Success fee">Onorariu la angajare</td><td data-label="Fractional Recruiting">Onorariu lunar, pentru capacitatea agreată</td><td data-label="Consultanță în recrutare">Cost stabilit în funcție de obiectivele proiectului</td></tr>
-            <tr class="zp-compare__verdict"><th scope="row">Principalul avantaj</th><td data-label="Success fee">Externalizezi recrutarea unui rol specific</td><td data-label="Fractional Recruiting">Susții un volum ridicat de recrutări fără să fie nevoie să angajezi un recrutor suplimentar</td><td data-label="Consultanță în recrutare">Îmbunătățești capacitatea internă de recrutare</td></tr>
+            <tr>
+              <th scope="row"><span class="zp-cmp__label"><span class="zp-cmp__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/></svg></span>Când se potrivește</span></th>
+              <td data-col="1" data-label="Success fee"><strong>Ai o poziție de ocupat</strong> <span>și vrei să externalizezi recrutarea</span></td>
+              <td data-col="2" data-label="Fractional Recruiting"><strong>Ai angajări recurente</strong> <span>și ai nevoie de capacitate suplimentară</span></td>
+              <td data-col="3" data-label="Consultanță în recrutare"><strong>Ai o echipă internă</strong> <span>și vrei să îmbunătățești modul în care recrutează</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="zp-cmp__label"><span class="zp-cmp__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.1L4 17l3 3 5.4-5.3a4 4 0 0 0 5.1-5.2L15 12l-3-3z"/></svg></span>Cum te ajutăm</span></th>
+              <td data-col="1" data-label="Success fee"><strong>Gestionăm recrutarea</strong> <span>căutarea, evaluarea și prezentarea candidaților</span></td>
+              <td data-col="2" data-label="Fractional Recruiting"><strong>Preluăm activități recurente</strong> <span>de recrutare, în limitele agreate</span></td>
+              <td data-col="3" data-label="Consultanță în recrutare"><strong>Analizăm procesele</strong> <span>construim soluții și sprijinim implementarea</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="zp-cmp__label"><span class="zp-cmp__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11M4 6.5l.8.8L6.3 5.6M4 12l.8.8 1.5-1.7M4 17.5l.8.8 1.5-1.7"/></svg></span>Ce obții</span></th>
+              <td data-col="1" data-label="Success fee"><strong>Candidați recomandați</strong> <span>și evaluați pentru rolul căutat</span></td>
+              <td data-col="2" data-label="Fractional Recruiting"><strong>Capacitate de recrutare</strong> <span>agreată, cu vizibilitate asupra progresului</span></td>
+              <td data-col="3" data-label="Consultanță în recrutare"><strong>Procese mai clare</strong> <span>instrumente configurate și mai puțină muncă manuală</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="zp-cmp__label"><span class="zp-cmp__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12.5" rx="2.5"/><path d="M3.5 10.5h17M7.5 15h3"/></svg></span>Model comercial</span></th>
+              <td data-col="1" data-label="Success fee"><strong>Onorariu la angajare</strong></td>
+              <td data-col="2" data-label="Fractional Recruiting"><strong>Onorariu lunar</strong> <span>pentru capacitatea agreată</span></td>
+              <td data-col="3" data-label="Consultanță în recrutare"><strong>Cost pe proiect</strong> <span>stabilit în funcție de obiective</span></td>
+            </tr>
+            <tr class="zp-cmp__verdict">
+              <th scope="row"><span class="zp-cmp__label"><span class="zp-cmp__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></span>Principalul avantaj</span></th>
+              <td data-col="1" data-label="Success fee"><strong>Externalizezi recrutarea unui rol specific</strong></td>
+              <td data-col="2" data-label="Fractional Recruiting"><strong>Susții un volum ridicat de recrutări fără să fie nevoie să angajezi un recrutor suplimentar</strong></td>
+              <td data-col="3" data-label="Consultanță în recrutare"><strong>Îmbunătățești capacitatea internă de recrutare pe termen lung</strong></td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -356,13 +387,15 @@
     </div>
   </section>
 
-  <!-- CTA final, acelasi stil ca pe homepage -->
+  <!-- CTA final: aceeasi caseta inchisa ca pe homepage, dar centrata, mai ingusta si fara bife -->
   <section class="zp-section zp-home-cta zp-sol-cta" aria-labelledby="cta-title">
     <div class="zp-container">
-      <div class="zp-cta">
-        <h2 class="zp-h2" id="cta-title">Hai să găsim modelul potrivit pentru compania ta</h2>
-        <p class="zp-cta__text">Discutăm despre nevoile de recrutare, capacitatea echipei tale și obiectivele pe care vrei să le atingi.</p>
-        <a class="zp-btn zp-btn--primary" href="/contact.html">Hai să discutăm</a>
+      <div class="zp-cta-split zp-cta-split--center">
+        <div class="zp-cta-split__main">
+          <h2 class="zp-cta-split__title" id="cta-title">Hai să găsim modelul potrivit pentru compania ta!</h2>
+          <p class="zp-cta-split__text">Discutăm despre nevoile de recrutare, capacitatea echipei tale și obiectivele pe care vrei să le atingi.</p>
+          <button class="zp-btn zp-btn--primary zp-cta-split__btn" type="button" data-zp-open-form><span>Vreau să angajez<svg class="zp-cta-split__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></button>
+        </div>
       </div>
     </div>
   </section>

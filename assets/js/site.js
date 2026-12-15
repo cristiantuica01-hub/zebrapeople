@@ -285,6 +285,18 @@
     }, { threshold: 0.4 }).observe(scene);
   });
 
+  /* Tabelul comparativ de pe Solutii: pe telefon, cele trei butoane aleg modelul afisat */
+  document.querySelectorAll('[data-zp-cmp]').forEach(function (cmp) {
+    var tabs = cmp.querySelectorAll('.zp-cmp__tab');
+    cmp.classList.add('is-ready');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        cmp.setAttribute('data-show', tab.getAttribute('data-col'));
+        tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t === tab)); });
+      });
+    });
+  });
+
   /* Panourile „Cum putem colabora”: butonul „+” deschide/inchide detaliile; se pot deschide mai multe deodata */
   Array.prototype.forEach.call(document.querySelectorAll('[data-zp-collab-toggle]'), function (btn) {
     var body = document.getElementById(btn.getAttribute('aria-controls'));
