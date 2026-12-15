@@ -576,7 +576,7 @@ body.zp {
 .zp-home-proof__blob--2 { left: 34%; top: 10%; width: 38%; height: 30%; opacity: .7; }
 .zp-home-proof__blob--3 { left: 42%; top: 62%; width: 30%; height: 40%; opacity: .45; }
 .zp-home-proof__blob--4 { right: 4%; top: 30%; width: 22%; height: 36%; opacity: .4; }
-.zp-home-proof__inner { position: relative; padding: clamp(3rem, 2.25rem + 2.5vw, 4.5rem) var(--gutter) clamp(2.5rem, 2rem + 2vw, 3.5rem); }
+.zp-home-proof__inner { position: relative; padding: clamp(3rem, 2.25rem + 2.5vw, 4.5rem) var(--gutter) var(--space-5); }
 .zp-proof__title {
   margin: 0; font-family: var(--font-display); font-size: var(--h2-std); font-weight: var(--fw-bold);
   line-height: 1.18; letter-spacing: var(--tracking-tight); color: var(--color-text); text-wrap: balance;
@@ -641,10 +641,19 @@ body.zp {
    (siluete PNG colorate din CSS prin mask) */
 .zp-trust { position: relative; border-top: 1px solid var(--color-border-neutral); padding: var(--space-7) 0; }
 .zp-trust__label {
-  margin: var(--space-7) auto 0; max-width: 62rem; text-align: center; font-family: var(--font-display);
+  position: relative; overflow: hidden; width: fit-content; padding-block: 0.25em;
+  margin: var(--space-8) auto 0; max-width: 62rem; text-align: center; font-family: var(--font-display);
   font-size: clamp(1rem, 0.94rem + 0.3vw, 1.1875rem); font-weight: var(--fw-semibold); letter-spacing: var(--tracking-snug); color: var(--color-text-muted);
 }
 .zp-trust__label strong { color: var(--color-text); font-weight: var(--fw-semibold); }
+/* Stralucirea: o fasie magenta cu margini moi trece peste text la ~6 secunde. Cu „lighten” coloreaza doar literele inchise,
+   fundalul deschis ramane neschimbat; asa se anima doar transform. */
+.zp-trust__label::after {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 30%; pointer-events: none; mix-blend-mode: lighten;
+  background: linear-gradient(100deg, transparent, var(--color-accent) 50%, transparent); transform: translateX(-100%);
+}
+@media (prefers-reduced-motion: no-preference) { .zp-trust__label::after { animation: zp-shine 6s ease-in-out 1s infinite; } }
+@keyframes zp-shine { 0% { transform: translateX(-100%); } 40%, 100% { transform: translateX(340%); } }
 .zp-marquee { display: flex; overflow: hidden; }
 .zp-marquee__track { flex: none; display: flex; margin: 0; padding: 0; list-style: none; animation: zp-marquee 40s linear infinite; }
 .zp-marquee__track li { flex: none; display: flex; align-items: center; height: 64px; padding: 0 3.25rem; }
@@ -691,6 +700,11 @@ body.zp {
 /* Homepage, sectiunea Solutii: acelasi banner si aceleasi carduri ca pe pagina Solutii; subtitlul centrat intre ele,
    pe un rand pe desktop (nu impartit in doua jumatati egale) */
 .zp-home-sol .zp-sol-hero__panel .zp-btn { margin-top: var(--space-6); }
+/* Pe Acasa si pe Solutii, de la 900px in sus, butonul sta la jumatatea distantei dintre titlu si marginea de jos */
+@media (min-width: 900px) {
+  .zp-sol-hero__content { justify-content: flex-start; padding-top: clamp(5rem, 2.8rem + 3.9vw, 6.25rem); padding-bottom: 0; }
+  .zp-sol-hero .zp-sol-hero__panel .zp-btn, .zp-home-sol .zp-sol-hero__panel .zp-btn { margin-block: auto; }
+}
 .zp-home-sol__intro {
   margin: var(--space-7) auto var(--space-6); text-align: center;
   font-size: var(--lead-home); line-height: 1.55; color: var(--color-text-muted); text-wrap: pretty;
@@ -1118,7 +1132,7 @@ body.zp {
 .zp-cta-split__title { margin: 0; font-family: var(--font-display); font-size: var(--h2-std); font-weight: var(--fw-bold);
   line-height: 1.18; letter-spacing: var(--tracking-tight); color: var(--color-on-dark); text-wrap: balance; }
 .zp-cta-split__text { margin: var(--space-4) 0 0; font-size: var(--lead-home); line-height: 1.6; color: var(--color-on-dark-muted); text-wrap: pretty; }
-.zp-cta-split__btn { margin-top: 1.75rem; gap: var(--space-2); }
+.zp-cta-split__btn { margin-top: var(--space-6); gap: var(--space-2); }
 .zp-cta-split__arrow { display: inline-block; vertical-align: -2px; margin-left: var(--space-2); width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
   transition: transform var(--duration-base) var(--ease-spring); }
 .zp-cta-split__btn:hover .zp-cta-split__arrow { transform: translateX(3px); }
@@ -1133,7 +1147,8 @@ body.zp {
 @media (max-width: 479px) { .zp-cta-split__btn { width: 100%; justify-content: center; text-align: center; line-height: 1.35; text-wrap: balance; } }
 @media (min-width: 768px) { .zp-cta-split { flex-direction: row; align-items: center; gap: var(--space-8); } .zp-cta-split__main { flex: 1 1 auto; min-width: 0; } .zp-cta-split__list { flex: none; } }
 @media (min-width: 1200px) { .zp-cta-split__main { flex-shrink: 0; } .zp-cta-split__title { white-space: nowrap; } .zp-cta-split__text { max-width: 36rem; } }
-@media (min-width: 1024px) { .zp-cta-split { padding: var(--space-9) 5rem; } }
+/* Butonul la jumatatea distantei dintre text si marginea de jos: aceeasi valoare deasupra si dedesubt */
+@media (min-width: 1024px) { .zp-cta-split { padding: var(--space-9) 5rem 3.25rem; } .zp-cta-split__btn { margin-top: 3.25rem; } }
 
 /* ==========================================================================
    Resurse
