@@ -63,7 +63,7 @@ Vizual: panou roz pal; titlul și imaginea (`brand_assets/fractional-baza-candid
 
 - **Ce informații primești:** Profiluri, evaluări și istoricul discuțiilor.
 - **Cum le folosești ulterior:** Următoarea căutare poate porni de la candidați pe care îi cunoști deja.
-- **Accesibilitate:** De la începutul colaborării stabilim cine are acces la date și cum se face transferul acestora, pe parcursul colaborării și la finalul ei.
+- **Controlul datelor:** De la începutul colaborării stabilim cine are acces la date și cum se face transferul acestora, pe parcursul colaborării și la finalul ei.
 
 ## Întrebări frecvente
 
