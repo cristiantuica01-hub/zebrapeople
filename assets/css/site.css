@@ -567,10 +567,8 @@ body.zp {
 .zp-home .zp-offers__sub,
 .zp-home .zp-res-entries__sub { max-width: 880px; margin-inline: auto; font-size: var(--lead-home); line-height: 1.55; text-wrap: balance; }
 
-/* Construim echipe: sectiune separata pe fundal gri, sub specializari; bloc centrat pe o singura coloana — titlu 34px,
-   la 24px de text (max. 3 randuri), cele doua cifre (magenta) pe acelasi rand, apoi o linie despre clienti. */
-/* „Construim echipe”: dupa Call to Action 01 (21st.dev). Fond neutru cu forme albe estompate, bloc centrat
-   (titlu, text, doua cifre), apoi banda cu clientii care defileaza continuu. */
+/* „Construim echipe”: fond neutru cu forme albe estompate; textul in stanga, fotografia cu notificari si cele doua cifre
+   in dreapta (dupa inspiratia trimisa de Cristian, 15 dec 2026), apoi banda cu clientii care defileaza continuu. */
 .zp-home-proof { position: relative; overflow: hidden; background: var(--color-bg-neutral); border-top: 1px solid var(--color-border-neutral); border-bottom: 1px solid var(--color-border-neutral); }
 .zp-home-proof__bg { position: absolute; inset: 0; pointer-events: none; }
 .zp-home-proof__blob { position: absolute; border-radius: 12px; background: var(--color-surface); opacity: .55; filter: blur(28px); }
@@ -578,20 +576,67 @@ body.zp {
 .zp-home-proof__blob--2 { left: 34%; top: 10%; width: 38%; height: 30%; opacity: .7; }
 .zp-home-proof__blob--3 { left: 42%; top: 62%; width: 30%; height: 40%; opacity: .45; }
 .zp-home-proof__blob--4 { right: 4%; top: 30%; width: 22%; height: 36%; opacity: .4; }
-.zp-home-proof__inner { position: relative; padding: clamp(3rem, 2.25rem + 2.5vw, 4.5rem) 0 clamp(2.5rem, 2rem + 2vw, 3.5rem); text-align: center; }
+.zp-home-proof__inner { position: relative; padding: clamp(3rem, 2.25rem + 2.5vw, 4.5rem) var(--gutter) clamp(2.5rem, 2rem + 2vw, 3.5rem); }
 .zp-proof__title {
-  margin: 0 auto; font-family: var(--font-display); font-size: var(--h2-std); font-weight: var(--fw-bold);
+  margin: 0; font-family: var(--font-display); font-size: var(--h2-std); font-weight: var(--fw-bold);
   line-height: 1.18; letter-spacing: var(--tracking-tight); color: var(--color-text); text-wrap: balance;
 }
-.zp-proof__text { max-width: 960px; margin: var(--space-5) auto 0; font-size: var(--lead-home); line-height: 1.6; color: var(--color-text-body); text-wrap: balance; }
-.zp-stats { display: flex; justify-content: center; gap: var(--space-9); margin: var(--space-7) 0 0; }
+.zp-proof__text { max-width: 56ch; margin: var(--space-5) 0 0; font-size: var(--lead-home); line-height: 1.6; color: var(--color-text-body); text-wrap: pretty; }
+.zp-proof__text + .zp-proof__text { margin-top: var(--space-4); }
+.zp-proof-split { display: grid; gap: var(--space-8); }
+.zp-proof-split__side { min-width: 0; }
+@media (min-width: 960px) {
+  .zp-proof-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: var(--space-9); align-items: center; }
+}
+/* Fotografia decupata (fond transparent) sta pe panoul albastru-gri si il depaseste putin sus; peste ea, notificarile */
+.zp-scene { position: relative; max-width: 560px; margin: 0 auto; }
+.zp-scene__panel { position: absolute; inset: 11% 0 0; border-radius: var(--radius-lg); background: #C9D6DF; }
+.zp-scene__img { position: relative; display: block; width: 93%; height: auto; margin: 0 auto; }
+.zp-notif {
+  position: absolute; display: flex; align-items: center; gap: var(--space-3); padding: 0.625rem 0.875rem 0.625rem 0.625rem;
+  border: 1px solid var(--color-border-neutral); border-radius: 12px; background: var(--color-surface); white-space: nowrap;
+}
+.zp-notif__icon { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #FBE6F9; color: var(--color-accent-press); }
+.zp-notif__icon svg { width: 18px; height: 18px; }
+.zp-notif__title, .zp-notif__sub { display: block; }
+.zp-notif__title { font-family: var(--font-display); font-size: 0.9375rem; font-weight: var(--fw-bold); line-height: 1.3; color: var(--color-text); }
+.zp-notif__sub { font-size: 0.8125rem; line-height: 1.4; color: var(--color-text-muted); }
+.zp-notif--lista    { right: -5%; top: 62%;    --note-in: 200ms;  --note-float: 5.2s; }
+.zp-notif--interviu { left: -5%;  top: 55%;    --note-in: 900ms;  --note-float: 4.6s; }
+.zp-notif--oferta   { left: 20%;  bottom: -8%; --note-in: 1600ms; --note-float: 5.8s; }
+/* Notificarile apar pe rand, in ordinea din proces (lista scurta, interviu, oferta), cand sectiunea ajunge pe ecran
+   (clasele vin din site.js), apoi plutesc usor, fiecare in ritmul ei. Cu mouse-ul pe imagine se opresc.
+   Fara JavaScript sau cu „reduced motion” sunt vizibile si stau pe loc. */
+@media (prefers-reduced-motion: no-preference) {
+  .zp-scene.is-armed .zp-notif { opacity: 0; }
+  .zp-scene.is-live .zp-notif {
+    opacity: 1;
+    animation: zp-notif-in 600ms var(--ease-spring) var(--note-in) backwards,
+               zp-notif-float var(--note-float) ease-in-out calc(var(--note-in) + 600ms) infinite;
+  }
+  .zp-scene.is-live:hover .zp-notif { animation-play-state: running, paused; }
+}
+@keyframes zp-notif-in { from { opacity: 0; transform: translateY(18px) scale(.9); } }
+@keyframes zp-notif-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@media (max-width: 599px) {
+  .zp-scene__img { width: 100%; }
+  .zp-notif { gap: var(--space-2); padding: 0.4375rem 0.625rem 0.4375rem 0.4375rem; }
+  .zp-notif__icon { width: 26px; height: 26px; border-radius: 8px; }
+  .zp-notif__icon svg { width: 15px; height: 15px; }
+  .zp-notif__title { font-size: 0.8125rem; }
+  .zp-notif__sub { font-size: 0.75rem; }
+  .zp-notif--interviu { left: -6px; top: 48%; }
+  .zp-notif--lista { right: -6px; top: 72%; }
+  .zp-notif--oferta { left: -6px; top: 98%; bottom: auto; }
+}
+.zp-stats { display: flex; justify-content: center; gap: var(--space-9); margin: var(--space-8) 0 0; }
 .zp-stats__item { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
 .zp-stats__value {
   font-family: var(--font-display); font-size: clamp(2.25rem, 1.88rem + 1.52vw, 3rem); font-weight: var(--fw-bold);
   line-height: 1; letter-spacing: var(--tracking-tight); color: var(--color-accent-press);
 }
 .zp-stats__label { margin: 0; font-size: var(--fs-body); line-height: 1.5; color: var(--color-text-muted); }
-@media (max-width: 599px) { .zp-stats { gap: var(--space-7); } }
+@media (max-width: 599px) { .zp-stats { gap: var(--space-7); margin-top: 5rem; } }
 /* Eticheta pe doua tonuri sub cifre; dedesubt, separata de o linie discreta, banda cu logo-urile
    (siluete PNG colorate din CSS prin mask) */
 .zp-trust { position: relative; border-top: 1px solid var(--color-border-neutral); padding: var(--space-7) 0; }

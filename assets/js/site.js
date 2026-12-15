@@ -273,6 +273,18 @@
     });
   }
 
+  /* Notificarile din „Construim echipe” (Acasa): apar pe rand prima data cand imaginea ajunge pe ecran, apoi plutesc
+     usor (animatiile sunt in CSS). Fara IntersectionObserver raman vizibile, pe loc. */
+  document.querySelectorAll('[data-zp-scene]').forEach(function (scene) {
+    if (!('IntersectionObserver' in window)) return;
+    scene.classList.add('is-armed');
+    new IntersectionObserver(function (entries, io) {
+      if (!entries[0].isIntersecting) return;
+      scene.classList.add('is-live');
+      io.disconnect();
+    }, { threshold: 0.4 }).observe(scene);
+  });
+
   /* Panourile „Cum putem colabora”: butonul „+” deschide/inchide detaliile; se pot deschide mai multe deodata */
   Array.prototype.forEach.call(document.querySelectorAll('[data-zp-collab-toggle]'), function (btn) {
     var body = document.getElementById(btn.getAttribute('aria-controls'));
