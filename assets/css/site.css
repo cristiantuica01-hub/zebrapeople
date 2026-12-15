@@ -2319,10 +2319,14 @@ body.zp {
 /* Eticheta cu numele serviciului (pastrat pentru cautari). Pe roz pal folosim nuanta inchisa a accentului, pentru contrast. */
 .zp-fr-hero__kicker { color: var(--color-accent-press); }
 
-/* „Când este cel mai potrivit să apelezi la acest serviciu?”: trei casete cu gradient roz discret, cerut explicit de
+/* Situatiile in care serviciul se potriveste: titlul pe un singur rand pe desktop (mai mic decat celelalte; sub 1000px umple randul, fara
+   rupere la jumatate), apoi trei casete cu gradient roz discret, cerut explicit de
    Cristian (15 dec 2026), ca situatiile sa iasa in evidenta; exceptie de la regula fara gradiente din design system. */
+.zp-fr-when__head { max-width: none; }
+.zp-fr-when__head .zp-h2 { text-wrap: wrap; }
+@media (min-width: 1000px) { .zp-fr-when__head .zp-h2 { white-space: nowrap; font-size: min(2.3vw, 1.75rem); } }
 .zp-fr-when { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
-.zp-fr-when li { padding: var(--space-5); border-radius: 20px; background: linear-gradient(155deg, #FACDF4 0%, #FCE3F9 45%, #FDF5FC 100%); }
+.zp-fr-when li { padding: var(--space-5); border-radius: 20px; background: linear-gradient(155deg, #FCEAFA 0%, #FDF4FC 50%, #FEFAFE 100%); }
 .zp-fr-when__num { display: block; font-family: var(--font-display); font-size: 2.5rem; font-weight: var(--fw-black); line-height: 1; letter-spacing: var(--tracking-tight); color: var(--color-accent-press); }
 .zp-fr-when h3 { margin-top: var(--space-4); font-size: var(--fs-row-title); font-weight: var(--fw-bold); line-height: 1.25; letter-spacing: var(--tracking-snug); text-wrap: balance; }
 .zp-fr-when p { margin-top: var(--space-3); color: var(--color-text-body); text-wrap: pretty; }
@@ -2370,10 +2374,9 @@ body.zp {
 .zp-fr-base dd { margin: var(--space-2) 0 0; color: var(--color-text-body); text-wrap: pretty; }
 @media (min-width: 900px) {
   .zp-fr-base { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-9); padding: 3.5rem; }
-  /* cele trei raspunsuri impart egal inaltimea coloanei din stanga */
-  .zp-fr-base dl { display: grid; grid-auto-rows: 1fr; }
-  .zp-fr-base dl > div { display: flex; flex-direction: column; justify-content: center; }
-  .zp-fr-base dl > div + div { margin-top: 0; padding-top: 0; }
+  /* cele trei raspunsuri: acelasi spatiu deasupra si dedesubtul liniilor, centrate fata de coloana din stanga */
+  .zp-fr-base dl { align-self: center; }
+  .zp-fr-base dl > div + div { margin-top: 1.875rem; padding-top: 1.875rem; }
   .zp-fr-base dt { font-size: var(--fs-row-title); }
   .zp-fr-base dd { font-size: 1.125rem; line-height: 1.6; }
 }

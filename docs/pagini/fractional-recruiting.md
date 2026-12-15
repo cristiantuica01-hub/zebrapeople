@@ -12,7 +12,7 @@ Propus de Cristian, corectat: 31 octombrie 2026. Restructurat de Cristian: 8 dec
 - Regulă (8 dec 2026): un ATS complet sau instrumente AI dedicate NU se prezintă ca incluse automat în orice abonament. Sunt posibilități definite în funcție de proiect.
 - Regulă (15 dec 2026): pagina vorbește doar despre recrutarea pe care o preluăm. Configurarea ATS-ului, procesele, modelele de interviu, automatizările și instrumentele AI țin de pagina Consultanță în recrutare.
 
-Ordinea secțiunilor (15 dec 2026): 1. Hero · 2. Logo-uri clienți · 3. Când este cel mai potrivit să apelezi la acest serviciu? · 4. Ce preluăm din recrutarea echipei tale? · 5. Baza de candidați · 6. FAQ · 7. CTA final. Au fost scoase „Cum te putem ajuta”, cele două panouri (recrutare + sisteme) și Zebra Talent System, varianta circulară; textele lor sunt în istoricul git (5de4017).
+Ordinea secțiunilor (15 dec 2026): 1. Hero · 2. Logo-uri clienți · 3. Situațiile (Îți oferim capacitatea de recrutare…) · 4. Ce preluăm din recrutarea echipei tale? · 5. Baza de candidați · 6. FAQ · 7. CTA final. Au fost scoase „Cum te putem ajuta”, cele două panouri (recrutare + sisteme) și Zebra Talent System, varianta circulară; textele lor sunt în istoricul git (5de4017).
 
 ---
 
@@ -26,7 +26,9 @@ Preluăm recrutarea pentru rolurile agreate și aducem experiența Zebra în ech
 
 Vizual: două coloane, ca pe Success fee. Fundal roz pal în stânga, fotografia (`brand_assets/fractional-hero.jpg`) în dreapta.
 
-## Când este cel mai potrivit să apelezi la acest serviciu?
+## Îți oferim capacitatea de recrutare de care ai nevoie, fără să extinzi permanent echipa.
+
+Titlul a fost mutat aici din CTA-ul final (Cristian, 15 dec 2026), în locul întrebării „Când este cel mai potrivit să apelezi la acest serviciu?”. CTA-ul are doar titlu și buton.
 
 Vizual: trei casete numerotate, cu gradient roz discret (cerut explicit de Cristian, 15 dec 2026; excepție de la regula fără gradiente).
 
@@ -61,15 +63,15 @@ Vizual: panou roz pal; titlul și imaginea (`brand_assets/fractional-baza-candid
 
 - **Ce informații primești:** Profiluri, evaluări și istoricul discuțiilor.
 - **Cum le folosești ulterior:** Următoarea căutare poate porni de la candidați pe care îi cunoști deja.
-- **Cum rămân accesibile:** Stabilim de la început cine are acces la date și ce se transferă la final.
+- **Accesibilitate:** De la începutul colaborării stabilim cine are acces la date și cum se face transferul acestora, pe parcursul colaborării și la finalul ei.
 
 ## Întrebări frecvente
 
-Text final de la Cristian (8 dec 2026), în ordinea lui. Principiu: Fractional nu înseamnă închirierea unui recrutor pe ore, ci acces la capacitate recurentă de recrutare, coordonare și infrastructură. Implementările tehnice complexe (ATS nou, sisteme de sourcing complete, licențe) rămân proiecte separate, nu sunt incluse automat în onorariul lunar.
+Text final de la Cristian (8 dec 2026), în ordinea lui; răspunsurile despre cost și ATS, ajustate pe 15 dec 2026. Principiu: Fractional nu înseamnă închirierea unui recrutor pe ore, ci acces la capacitate recurentă de recrutare, coordonare și infrastructură. Implementările tehnice complexe (ATS nou, sisteme de sourcing complete, licențe) rămân proiecte separate, nu sunt incluse automat în onorariul lunar.
 
 ### Cum funcționează și cât costă?
 
-Fractional Recruiting funcționează pe baza unui abonament lunar, cu o durată inițială de minimum 3 luni. Această perioadă ne permite să înțelegem nevoile companiei, să stabilim prioritățile, să implementăm procesele agreate și să construim un pipeline relevant de candidați.
+Fractional Recruiting funcționează pe baza unui abonament lunar, cu o durată inițială de minimum 3 luni. Această perioadă ne permite să înțelegem nevoile companiei, să stabilim prioritățile și să construim un pipeline relevant de candidați.
 
 Pe măsură ce colaborarea avansează, acumulăm informații despre piață, dezvoltăm relații cu profesioniști relevanți și optimizăm căutările. Astfel, valoarea serviciului se consolidează în timp, inclusiv pentru recrutările viitoare.
 
@@ -85,7 +87,7 @@ Nu. Putem lucra direct cu managerii responsabili de angajare sau alături de ech
 
 ### Putem include și sisteme de sourcing, ATS sau automatizări?
 
-Da. În funcție de nevoile companiei, putem construi pipeline-uri de candidați, îmbunătăți procesele de sourcing și evaluare sau configura instrumentele de recrutare existente. Implementările tehnice mai complexe, integrarea unor aplicații noi și costurile licențelor se stabilesc separat, în funcție de proiect.
+Abonamentul acoperă recrutarea pentru rolurile agreate și putem lucra direct în ATS-ul pe care îl folosești deja. Configurarea unui ATS, automatizările și procesele pentru echipa internă țin de serviciul nostru de consultanță în recrutare și se stabilesc separat, în funcție de proiect.
 
 ### Unde sunt păstrate informațiile despre candidați și cine are acces la ele?
 
@@ -100,7 +102,5 @@ Stabilim de la început cum se face transferul activității. În funcție de ac
 Principiu (8 dec 2026): pagina explică deja ce preluăm și ce construim, deci CTA-ul vinde discuția, nu reexplică serviciul. Mesaj scurt, legat de planurile de creștere ale clientului. Design: identic cu CTA-ul de pe homepage, ca toate CTA-urile de pe site (bloc antracit, conținut centrat, butonul dedesubt).
 
 ## Recrutarea trebuie să țină pasul cu planurile companiei tale.
-
-Îți oferim capacitatea de recrutare și sprijinul necesar pentru a construi procese mai eficiente, fără să extinzi permanent echipa.
 
 [Hai să discutăm] → /contact

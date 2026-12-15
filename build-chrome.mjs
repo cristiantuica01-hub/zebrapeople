@@ -59,6 +59,7 @@ function partial(name, file) {
 }
 
 const decode = (s) => s
+  .replace(/<\/p>\s*<p[^>]*>/g, ' ')
   .replace(/<[^>]+>/g, '')
   .replace(/&nbsp;/g, ' ')
   .replace(/&amp;/g, '&')
