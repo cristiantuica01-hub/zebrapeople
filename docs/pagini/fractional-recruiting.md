@@ -1,12 +1,14 @@
-# Pagina Fractional Recruiting – text final
+# Pagina Recrutare fracțională (Fractional Recruiting) – text final
+
+Denumirea vizibilă pe tot site-ul e „Recrutare fracțională” (Cristian, 15 dec 2026); „Fractional Recruiting” rămâne doar în title și în datele structurate, pentru căutări. URL-ul nu se schimbă.
 
 Propus de Cristian, corectat: 31 octombrie 2026. Restructurat de Cristian: 8 decembrie 2026. Text rescris de Cristian: 8 decembrie 2026 (runda 3). Restructurat din nou: 15 decembrie 2026, ca pagina să promită un singur serviciu. Sursa de adevăr pentru /fractional-recruiting.
 
 - URL: /fractional-recruiting
-- Title: Fractional Recruiting | Zebra People
-- Meta description: Fractional Recruiting pentru angajări recurente: preluăm recrutarea pentru rolurile agreate, cu rapoarte săptămânale și o bază de candidați pe care o poți reutiliza.
+- Title: Recrutare fracțională (Fractional Recruiting) | Zebra People
+- Meta description: Recrutare fracțională pentru angajări recurente: preluăm recrutarea pentru rolurile agreate, cu rapoarte săptămânale și o bază de candidați pe care o poți reutiliza.
 - Schema: Service + FAQPage (din FAQ-ul vizibil)
-- Butoane: „Hai să discutăm” în hero și în CTA-ul final, spre pagina Contact. Butonul din meniu rămâne „Vreau să angajez”.
+- Butoane: „Află mai multe” în hero, coboară la prima secțiune; „Hai să discutăm” în CTA-ul final, spre pagina Contact. Butonul din meniu rămâne „Vreau să angajez”.
 - „Talent Partner” nu e numele serviciului; poate descrie relația cu clientul, în text.
 - Poziționare (8 dec 2026): „partener de recrutare”, nu promisiunea unui recruiter exclusiv/dedicat full-time. Lasă loc atât pentru capacitate partajată, cât și pentru suport mai amplu.
 - Regulă (8 dec 2026): un ATS complet sau instrumente AI dedicate NU se prezintă ca incluse automat în orice abonament. Sunt posibilități definite în funcție de proiect.
@@ -16,13 +18,18 @@ Ordinea secțiunilor (15 dec 2026): 1. Hero · 2. Logo-uri clienți · 3. Situa�
 
 ---
 
-Etichetă deasupra H1: FRACTIONAL RECRUITING (păstrată pentru căutări; H1-ul e beneficiul clientului — Cristian, 8 dec 2026)
+Etichetă deasupra H1: RECRUTARE FRACȚIONALĂ (numele serviciului; H1-ul e beneficiul clientului — Cristian, 8 și 15 dec 2026)
 
-# Un partener dedicat recrutării, integrat în echipa ta
+# Extindem capacitatea de recrutare a echipei tale
 
-Preluăm recrutarea pentru rolurile agreate și aducem experiența Zebra în echipa ta. Ai capacitate suplimentară, rapoarte săptămânale și o bază de candidați pe care o poți reutiliza, fără să angajezi un recruiter intern.
+- Acționăm ca o extensie a echipei tale interne
+- Gestionăm căutarea, evaluarea și coordonarea interviurilor
+- Lucrăm direct cu managerii implicați în procesul de angajare
+- Primești rapoarte săptămânale cu progresul, feedbackul candidaților și blocajele
+- Construim și actualizăm baza de candidați în sistemul tău, pentru proiectele viitoare
+- Ai acces la know-how de recrutare fără să angajezi un recruiter suplimentar
 
-[Hai să discutăm] → /contact
+[Află mai multe] → prima secțiune
 
 Vizual: două coloane, ca pe Success fee. Fundal roz pal în stânga, fotografia (`brand_assets/fractional-hero.jpg`) în dreapta.
 
@@ -71,7 +78,7 @@ Text final de la Cristian (8 dec 2026), în ordinea lui; răspunsurile despre co
 
 ### Cum funcționează și cât costă?
 
-Fractional Recruiting funcționează pe baza unui abonament lunar, cu o durată inițială de minimum 3 luni. Această perioadă ne permite să înțelegem nevoile companiei, să stabilim prioritățile și să construim un pipeline relevant de candidați.
+Recrutarea fracțională funcționează pe baza unui abonament lunar, cu o durată inițială de minimum 3 luni. Această perioadă ne permite să înțelegem nevoile companiei, să stabilim prioritățile și să construim un pipeline relevant de candidați.
 
 Pe măsură ce colaborarea avansează, acumulăm informații despre piață, dezvoltăm relații cu profesioniști relevanți și optimizăm căutările. Astfel, valoarea serviciului se consolidează în timp, inclusiv pentru recrutările viitoare.
 

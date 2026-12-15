@@ -6,17 +6,22 @@ Propus de Cristian, corectat: 31 octombrie 2026. Sursa de adevăr pentru /recrut
 - Title: Recrutare pe success fee | Zebra People
 - Meta description: Recrutare pe success fee pentru roluri de Sales & Finance în România: căutare dedicată, evaluare pe criterii agreate, onorariu plătit doar la angajare.
 - Schema: Service + FAQPage (din FAQ-ul vizibil)
-- Buton: „Vreau să angajez” (același formular ca pe tot site-ul)
+- Butoane: „Află mai multe” în hero, coboară la „Când te putem ajuta”; „Vreau să angajez” în rest (același formular ca pe tot site-ul)
 
 ---
 
-# Recrutare pe success fee pentru roluri de Sales & Finance
+Etichetă: Recrutare Success Fee
 
-Ai un rol de ocupat? Preluăm căutarea și selecția pentru poziții comerciale și financiare, de la specialiști la conducere. Clarificăm profilul, abordăm candidații relevanți și coordonăm procesul până la acceptarea ofertei.
+# Recrutare specializată pentru roluri comerciale și financiare
 
-Onorariul de recrutare se plătește doar la angajare, în condițiile contractului.
+- Căutăm direct candidați relevanți, inclusiv pe cei care nu aplică la anunțuri
+- Analizăm piața și îți oferim repere salariale pentru profilul căutat
+- Evaluăm candidații în funcție de cerințele specifice rolului
+- Primești o listă scurtă de candidați, cu argumente pentru fiecare recomandare
+- Urmărești progresul căutării prin rapoarte săptămânale
+- Beneficiezi de garanție de înlocuire, conform contractului
 
-[Vreau să angajez]
+[Află mai multe]
 
 ## Când te putem ajuta
 
@@ -78,7 +83,7 @@ După discuția despre rol, primești o propunere cu scopul căutării, planul d
 
 Onorariul de recrutare este datorat numai dacă angajezi un candidat prezentat de noi, în condițiile contractului. Momentul facturării și termenul de plată sunt precizate de la început.
 
-Ai nevoi de angajare constante? Vezi [Fractional Recruiting](/fractional-recruiting).
+Ai nevoi de angajare constante? Vezi [Recrutare fracțională](/fractional-recruiting).
 
 [Vreau să angajez]
 
@@ -106,11 +111,11 @@ Oferim o garanție de înlocuire, în condițiile stabilite prin contract. Perio
 
 ### Ce se întâmplă dacă apar mai multe roluri?
 
-Putem continua prin proiecte individuale pe success fee sau putem analiza o colaborare Fractional Recruiting, dacă ai nevoie de capacitate constantă de recrutare. Alegerea depinde de numărul de roluri, de ritmul angajărilor și de implicarea pe care o vrei de la noi.
+Putem continua prin proiecte individuale pe success fee sau putem analiza o colaborare de recrutare fracțională, dacă ai nevoie de capacitate constantă de recrutare. Alegerea depinde de numărul de roluri, de ritmul angajărilor și de implicarea pe care o vrei de la noi.
 
-### Care este diferența dintre success fee și Fractional Recruiting?
+### Care este diferența dintre success fee și recrutarea fracțională?
 
-Recrutarea pe success fee e potrivită pentru una sau câteva poziții: plătești doar la angajare, pentru fiecare rol. Fractional Recruiting e potrivit pentru angajări recurente: preluăm o parte din activitatea de recrutare a companiei, cu o capacitate agreată și un onorariu lunar.
+Recrutarea pe success fee e potrivită pentru una sau câteva poziții: plătești doar la angajare, pentru fiecare rol. Recrutarea fracțională e potrivită pentru angajări recurente: preluăm o parte din activitatea de recrutare a companiei, cu o capacitate agreată și un onorariu lunar.
 
 ## CTA final
 

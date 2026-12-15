@@ -1,122 +1,71 @@
 # Pagina Consultanță în recrutare – text final
 
-Aprobat de Cristian: 31 octombrie 2026. Sursa de adevăr pentru pagina /consultanta-recrutare.
+Aprobat de Cristian: 31 octombrie 2026. Restructurat și aprobat din nou: 15 decembrie 2026, după o pagină de test. Sursa de adevăr pentru pagina /consultanta-recrutare. Versiunea anterioară e în istoricul git.
 
 - URL: /consultanta-recrutare
 - Title: Consultanță în recrutare | Zebra People
 - Meta description: Consultanță în recrutare pentru echipele interne din România: procese clare, evaluare pe criterii, automatizări cu verificare umană și training în recrutare.
-- Indexare: da (se scoate noindex), în sitemap
+- Indexare: da, în sitemap
 - Schema: Service + FAQPage (generată din FAQ-ul vizibil)
-- Buton: „Vreau să angajez” (același ca pe tot site-ul, același formular). Pe această pagină, câmpul „Rolul căutat” apare ca „Ce vrei să îmbunătățești?”; câmp ascuns sursa=consultanta.
+- Butoane: „Află mai multe” (hero, coboară la „Unde se blochează recrutarea”) și „Discută despre consultanță” (CTA final, spre pagina Contact). Butonul din meniu rămâne „Vreau să angajez”; în formularul lui, pe această pagină, câmpul „Rolul căutat” apare ca „Ce vrei să îmbunătățești?” (câmp ascuns sursa=consultanta).
+- Prioritate: un HR Manager trebuie să vadă rapid ce rămâne la echipa lui („Ce primești”).
+
+Ordinea secțiunilor: 1. Hero (stetoscopul și bifele) · 2. Logo-uri clienți · 3. Unde se blochează recrutarea · 4. Cum te putem ajuta · 5. Cum lucrăm · 6. FAQ · 7. CTA final · 8. Cauți sprijin direct pentru angajări? Secțiunea „Cum putem colabora” a fost scoasă.
 
 ---
 
-## Hero
+## Hero (text și bife în stânga, stetoscopul în dreapta)
 
-# Consultanță în recrutare pentru echipele interne din România
+# Consultanță în recrutare pentru echipele interne
 
-Ajutăm echipele interne să definească mai clar rolurile, să evalueze candidații pe criterii relevante și să reducă munca manuală din recrutare.
+- Definim rolurile și criteriile de selecție împreună cu managerii
+- Creăm fișe de evaluare pentru a compara candidații pe aceleași criterii
+- Pregătim managerii să conducă interviuri și să ofere feedback relevant
+- Identificăm activitățile care întârzie angajările și simplificăm procesul
+- Reducem munca manuală prin instrumente personalizate și automatizări
 
-Analizăm cum lucrează echipa ta, implementăm procesele și instrumentele potrivite și pregătim oamenii să le folosească.
+[Află mai multe]
 
-[Vreau să angajez]
+## Unde se blochează recrutarea în compania ta? (fotografia cu lacătul)
 
-## Unde se blochează recrutarea în compania ta?
-
-Managerii și recrutorii pornesc cu așteptări diferite. Interviurile repetă aceleași întrebări, iar feedbackul nu explică suficient decizia. Informațiile se pierd între emailuri, documente și ATS. Echipa petrece prea mult timp cu actualizări manuale.
-
-Putem începe cu o problemă concretă sau putem analiza întregul proces, de la definirea rolului până la ofertă.
-
-Lucrăm cu recrutori, talent partneri, HR manageri și managerii care angajează. Aplicăm în consultanță metodele pe care le folosim în recrutarea rolurilor de [Sales & business development](/recrutare-sales) și [Financiar & contabilitate](/recrutare-finance).
+- **Cerințe nealiniate.** Managerul și recrutorul au așteptări diferite de la același rol.
+- **Interviuri repetitive.** Candidații răspund la aceleași întrebări, iar echipa află prea puține despre competențele importante.
+- **Feedback greu de comparat.** Fiecare intervievator evaluează diferit, iar decizia finală rămâne insuficient argumentată.
+- **Informații dispersate.** Notele și evaluările despre candidați rămân în emailuri, documente și ATS.
+- **Prea multă muncă manuală.** Echipa pierde timp cu actualizările și coordonarea interviurilor.
 
 ## Cum te putem ajuta
 
-### 01 / Sisteme și procese de recrutare
+### Sisteme și procese de recrutare
 
-**Un mod de lucru clar pentru recrutori și managerii care angajează.**
+Construim procese și instrumente adaptate modului în care lucrează echipa ta.
 
-Stabilim etapele, responsabilitățile și instrumentele necesare, ca echipa ta să poată urmări fiecare recrutare și să ia decizii pe baza informațiilor relevante.
+**Ce facem:** Analizăm procesul actual, definim etapele și responsabilitățile, configurăm ATS-ul și automatizăm activitățile repetitive.
 
-Ce putem face:
+**Ce primești:** Un proces documentat · Fișe de evaluare · Rapoarte · Fluxuri testate cu echipa ta
 
-- **Analizăm procesul existent.** Identificăm blocajele, activitățile repetitive și punctele în care se pierde informația.
-- **Structurăm selecția.** Clarificăm rolurile, criteriile de evaluare, rundele de interviu și responsabilitatea fiecărui participant.
-- **Te ajutăm să alegi și să configurezi ATS-ul.** Pornim de la nevoile echipei și de la instrumentele pe care le folosește deja.
-- **Automatizăm activitățile repetitive.** De exemplu: pregătirea notelor pentru ATS, solicitarea feedbackului, reminderele și rapoartele de status, cu verificare umană acolo unde este necesară.
+### Informații despre piața talentelor
 
-**Ce primești:** în funcție de proiect, un diagnostic cu priorități, un proces documentat, modele de lucru și fluxuri configurate și testate.
+Te ajutăm să înțelegi ce candidați există în piață și cât de realist este profilul pe care îl cauți.
 
-Putem începe cu un audit al procesului sau cu îmbunătățirea unui singur flux.
+**Ce facem:** Mapăm companii și profiluri relevante, analizăm cerințele rolului și construim repere salariale.
 
-### 02 / Informații despre piața talentelor
+**Ce primești:** O analiză a pieței cu profiluri relevante · Repere salariale · Recomandări pentru strategia de recrutare
 
-**Repere pentru rolurile, bugetele și planurile tale de recrutare.**
+### Training pentru echipa de recrutare
 
-Când deschizi un rol nou sau pregătești extinderea unei echipe, ai nevoie să înțelegi ce profiluri există în piață, unde le poți găsi și cât de realiste sunt cerințele tale.
+Ajutăm recrutorii și managerii să intervieveze și să evalueze candidații mai consecvent.
 
-Ce putem face:
+**Ce facem:** Lucrăm pe interviuri structurate, sourcing, criterii de evaluare și utilizarea instrumentelor AI.
 
-- **Mapăm profilurile și companiile relevante.** Identificăm surse de candidați pentru rolurile și regiunile vizate.
-- **Analizăm cerințele rolului în raport cu piața.** Arătăm unde combinația de experiență, locație și responsabilități restrânge căutarea.
-- **Construim repere salariale.** Analizăm informațiile disponibile și diferențiem salariile oferite de așteptările candidaților.
-- **Evaluăm fezabilitatea planului de recrutare.** Discutăm ce ajustări merită făcute la profil, buget sau aria de căutare.
-
-**Ce primești:** un raport pentru rolurile și regiunile agreate, cu surse, concluzii, limitele analizei și recomandări pentru recrutare.
-
-Putem începe cu o analiză pentru un singur rol. Când proiectul necesită verificarea interesului candidaților, includem distinct această etapă.
-
-### 03 / Training în recrutare
-
-**Echipe mai bine pregătite pentru interviuri, evaluare și decizii.**
-
-Lucrăm cu recrutorii, talent partnerii, HR managerii și managerii care angajează, inclusiv din echipele de vânzări, pe roluri și situații din compania ta. Training-ul acoperă strict procesul de recrutare: definirea rolului, interviul, evaluarea, feedbackul și oferta.
-
-Ce putem face:
-
-- **Pregătim interviuri structurate.** Stabilim ce evaluează fiecare rundă și cum obții exemple relevante din experiența candidatului.
-- **Calibrăm evaluarea și feedbackul.** Construim și folosim fișe de evaluare, astfel încât recomandările să fie susținute de informații concrete.
-- **Dezvoltăm competențele de sourcing.** Lucrăm la identificarea și abordarea candidaților potriviți pentru rolurile echipei.
-- **Exersăm folosirea instrumentelor și a AI.** Aplicăm fluxuri pentru pregătirea interviurilor, structurarea notelor și alte activități repetitive, cu reguli clare de verificare.
-
-**Ce primești:** sesiuni practice, ghiduri și modele adaptate rolurilor tale, exerciții și feedback asupra aplicării lor.
-
-Putem începe cu un workshop pentru echipa de recrutare sau pentru managerii care susțin interviuri.
+**Ce primești:** Sesiuni practice · Ghiduri · Modele de evaluare adaptate rolurilor pe care le recrutezi
 
 ## Cum lucrăm
 
-### 1. Înțelegem situația și stabilim obiectivele
-
-Discutăm cu persoanele implicate și analizăm procesul, documentele și instrumentele existente. Stabilim ce trebuie îmbunătățit și cum vom verifica rezultatul.
-
-**Primești:** un diagnostic și o listă de priorități.
-
-### 2. Definim intervenția
-
-Alegem schimbările care merită făcute, livrabilele și ordinea implementării. Clarificăm responsabilitățile, accesul necesar și implicarea echipei tale.
-
-**Primești:** un plan de proiect cu scop, etape și criterii de acceptare.
-
-### 3. Implementăm și testăm
-
-Construim documentele, configurăm fluxurile sau susținem sesiunile practice agreate. Testăm pe un rol sau un proces concret și ajustăm ce nu funcționează.
-
-**Primești:** livrabile testate în contextul echipei tale.
-
-### 4. Pregătim echipa și verificăm rezultatul
-
-Documentăm modul de lucru și pregătim persoanele care îl vor folosi. Verificăm rezultatele față de obiectivele stabilite și clarificăm eventualele ajustări sau nevoi de suport.
-
-**Primești:** instrucțiuni de utilizare, transfer de cunoștințe și o evaluare a intervenției.
-
-## Cum putem colabora
-
-Poți apela la noi pentru un audit, o analiză de piață, un workshop sau implementarea unui proces mai amplu.
-
-După discuția inițială, primești o propunere care precizează ce livrăm, calendarul, implicarea echipei tale și costul proiectului. Licențele, integrările externe și suportul ulterior se clarifică separat, atunci când sunt necesare.
-
-Dacă vrei să preluăm noi recrutarea unui rol, vezi [Recrutare pe success fee](/recrutare-success-fee). Pentru nevoi de angajare recurente, vezi [Fractional Recruiting](/fractional-recruiting).
-
-[Vreau să angajez]
+1. **Analizăm procesul actual.** Discutăm cu persoanele implicate și analizăm procesul, documentele și instrumentele existente.
+2. **Stabilim ce trebuie schimbat.** Alegem schimbările care merită făcute, ordinea lor și obiectivele după care verificăm rezultatul.
+3. **Construim și testăm instrumentele.** Construim documentele, configurăm fluxurile și le testăm pe un rol sau un proces concret.
+4. **Pregătim echipa și verificăm rezultatele.** Documentăm modul de lucru, pregătim persoanele care îl vor folosi și comparăm rezultatele cu obiectivele stabilite.
 
 ## Întrebări frecvente
 
@@ -158,14 +107,23 @@ Costul depinde de scop: un audit, o analiză de piață pentru un rol, un worksh
 
 ## CTA final
 
-## Ce ai vrea să funcționeze mai bine în recrutarea ta?
+## Ce ai vrea să îmbunătățești în recrutare?
 
-Spune-ne unde se blochează procesul sau ce activitate consumă prea mult timp. Stabilim împreună de unde merită să începem.
+Spune-ne unde pierde timp echipa ta sau ce decizii sunt greu de luat. Analizăm situația și îți propunem un proiect de consultanță adaptat nevoilor tale.
 
-[Vreau să angajez]
+- Audit al procesului de recrutare
+- Instrumente de evaluare personalizate
+- Automatizări și configurare ATS
+- Training pentru echipa internă
+
+[Discută despre consultanță]
+
+### Cauți sprijin direct pentru angajări?
+
+- [Recrutare pe success fee](/recrutare-success-fee): Pentru o poziție specifică de ocupat.
+- [Recrutare fracțională](/fractional-recruiting): Pentru nevoi de angajare recurente.
 
 ---
 
 Note pentru construcție:
-- Linkurile spre /recrutare-success-fee și /fractional-recruiting devin active când paginile există; până atunci textul rămâne fără link.
 - Nu se adaugă resurse, studii de caz sau exemple de proiecte pe această pagină până nu există conținut publicat.
