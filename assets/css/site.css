@@ -2319,68 +2319,66 @@ body.zp {
 /* Eticheta cu numele serviciului (pastrat pentru cautari). Pe roz pal folosim nuanta inchisa a accentului, pentru contrast. */
 .zp-fr-hero__kicker { color: var(--color-accent-press); }
 
-/* „Ce putem prelua si ce putem construi”: doi pasi ai aceluiasi serviciu, nu doua optiuni. Panourile sunt lipite intr-un
-   singur bloc, numerotate 1 si 2 si legate cu un plus pe imbinare (15 dec 2026). Fara umbre. */
-/* Titlul sectiunii cu panouri: pe un singur rand de la 900px in sus, cat latimea panourilor (cerut de Cristian, 15 dec 2026) */
-.zp-fr-split__head .zp-h2 { text-wrap: balance; }
-@media (min-width: 900px) { .zp-fr-split__head { max-width: none; } .zp-fr-split__head .zp-h2 { white-space: nowrap; font-size: clamp(1.5rem, 2.8vw, 2.125rem); } }
-.zp-fr-split { display: grid; align-items: stretch; }
-@media (min-width: 900px) { .zp-fr-split { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-.zp-fr-zone {
-  position: relative; display: flex; flex-direction: column;
-  padding: var(--space-7) var(--space-5) var(--space-6);
-}
-.zp-fr-zone--ops { border-radius: 24px 24px 0 0; padding-bottom: var(--space-8); }
-.zp-fr-zone--sys { border-radius: 0 0 24px 24px; padding-top: var(--space-8); }
-/* De la 900px, cele doua panouri impart aceleasi randuri (subgrid), ca titlurile si listele sa inceapa la acelasi nivel */
+/* „Când este cel mai potrivit să apelezi la acest serviciu?”: trei casete cu gradient roz discret, cerut explicit de
+   Cristian (15 dec 2026), ca situatiile sa iasa in evidenta; exceptie de la regula fara gradiente din design system. */
+.zp-fr-when { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+.zp-fr-when li { padding: var(--space-5); border-radius: 20px; background: linear-gradient(155deg, #FACDF4 0%, #FCE3F9 45%, #FDF5FC 100%); }
+.zp-fr-when__num { display: block; font-family: var(--font-display); font-size: 2.5rem; font-weight: var(--fw-black); line-height: 1; letter-spacing: var(--tracking-tight); color: var(--color-accent-press); }
+.zp-fr-when h3 { margin-top: var(--space-4); font-size: var(--fs-row-title); font-weight: var(--fw-bold); line-height: 1.25; letter-spacing: var(--tracking-snug); text-wrap: balance; }
+.zp-fr-when p { margin-top: var(--space-3); color: var(--color-text-body); text-wrap: pretty; }
 @media (min-width: 900px) {
-  .zp-fr-zone { display: grid; grid-row: span 5; grid-template-rows: subgrid; align-content: start; padding: var(--space-7) var(--space-8); }
-  .zp-fr-zone--ops { border-radius: 24px 0 0 24px; }
-  .zp-fr-zone--sys { border-radius: 0 24px 24px 0; }
+  .zp-fr-when { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+  .zp-fr-when li { padding: var(--space-6); }
+  .zp-fr-when__num { font-size: 3rem; }
+  .zp-fr-when h3 { margin-top: var(--space-6); }
 }
-.zp-fr-zone__num {
-  display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: var(--space-5); border-radius: 50%;
-  background: var(--color-accent-press); color: #fff;
-  font-family: var(--font-display); font-size: 1.25rem; font-weight: var(--fw-bold); line-height: 1;
-}
-/* Plusul sta pe imbinare: intre panouri pe desktop (la nivelul numerelor), intre ele pe verticala pe telefon */
-.zp-fr-plus {
-  position: absolute; z-index: 1; top: 0; left: 50%; display: grid; place-items: center; width: 56px; height: 56px;
-  border-radius: 50%; background: var(--color-bg); color: var(--color-accent-press); transform: translate(-50%, -50%);
-}
-.zp-fr-plus svg { width: 26px; height: 26px; }
-@media (min-width: 900px) { .zp-fr-plus { top: calc(var(--space-7) + 22px); left: 0; } }
-.zp-fr-zone--ops { background: #FAF3FB; color: var(--color-text); }
-.zp-fr-zone--sys { background: var(--color-surface-dark); color: var(--color-on-dark); }
-.zp-fr-zone--ops .zp-fr-zone__title { color: var(--color-text); }
-.zp-fr-zone--sys .zp-fr-zone__title, .zp-fr-zone--sys .zp-fr-list li { color: var(--color-on-dark); }
-.zp-fr-zone__title {
-  margin-top: 0;
-  font-family: var(--font-display); font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem); font-weight: var(--fw-black);
-  line-height: 1.1; letter-spacing: var(--tracking-tight);
-}
-/* Subtitlul e promisiunea zonei (bold in textul lui Cristian); intro-ul e explicatia de sub ea */
-.zp-fr-zone__sub { margin-top: var(--space-4); max-width: 40ch; font-size: 1.125rem; font-weight: var(--fw-semibold); line-height: 1.5; color: var(--color-text); text-wrap: pretty; }
-.zp-fr-zone--sys .zp-fr-zone__sub { color: var(--color-on-dark); }
-.zp-fr-zone__intro { margin-top: var(--space-2); max-width: 46ch; font-size: 1rem; line-height: 1.65; color: var(--color-text-body); text-wrap: pretty; }
-.zp-fr-zone--sys .zp-fr-zone__intro { color: var(--color-on-dark-muted); }
 
-.zp-fr-list { list-style: none; margin: var(--space-6) 0 0; padding: 0; border-top: var(--hairline) solid var(--color-border-strong); }
-.zp-fr-zone--sys .zp-fr-list { border-top-color: rgba(255, 255, 255, 0.16); }
-.zp-fr-list li {
-  display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); column-gap: var(--space-4); align-items: center;
-  padding: var(--space-4) 0; border-bottom: var(--hairline) solid var(--color-border-strong);
-  font-family: var(--font-display); font-size: 1.0625rem; font-weight: var(--fw-bold); line-height: 1.35; letter-spacing: var(--tracking-snug);
+/* „Ce preluăm din recrutarea echipei tale?”: un singur tabel, ce preluam / ce primeste echipa. Pe telefon, randurile devin
+   o lista (titlu, apoi text). */
+.zp-fr-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.zp-fr-table th, .zp-fr-table td { text-align: left; vertical-align: middle; }
+.zp-fr-table thead th { padding: 0 var(--space-5) var(--space-4); font-family: var(--font-display); font-size: var(--fs-body); font-weight: var(--fw-bold); color: var(--color-accent-press); border-bottom: 2px solid var(--color-text); }
+.zp-fr-table tbody th, .zp-fr-table tbody td { padding: 1.375rem var(--space-5); border-bottom: var(--hairline) solid var(--color-border-neutral); }
+.zp-fr-table tbody th { width: 40%; font-family: var(--font-display); font-size: var(--fs-row-title); font-weight: var(--fw-bold); line-height: 1.3; letter-spacing: var(--tracking-snug); color: var(--color-text); }
+.zp-fr-table tbody td { line-height: 1.6; color: var(--color-text-body); text-wrap: pretty; }
+.zp-fr-table__name { display: flex; align-items: center; gap: var(--space-4); }
+.zp-fr-table__icon { flex: none; width: 26px; height: 26px; fill: none; stroke: var(--color-accent-press); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+/* ultima linie, baza de candidati, e scoasa in evidenta pe roz */
+.zp-fr-table tbody tr:nth-last-child(2) > * { border-bottom-color: transparent; }
+.zp-fr-table tbody tr:last-child > * { padding-block: 1.75rem; border-bottom: 0; background: #FBE7F8; }
+.zp-fr-table tbody tr:last-child td { color: var(--color-text); }
+.zp-fr-table tbody tr:last-child th { border-radius: var(--radius-lg) 0 0 var(--radius-lg); }
+.zp-fr-table tbody tr:last-child td { border-radius: 0 var(--radius-lg) var(--radius-lg) 0; }
+@media (max-width: 719px) {
+  .zp-fr-table, .zp-fr-table tbody, .zp-fr-table tr, .zp-fr-table tbody th, .zp-fr-table tbody td { display: block; width: auto; }
+  .zp-fr-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .zp-fr-table tbody { border-top: 2px solid var(--color-text); }
+  .zp-fr-table tbody th { padding: var(--space-5) 0 0; border: 0; }
+  .zp-fr-table tbody td { padding: var(--space-2) 0 var(--space-5); }
+  .zp-fr-table tbody tr:last-child { margin-inline: calc(var(--space-4) * -1); padding: var(--space-5) var(--space-4); border-radius: var(--radius-lg); background: #FBE7F8; }
+  .zp-fr-table tbody tr:last-child > * { padding: 0; background: none; }
+  .zp-fr-table tbody tr:last-child td { margin-top: var(--space-2); }
 }
-.zp-fr-zone--sys .zp-fr-list li { border-bottom-color: rgba(255, 255, 255, 0.16); }
-.zp-fr-list__icon { margin-top: -0.0625rem; }
-.zp-fr-list__icon {
-  width: 1.5rem; height: 1.5rem; fill: none; stroke: var(--color-accent-press);
-  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+
+/* Blocul despre baza de candidati: titlul si imaginea in stanga, trei raspunsuri scurte in dreapta */
+.zp-fr-base { display: grid; gap: var(--space-6); padding: var(--space-7) var(--space-5); border-radius: 24px; background: #FAF3FB; }
+.zp-fr-base__title { font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem); text-wrap: balance; }
+.zp-fr-base__img { display: block; width: 100%; height: auto; margin-top: var(--space-6); aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-lg); }
+.zp-fr-base dl { margin: 0; }
+.zp-fr-base dl > div + div { margin-top: var(--space-5); padding-top: var(--space-5); border-top: var(--hairline) solid var(--color-border-strong); }
+.zp-fr-base dt { font-family: var(--font-display); font-size: var(--fs-h4); font-weight: var(--fw-bold); letter-spacing: var(--tracking-snug); color: var(--color-text); }
+.zp-fr-base dd { margin: var(--space-2) 0 0; color: var(--color-text-body); text-wrap: pretty; }
+@media (min-width: 900px) {
+  .zp-fr-base { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-9); padding: 3.5rem; }
+  /* cele trei raspunsuri impart egal inaltimea coloanei din stanga */
+  .zp-fr-base dl { display: grid; grid-auto-rows: 1fr; }
+  .zp-fr-base dl > div { display: flex; flex-direction: column; justify-content: center; }
+  .zp-fr-base dl > div + div { margin-top: 0; padding-top: 0; }
+  .zp-fr-base dt { font-size: var(--fs-row-title); }
+  .zp-fr-base dd { font-size: 1.125rem; line-height: 1.6; }
 }
-.zp-fr-zone--sys .zp-fr-list__icon { stroke: var(--color-accent-hover); }
-/* Antetul sectiunii „Un sistem de recrutare”: sub 1200px subtitlul se rupe echilibrat; de la 1200px titlul si
+
+/* Antetele sectiunilor de pe Fractional: sub 1200px subtitlul se rupe echilibrat; de la 1200px titlul si
    subtitlul (o singura propozitie) stau fiecare pe un rand */
 .zp-fr-lead, .zp-fr-head .zp-h2 { text-wrap: balance; }
 .zp-fr-nobr { white-space: nowrap; }
