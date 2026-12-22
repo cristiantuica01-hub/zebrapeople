@@ -285,6 +285,73 @@
     }, { threshold: 0.4 }).observe(scene);
   });
 
+  /* Banda cu testimoniale (Despre): se misca de la dreapta la stanga, ~40px/s, doar prin transform. Cand primul card iese
+     complet din ecran, e mutat la capat, deci banda nu se termina si nu are copii duplicate. Se opreste cu mouse-ul pe ea,
+     cu focus in ea, cat timp un testimonial e deschis in prim-plan si cand nu e pe ecran. Click pe un card (sau pe
+     „Citește tot testimonialul”) deschide dialogul cu testimonialul complet, in locul <details> din card. */
+  document.querySelectorAll('[data-zp-tm]').forEach(function (box) {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var track = box.querySelector('.zp-tm__track');
+    var dlg = box.parentNode.querySelector('[data-zp-tmd]');
+    var modal = false;
+
+    if (dlg && dlg.showModal) {
+      var body = dlg.querySelector('[data-zp-tmd-body]');
+      var opener = null;
+      box.classList.add('is-modal');
+      track.addEventListener('click', function (e) {
+        var card = e.target.closest('.zp-tm__card');
+        if (!card) return;
+        e.preventDefault();
+        // Focusul revine pe card doar daca dialogul a fost deschis din tastatura (altfel banda ar ramane oprita dupa inchidere)
+        opener = e.detail === 0 ? card.querySelector('.zp-tm__toggle') : null;
+        var q = card.querySelector('.zp-tm__quote').cloneNode(true);
+        var full = card.querySelector('.zp-tm__full').cloneNode(true);
+        var author = card.querySelector('.zp-tm__author').cloneNode(true);
+        q.className = 'zp-tmd__quote'; full.className = 'zp-tmd__full';
+        body.innerHTML = '';
+        body.appendChild(q); body.appendChild(full); body.appendChild(author);
+        dlg.setAttribute('aria-label', 'Testimonial: ' + card.querySelector('.zp-tm__name').textContent);
+        modal = true;
+        document.documentElement.classList.add('zp-tmd-open');
+        dlg.showModal();
+        dlg.querySelector('.zp-tmd__panel').scrollTop = 0;
+      });
+      dlg.querySelector('[data-zp-tmd-close]').addEventListener('click', function () { dlg.close(); });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener('close', function () {
+        modal = false;
+        document.documentElement.classList.remove('zp-tmd-open');
+        if (opener) opener.focus({ preventScroll: true });
+      });
+    }
+
+    if (reduce || !window.requestAnimationFrame) return;
+    var offset = 0, last = 0, hover = false, focus = false, visible = true, SPEED = 40;
+    box.classList.add('is-running');
+    function anyOpen() { return modal || !!track.querySelector('.zp-tm__more[open]'); }
+    function frame(t) {
+      var dt = last ? Math.min(t - last, 64) / 1000 : 0;
+      last = t;
+      if (!hover && !focus && visible && !anyOpen()) {
+        offset -= SPEED * dt;
+        var first = track.firstElementChild;
+        var w = first.getBoundingClientRect().width + parseFloat(getComputedStyle(first).marginRight);
+        if (-offset >= w) { track.appendChild(first); offset += w; }
+        track.style.transform = 'translate3d(' + offset.toFixed(2) + 'px,0,0)';
+      }
+      requestAnimationFrame(frame);
+    }
+    box.addEventListener('mouseenter', function () { hover = true; });
+    box.addEventListener('mouseleave', function () { hover = false; });
+    box.addEventListener('focusin', function () { focus = true; });
+    box.addEventListener('focusout', function (e) { focus = box.contains(e.relatedTarget); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(box);
+    }
+    requestAnimationFrame(frame);
+  });
+
   /* Tabelul comparativ de pe Solutii: pe telefon, cele trei butoane aleg modelul afisat */
   document.querySelectorAll('[data-zp-cmp]').forEach(function (cmp) {
     var tabs = cmp.querySelectorAll('.zp-cmp__tab');
@@ -533,5 +600,42 @@
       select(order[(i + (dx < 0 ? 1 : -1) + order.length) % order.length]);
     });
     select('mapping');
+  });
+
+  /* Aurora (hero-ul paginii Despre): luminile stau pe loc cat timp hero-ul nu e pe ecran */
+  document.querySelectorAll('[data-zp-aurora]').forEach(function (el) {
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (e) { el.classList.toggle('is-paused', !e[0].isIntersecting); }, { rootMargin: '200px' }).observe(el);
+  });
+
+  /* Globul din sectiunea despre AI de pe despre.html: biblioteca cobe (assets/js/vendor) se incarca doar cand
+     sectiunea se apropie de ecran. Se roteste lent, doar cat e vizibil; cu „reduced motion” sta pe loc. */
+  document.querySelectorAll('[data-zp-globe]').forEach(function (canvas) {
+    if (!('IntersectionObserver' in window)) return;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var started = false, visible = false, phi = 4.2;
+    function start() {
+      started = true;
+      import('/assets/js/vendor/cobe.esm.js').then(function (m) {
+        var size = canvas.offsetWidth || 400;
+        var globe = m.default(canvas, {
+          devicePixelRatio: 2, width: size * 2, height: size * 2, phi: phi, theta: 0.3,
+          dark: 0, diffuse: 0.4, mapSamples: 16000, mapBrightness: 1.2,
+          baseColor: [1, 1, 1], markerColor: [227 / 255, 33 / 255, 215 / 255], glowColor: [1, 1, 1],
+          markers: [{ location: [44.43, 26.1], size: 0.06 }],
+          onRender: function (state) {
+            if (!still && visible) phi += 0.003;
+            state.phi = phi;
+            var w = canvas.offsetWidth; if (w && w * 2 !== state.width) { state.width = w * 2; state.height = w * 2; }
+          }
+        });
+        canvas.classList.add('is-ready');
+        canvas._zpGlobe = globe;
+      }).catch(function () {});
+    }
+    new IntersectionObserver(function (e) {
+      visible = e[0].isIntersecting;
+      if (visible && !started) start();
+    }, { rootMargin: '300px' }).observe(canvas);
   });
 })();

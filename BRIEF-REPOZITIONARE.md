@@ -70,7 +70,7 @@ Pagini principale (piloni), fiecare cu cele 4 raspunsuri (ce este, pentru cine, 
 - **Consultanță în recrutare** (numele oficial al serviciului)
 
 Alte pagini:
-- Homepage repozitionat (include sectiunea "Despre"; nu exista pagina Despre separata)
+- Homepage repozitionat (include sectiunea "Despre"; din 22 dec 2026 exista si pagina dedicata despre.html)
 - **Resurse** (decis) **inlocuieste blogul**: o singura sectiune cu **articole** si **documente** create de Zebra People (de ex. sablon de job description pentru Sales, fise de evaluare a candidatilor). Fiecare articol si fiecare document are pagina proprie (text indexabil + descarcare, unde e cazul); articolele primesc schema BlogPosting si trimit link spre pagina pilon a serviciului (Reyhan: pilon + sateliti). Regula: se publica **sabloane si exemple generice**, nu grilele interne exacte, scorul de pregatire sau materiale ale clientilor. Articolele de proba existente (blog-*.html) nu se publica; generatorul build-blog.mjs poate fi refolosit pentru Resurse.
 - **Fisa de rol** (/fisa-de-rol): ramane **ascunsa** (noindex, fara link de pe site), doar pentru clienti. **Nu apare in Resurse.**
 - Joburi (existente)
@@ -167,7 +167,7 @@ Sectiunea "Despre" de pe homepage (text final, aprobat de Cristian, 19 octombrie
 > Fondator & Recruitment Partner
 > [iconita LinkedIn]
 
-Sectiunea e scrisa la persoana I (Cristian vorbeste). Numele se scrie **Cristian Tuica** (fara diacritice), peste tot pe site. **Nu exista pagina Despre separata**: sectiunea de pe homepage e locul complet. Sub semnatura apare doar **iconita LinkedIn**, cu link spre https://www.linkedin.com/in/cristian-t-11b901b3/.
+Sectiunea e scrisa la persoana I (Cristian vorbeste). Numele se scrie **Cristian Tuica** (fara diacritice), peste tot pe site. ~~Nu exista pagina Despre separata~~ **Actualizat 22 dec 2026 (decizia lui Cristian):** exista si pagina dedicata `despre.html`, pentru indexare in Google. Din 22 dec 2026 seara are structura proprie, aprobata de Cristian dupa o pagina de test: hero cu testimoniale flotante si titlul „Trusted by entrepreneurial companies, start-ups, investment funds and Fortune 500 companies.”, banda cu logo-uri, fondatorul („O altă perspectivă asupra recrutării”, pe antracit), testimonialele („Ce spun clienții noștri”), „Principiile după care lucrăm”, sectiunea despre instrumentele AI (cu glob) si CTA-ul cu bife („Hai să vorbim!”). Sectiunea de pe homepage ramane. Meniul si footerul duc la `/despre.html`. Testimonialele stau pe aceasta pagina, nu pe homepage. Sub semnatura apare doar **iconita LinkedIn**, cu link spre https://www.linkedin.com/in/cristian-t-11b901b3/.
 
 Structura vizuala a sectiunii "Despre" (decis):
 - **intro personal**: titlul si primele doua paragrafe ("Sunt Cristian…", "Experiența aceasta…")
