@@ -11,7 +11,7 @@
   --color-bg: #FFFFFF;            /* base: fundalul paginii (predominant alb) */
   --color-bg-neutral: #F6F5F6;    /* singura zona neutra a unei pagini (ex. „Cum putem colabora”) */
   --color-surface: #FFFFFF;       /* elevated: carduri, panouri */
-  --color-surface-tint: #FCF0FB;  /* sectiuni accentuate (hero, CTA) */
+  --color-surface-tint: #F1F0EE;  /* sectiuni accentuate (hero, CTA) */
   --color-surface-floating: rgba(255, 255, 255, 0.88); /* meniu sticky */
   --color-surface-dark: #1F1F23;  /* antracit: blocul CTA final */
   --color-surface-accent: var(--color-accent-press); /* #C417B9 — banda magenta cu text alb: ~5:1 (WCAG AA); --color-accent are doar 3,8:1 cu alb */
@@ -25,9 +25,9 @@
   --color-text-subtle: #A1A1AA;
 
   /* ---- Culori: linii ---- */
-  --color-border: #F0E6EF;
-  --color-divider: #F4ECF3;
-  --color-border-strong: #DBC0D8;
+  --color-border: #ECEBEA;
+  --color-divider: #F1F0EF;
+  --color-border-strong: #D0CECB;
   --color-border-neutral: #E4E4E7; /* contur discret pentru carduri si randuri */
 
   /* ---- Culori: accent ---- */

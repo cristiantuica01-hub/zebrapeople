@@ -111,7 +111,7 @@
 </script>
 <!-- /zp:faq-schema -->
 </head>
-<body class="zp">
+<body class="zp zp-type">
 
 <!-- zp:nav -->
 <a class="zp-skip" href="#continut">Sari la conținut</a>
@@ -220,21 +220,19 @@
   <!-- Hero: panou roz deschis (ca pe Solutii). Titlul si bifele: textul lui Cristian, 15 dec 2026; numele serviciului ramane ca eticheta, ca pe Fractional. Doua coloane: textul pe fondul deschis din stanga (~55%),
        fotografia cu cuburile-persoane in dreapta (~45%), pana la marginea panoului. Pe mobil fotografia sta sub text.
        Expresia completa pentru SEO sta in <title>. -->
-  <section class="zp-sf-hero zp-sf-hero--checks" aria-labelledby="hero-title">
+  <section class="zp-sf-hero zp-sf-hero--checks zp-sf-hero--sf" aria-labelledby="hero-title">
     <div class="zp-container">
       <div class="zp-sf-hero__panel">
         <div class="zp-sf-hero__content">
           <p class="zp-kicker zp-fr-hero__kicker">Recrutare Success Fee</p>
           <h1 class="zp-sf-hero__title" id="hero-title">Recrutare specializată pentru roluri comerciale și financiare</h1>
           <ul class="zp-co-cta__list zp-co-hero__list">
-            <li><svg class="zp-co-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Căutăm direct candidați relevanți, inclusiv pe cei care nu aplică la anunțuri</span></li>
-            <li><svg class="zp-co-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Analizăm piața și îți oferim repere salariale pentru profilul căutat</span></li>
-            <li><svg class="zp-co-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Evaluăm candidații în funcție de cerințele specifice rolului</span></li>
-            <li><svg class="zp-co-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Primești o listă scurtă de candidați, cu argumente pentru fiecare recomandare</span></li>
-            <li><svg class="zp-co-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Urmărești progresul căutării prin rapoarte săptămânale</span></li>
-            <li><svg class="zp-co-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Beneficiezi de garanție de înlocuire, conform contractului</span></li>
+            <li><svg class="zp-co-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Primești doar recomandări pentru <strong>candidați calificați și validați</strong> în&nbsp;prealabil.</span></li>
+            <li><svg class="zp-co-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Evaluăm <strong>experiența, rezultatele și motivația</strong> candidaților în raport cu cerințele&nbsp;rolului.</span></li>
+            <li><svg class="zp-co-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Primești <strong>rapoarte săptămânale</strong> despre progresul căutării și repere salariale din&nbsp;piață.</span></li>
+            <li><svg class="zp-co-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Beneficiezi de <strong>garanție de înlocuire</strong>, conform&nbsp;contractului.</span></li>
           </ul>
-          <a class="zp-btn zp-btn--primary" href="#cand">Află mai multe</a>
+          <button class="zp-btn zp-btn--primary" type="button" data-zp-open-form>Discută despre un rol</button>
         </div>
         <figure class="zp-sf-hero__media">
           <img src="/brand_assets/sf-hero-rece.jpg" srcset="/brand_assets/sf-hero-900-rece.jpg 900w, /brand_assets/sf-hero-rece.jpg 1774w" sizes="(min-width: 900px) 1000px, 100vw" alt="" width="1774" height="887" fetchpriority="high">
@@ -367,13 +365,12 @@
     <div class="zp-container">
       <div class="zp-eval-panel">
         <div class="zp-eval-panel__body">
-          <p class="zp-kicker zp-eval-panel__kicker">Evaluarea candidaților</p>
-          <h2 class="zp-eval-panel__title" id="evaluare-title">Cerem dovezi, nu doar declarații.</h2>
-          <p class="zp-eval-panel__text">Nu ne limităm la responsabilitățile din CV. Analizăm contribuțiile reale, rezultatele și contextul în care au fost obținute.</p>
+          <h2 class="zp-eval-panel__title" id="evaluare-title">Pe ce se bazează recomandările noastre?</h2>
+          <p class="zp-eval-panel__text">Evaluăm fiecare candidat pe baza criteriilor stabilite împreună cu tine. Analizăm experiența, rezultatele și motivația sa, astfel încât să poți compara candidații și să iei o decizie de angajare bine fundamentată.</p>
           <ul class="zp-eval-checks">
-            <li><svg class="zp-eval-checks__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 10.25l2.25 2.25 4.75-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><p class="zp-eval-checks__name">Experiență și rezultate</p><p class="zp-eval-checks__q">Ce a realizat concret? În ce context?</p></div></li>
-            <li><svg class="zp-eval-checks__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 10.25l2.25 2.25 4.75-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><p class="zp-eval-checks__name">Motivație și așteptări</p><p class="zp-eval-checks__q">De ce este interesat de oportunitate?</p></div></li>
-            <li><svg class="zp-eval-checks__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 10.25l2.25 2.25 4.75-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><p class="zp-eval-checks__name">Potrivirea cu rolul</p><p class="zp-eval-checks__q">Ce îndeplinește și ce trebuie clarificat?</p></div></li>
+            <li><svg class="zp-eval-checks__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 10.25l2.25 2.25 4.75-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><p class="zp-eval-checks__name">Experiență și rezultate</p><p class="zp-eval-checks__q">Ce a realizat candidatul și care a fost contribuția sa directă?</p></div></li>
+            <li><svg class="zp-eval-checks__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 10.25l2.25 2.25 4.75-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><p class="zp-eval-checks__name">Motivație și așteptări</p><p class="zp-eval-checks__q">De ce își dorește o schimbare și ce așteaptă de la următorul rol?</p></div></li>
+            <li><svg class="zp-eval-checks__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 10.25l2.25 2.25 4.75-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><p class="zp-eval-checks__name">Potrivirea cu rolul</p><p class="zp-eval-checks__q">Ce cerințe îndeplinește, unde există diferențe și ce merită aprofundat la interviu?</p></div></li>
           </ul>
         </div>
         <figure class="zp-eval-panel__media">
@@ -390,10 +387,10 @@
     <div class="zp-container">
       <div class="zp-inline-cta">
         <div class="zp-inline-cta__body">
-          <h2 class="zp-inline-cta__title" id="discutie-title">Ai un rol pentru care cauți candidatul potrivit?</h2>
-          <p class="zp-inline-cta__text">Discutăm despre obiectivele poziției, profilul căutat și cum putem aborda recrutarea.</p>
+          <h2 class="zp-inline-cta__title" id="discutie-title">Pregătim împreună următoarea angajare.</h2>
+          <p class="zp-inline-cta__text">Aliniem profilul căutat și stabilim pașii de recrutare.</p>
         </div>
-        <button class="zp-btn zp-btn--primary" type="button" data-zp-open-form>Discută despre un rol</button>
+        <button class="zp-btn zp-btn--primary" type="button" data-zp-open-form>Vreau să angajez</button>
       </div>
     </div>
   </section>

@@ -14,12 +14,11 @@ Etichetă: Recrutare Success Fee
 
 # Recrutare specializată pentru roluri comerciale și financiare
 
-- Căutăm direct candidați relevanți, inclusiv pe cei care nu aplică la anunțuri
-- Analizăm piața și îți oferim repere salariale pentru profilul căutat
-- Evaluăm candidații în funcție de cerințele specifice rolului
-- Primești o listă scurtă de candidați, cu argumente pentru fiecare recomandare
-- Urmărești progresul căutării prin rapoarte săptămânale
-- Beneficiezi de garanție de înlocuire, conform contractului
+- Analizăm piața candidaților și oferim repere salariale.
+- Primești săptămânal actualizări despre progresul căutării.
+- Evaluăm experiența candidaților în raport cu cerințele rolului.
+- Primești doar recomandări pentru candidați calificați și validați în prealabil.
+- Beneficiezi de garanție de înlocuire, conform contractului.
 
 [Află mai multe]
 

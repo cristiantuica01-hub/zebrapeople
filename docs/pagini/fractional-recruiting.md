@@ -27,7 +27,7 @@ Etichetă deasupra H1: RECRUTARE FRACȚIONALĂ (numele serviciului; H1-ul e bene
 - Lucrăm direct cu managerii implicați în procesul de angajare
 - Primești rapoarte săptămânale cu progresul, feedbackul candidaților și blocajele
 - Construim și actualizăm baza de candidați în sistemul tău, pentru proiectele viitoare
-- Ai acces la know-how de recrutare fără să angajezi un recruiter suplimentar
+- Ai acces la know-how de recrutare fără să angajezi un recrutor suplimentar
 
 [Află mai multe] → prima secțiune
 
