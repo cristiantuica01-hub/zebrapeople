@@ -8,7 +8,7 @@ Propus de Cristian, corectat: 31 octombrie 2026. Restructurat de Cristian: 8 dec
 - Title: Recrutare fracțională (Fractional Recruiting) | Zebra People
 - Meta description: Recrutare fracțională pentru angajări recurente: preluăm recrutarea pentru rolurile agreate, cu rapoarte săptămânale și o bază de candidați pe care o poți reutiliza.
 - Schema: Service + FAQPage (din FAQ-ul vizibil)
-- Butoane: „Află mai multe” în hero, coboară la prima secțiune; „Hai să discutăm” în CTA-ul final, spre pagina Contact. Butonul din meniu rămâne „Vreau să angajez”.
+- Butoane: „Află mai multe” în hero, coboară la prima secțiune; „Programează o discuție” în CTA-ul final, spre pagina Contact. Butonul din meniu rămâne „Vreau să angajez”.
 - „Talent Partner” nu e numele serviciului; poate descrie relația cu clientul, în text.
 - Poziționare (8 dec 2026): „partener de recrutare”, nu promisiunea unui recruiter exclusiv/dedicat full-time. Lasă loc atât pentru capacitate partajată, cât și pentru suport mai amplu.
 - Regulă (8 dec 2026): un ATS complet sau instrumente AI dedicate NU se prezintă ca incluse automat în orice abonament. Sunt posibilități definite în funcție de proiect.
@@ -18,22 +18,21 @@ Ordinea secțiunilor (15 dec 2026): 1. Hero · 2. Logo-uri clienți · 3. Situa�
 
 ---
 
-Etichetă deasupra H1: RECRUTARE FRACȚIONALĂ (numele serviciului; H1-ul e beneficiul clientului — Cristian, 8 și 15 dec 2026)
+Fără etichetă deasupra H1 (scoasă de Cristian pe 28 dec 2026; „Recrutare fracțională” rămâne în <title>).
 
 # Extindem capacitatea de recrutare a echipei tale
 
-- Acționăm ca o extensie a echipei tale interne
-- Gestionăm căutarea, evaluarea și coordonarea interviurilor
-- Lucrăm direct cu managerii implicați în procesul de angajare
-- Primești rapoarte săptămânale cu progresul, feedbackul candidaților și blocajele
-- Construim și actualizăm baza de candidați în sistemul tău, pentru proiectele viitoare
-- Ai acces la know-how de recrutare fără să angajezi un recrutor suplimentar
+Bife (28 dec 2026):
+- Acționăm ca un membru al echipei tale, fără să fie nevoie să angajezi un recrutor intern.
+- Gestionăm procesul de recrutare pentru rolurile agreate, de la căutarea candidaților până la coordonarea interviurilor.
+- Construim și organizăm o bază de candidați și procese de recrutare care rămân în compania ta.
+- Ai capacitate suplimentară de recrutare, la un cost lunar predictibil.
 
 [Află mai multe] → prima secțiune
 
 Vizual: două coloane, ca pe Success fee. Fundal roz pal în stânga, fotografia (`brand_assets/fractional-hero.jpg`) în dreapta.
 
-## Îți oferim capacitatea de recrutare de care ai nevoie, fără să extinzi permanent echipa.
+## Îți oferim capacitatea de recrutare suplimentară, fără să extinzi echipa internă.
 
 Titlul a fost mutat aici din CTA-ul final (Cristian, 15 dec 2026), în locul întrebării „Când este cel mai potrivit să apelezi la acest serviciu?”. CTA-ul are doar titlu și buton.
 
@@ -110,4 +109,4 @@ Principiu (8 dec 2026): pagina explică deja ce preluăm și ce construim, deci 
 
 ## Recrutarea trebuie să țină pasul cu planurile companiei tale.
 
-[Hai să discutăm] → /contact
+[Programează o discuție] → /contact

@@ -183,8 +183,8 @@
           </button>
           <div class="zp-nav__panel" id="zp-sub-resurse" data-zp-sub>
             <ul class="zp-nav__sub">
-              <li><a class="zp-nav__item" href="/resurse.html#pentru-angajatori"><span class="zp-nav__item-title">Pentru angajatori</span><span class="zp-nav__item-desc">Ghiduri și instrumente pentru procesul de recrutare.</span></a></li>
-              <li><a class="zp-nav__item" href="/resurse.html#pentru-candidati"><span class="zp-nav__item-title">Pentru candidați</span><span class="zp-nav__item-desc">Modele de CV și materiale pentru aplicare și interviuri.</span></a></li>
+              <li><a class="zp-nav__item" href="/resurse-angajatori.html"><span class="zp-nav__item-title">Pentru angajatori</span><span class="zp-nav__item-desc">Ghiduri și instrumente pentru procesul de recrutare.</span></a></li>
+              <li><a class="zp-nav__item" href="/resurse-candidati.html"><span class="zp-nav__item-title">Pentru candidați</span><span class="zp-nav__item-desc">Modele de CV și materiale pentru aplicare și interviuri.</span></a></li>
             </ul>
           </div>
         </li>
@@ -229,8 +229,8 @@
           Resurse <span class="zp-nav__caret" aria-hidden="true">▾</span>
         </button>
         <ul class="zp-mobile__sub" id="zp-m-resurse" hidden>
-          <li><a class="zp-mobile__item" href="/resurse.html#pentru-angajatori"><span class="zp-nav__item-title">Pentru angajatori</span><span class="zp-nav__item-desc">Ghiduri și instrumente pentru procesul de recrutare.</span></a></li>
-          <li><a class="zp-mobile__item" href="/resurse.html#pentru-candidati"><span class="zp-nav__item-title">Pentru candidați</span><span class="zp-nav__item-desc">Modele de CV și materiale pentru aplicare și interviuri.</span></a></li>
+          <li><a class="zp-mobile__item" href="/resurse-angajatori.html"><span class="zp-nav__item-title">Pentru angajatori</span><span class="zp-nav__item-desc">Ghiduri și instrumente pentru procesul de recrutare.</span></a></li>
+          <li><a class="zp-mobile__item" href="/resurse-candidati.html"><span class="zp-nav__item-title">Pentru candidați</span><span class="zp-nav__item-desc">Modele de CV și materiale pentru aplicare și interviuri.</span></a></li>
         </ul>
       </li>
       <li><a class="zp-mobile__link" href="/#joburi-active">Joburi</a></li>
@@ -393,7 +393,7 @@
   <section class="zp-expertise" id="expertiza" aria-labelledby="expertiza-title">
     <div class="zp-container">
       <h2 class="zp-expertise__title" id="expertiza-title">Înțelegem businessul din spatele fiecărui rol.</h2>
-      <p class="zp-expertise__sub">O metodologie de recrutare care îți oferă claritate, vizibilitate și informații relevante pentru deciziile de angajare.</p>
+      <p class="zp-expertise__sub">O metodologie de recrutare care îți oferă claritate în deciziile de angajare.</p>
       <div class="zp-zfp" data-zp-wheel role="group" aria-label="Zebra Framework: etapele de recrutare">
         <div class="zp-zfp__visual">
           <div class="zp-wheel__figure">
@@ -507,8 +507,8 @@
     </div>
   </section>
 
-  <!-- Solutii: acelasi banner ca pe pagina Solutii (titlu + buton peste fotografia cu cuburi), apoi subtitlul centrat
-       si cele trei carduri in stilul paginii Solutii (eticheta, titlu, text, link; tot cardul e clicabil).
+  <!-- Solutii: acelasi banner ca pe pagina Solutii (titlu + buton peste fotografia cu cuburi), apoi direct, lipite de el
+       (fara subtitlu, cerut de Cristian 28 dec 2026), cele trei carduri in stilul paginii Solutii (eticheta, titlu, text, link; tot cardul e clicabil).
        Detaliile fiecarui serviciu sunt pe paginile lor. -->
   <section class="zp-section zp-section--neutral zp-home-sol" id="solutii" aria-labelledby="solutii-title">
     <div class="zp-container">
@@ -519,7 +519,6 @@
           <a class="zp-btn zp-btn--primary" href="/solutii.html">Află mai multe</a>
         </div>
       </div>
-      <p class="zp-home-sol__intro">Preluăm recrutările specializate, extindem capacitatea echipei tale sau îmbunătățim procesul intern de recrutare.</p>
       <ul class="zp-sol-cards__list">
         <li class="zp-sol-card">
           <p class="zp-sol-card__label">Pentru angajări punctuale</p>
@@ -611,34 +610,30 @@
     </div>
   </section>
 
-  <!-- Resurse: doua carduri-fotografie; titlul si linkul (care numeste audienta) peste poza, pe un voal discret,
-       zoom la hover; textul sub poza. -->
+  <!-- Resurse (28 dec 2026): dupa modelul „Latest Blog” dat de Cristian: titlu si subtitlu centrate, apoi ultimele 3 articole,
+       fiecare cu fotografie, titlu si categorie (audienta) in magenta. Impartirea pe audiente ramane doar in meniu.
+       Layout gata de populat: titlurile, pozele si href-urile (provizoriu spre resurse.html) se inlocuiesc cu articolele publicate. -->
   <section class="zp-section" id="resurse" aria-labelledby="resurse-title">
     <div class="zp-container">
-      <div class="zp-section__head zp-res-entries__head">
+      <div class="zp-section__head zp-section__head--center zp-res-entries__head">
         <h2 class="zp-h2" id="resurse-title">Resurse pentru angajatori și candidați</h2>
-        <p class="zp-res-entries__sub">Ghiduri, articole și modele de lucru pentru recrutare, selecție și dezvoltarea carierei.</p>
+        <p class="zp-res-entries__sub">Ultimele articole despre recrutare, selecție și dezvoltarea carierei.</p>
       </div>
-      <div class="zp-res-entries">
-        <a class="zp-res-entry" href="/resurse.html#pentru-angajatori">
-          <div class="zp-res-entry__media">
-            <img src="/brand_assets/intro-birou-cv.jpg" alt="CV-uri și o grilă de evaluare a candidaților pe o masă de birou" width="1200" height="800" loading="lazy" decoding="async">
-            <div class="zp-res-entry__overlay">
-              <h3 class="zp-res-entry__title">Un proces de recrutare mai bun</h3>
-              <span class="zp-res-entry__more">Vezi resursele pentru angajatori <span class="zp-link-arrow__icon" aria-hidden="true">→</span></span>
-            </div>
-          </div>
-          <p class="zp-res-entry__text">Cum definești rolul, organizezi interviurile și evaluezi candidații. Articole și modele practice pentru fiecare etapă a recrutării.</p>
+      <div class="zp-res-latest" aria-label="Ultimele articole">
+        <a class="zp-res-post" href="/resurse-angajatori.html">
+          <img class="zp-res-post__img" src="/brand_assets/intro-birou-cv.jpg" alt="CV-uri și o grilă de evaluare a candidaților pe o masă de birou" width="1200" height="800" loading="lazy" decoding="async">
+          <h3 class="zp-res-post__title">Definirea rolului: ce trebuie clarificat înainte să începi recrutarea</h3>
+          <p class="zp-res-post__cat">Pentru angajatori</p>
         </a>
-        <a class="zp-res-entry" href="/resurse.html#pentru-candidati">
-          <div class="zp-res-entry__media">
-            <img src="/brand_assets/resurse-candidati.jpg" alt="Birou cu un laptop, un carnet și cărți cu etichetele CV, Interviu, Ofertă și Onboarding" width="1200" height="675" loading="lazy" decoding="async" style="object-position: 70% 50%">
-            <div class="zp-res-entry__overlay">
-              <h3 class="zp-res-entry__title">Pregătit pentru următorul job</h3>
-              <span class="zp-res-entry__more">Vezi resursele pentru candidați <span class="zp-link-arrow__icon" aria-hidden="true">→</span></span>
-            </div>
-          </div>
-          <p class="zp-res-entry__text">Cum îți construiești CV-ul, te pregătești pentru interviuri și urmărești aplicările.</p>
+        <a class="zp-res-post" href="/resurse-candidati.html">
+          <img class="zp-res-post__img" src="/brand_assets/resurse-candidati.jpg" alt="Birou cu un laptop, un carnet și cărți cu etichetele CV, Interviu, Ofertă și Onboarding" width="1200" height="675" loading="lazy" decoding="async" style="object-position: 70% 50%">
+          <h3 class="zp-res-post__title">5 lucruri de eliminat din CV</h3>
+          <p class="zp-res-post__cat">Pentru candidați</p>
+        </a>
+        <a class="zp-res-post" href="/resurse-angajatori.html">
+          <img class="zp-res-post__img" src="/brand_assets/sf-evaluare.jpg" alt="O femeie citește aplicațiile candidaților la birou" width="1200" height="896" loading="lazy" decoding="async">
+          <h3 class="zp-res-post__title">Cum simplifici procesul de aplicare</h3>
+          <p class="zp-res-post__cat">Pentru angajatori</p>
         </a>
       </div>
     </div>
@@ -694,7 +689,7 @@
         <div class="zp-cta-split__main">
           <h2 class="zp-cta-split__title" id="cta-title">Ai un rol important de ocupat?</h2>
           <p class="zp-cta-split__text">De la recrutarea unei poziții cheie la dezvoltarea echipei și îmbunătățirea proceselor interne, găsim împreună forma potrivită de colaborare.</p>
-          <a class="zp-btn zp-btn--primary zp-cta-split__btn" href="/contact.html"><span>Hai să discutăm despre rolul tău<svg class="zp-cta-split__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
+          <a class="zp-btn zp-btn--primary zp-cta-split__btn" href="/contact.html"><span>Programează o discuție<svg class="zp-cta-split__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
         </div>
         <ul class="zp-cta-split__list" aria-label="Forme de colaborare">
           <li><svg class="zp-cta-split__check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><a href="/recrutare-success-fee.html">Recrutare success fee</a></li>

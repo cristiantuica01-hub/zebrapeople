@@ -1,30 +1,39 @@
 # Pagina Consultanță în recrutare – text final
 
-Aprobat de Cristian: 31 octombrie 2026. Restructurat și aprobat din nou: 15 decembrie 2026, după o pagină de test. Sursa de adevăr pentru pagina /consultanta-recrutare. Versiunea anterioară e în istoricul git.
+Aprobat de Cristian: 31 octombrie 2026. Restructurat și aprobat din nou: 15 decembrie 2026, după o pagină de test. Hero, „Cum lucrăm” și CTA-ul final refăcute pe o nouă pagină de test și mutate pe pagina reală: 28 decembrie 2026. Sursa de adevăr pentru pagina /consultanta-recrutare. Versiunea anterioară e în istoricul git.
 
 - URL: /consultanta-recrutare
 - Title: Consultanță în recrutare | Zebra People
 - Meta description: Consultanță în recrutare pentru echipele interne din România: procese clare, evaluare pe criterii, automatizări cu verificare umană și training în recrutare.
 - Indexare: da, în sitemap
 - Schema: Service + FAQPage (generată din FAQ-ul vizibil)
-- Butoane: „Află mai multe” (hero, coboară la „Unde se blochează recrutarea”) și „Discută despre consultanță” (CTA final, spre pagina Contact). Butonul din meniu rămâne „Vreau să angajez”; în formularul lui, pe această pagină, câmpul „Rolul căutat” apare ca „Ce vrei să îmbunătățești?” (câmp ascuns sursa=consultanta).
+- Butoane: „Discută despre procesul tău de recrutare” (hero, spre pagina Contact) și „Programează o discuție” (CTA final, spre pagina Contact). Butonul din meniu rămâne „Vreau să angajez”; în formularul lui, pe această pagină, câmpul „Rolul căutat” apare ca „Ce vrei să îmbunătățești?” (câmp ascuns sursa=consultanta).
 - Prioritate: un HR Manager trebuie să vadă rapid ce rămâne la echipa lui („Ce primești”).
 
-Ordinea secțiunilor: 1. Hero (stetoscopul și bifele) · 2. Logo-uri clienți · 3. Unde se blochează recrutarea · 4. Cum te putem ajuta · 5. Cum lucrăm · 6. FAQ · 7. CTA final · 8. Cauți sprijin direct pentru angajări? Secțiunea „Cum putem colabora” a fost scoasă.
+Ordinea secțiunilor: 1. Hero (bifele, fotografia cu laptopul și dashboardul dedesubt) · 2. Logo-uri clienți · 3. Unde se blochează recrutarea · 4. Cum te putem ajuta · 5. Cum lucrăm · 6. FAQ · 7. CTA final · 8. Cauți sprijin direct pentru angajări? Secțiunea „Cum putem colabora” a fost scoasă.
 
 ---
 
-## Hero (text și bife în stânga, stetoscopul în dreapta)
+## Hero (text și bife în stânga, fotografia cu laptopul în dreapta, tonată rece)
 
-# Consultanță în recrutare pentru echipele interne
+# Îmbunătățim modul în care echipa ta recrutează
 
-- Definim rolurile și criteriile de selecție împreună cu managerii
-- Creăm fișe de evaluare pentru a compara candidații pe aceleași criterii
-- Pregătim managerii să conducă interviuri și să ofere feedback relevant
-- Identificăm activitățile care întârzie angajările și simplificăm procesul
-- Reducem munca manuală prin instrumente personalizate și automatizări
+- Identificăm blocajele și timpii pierduți în procesul de recrutare.
+- Standardizăm criteriile de selecție și evaluarea candidaților.
+- Simplificăm procesele și reducem munca manuală prin instrumente și automatizări.
 
-[Află mai multe]
+[Discută despre procesul tău de recrutare]
+
+### Dashboard (imediat sub hero, date demonstrative)
+
+**Recruitment Performance** · Analiza procesului de recrutare · Ultimele 90 de zile
+
+- Time to Hire: 32 zile (Timp mediu până la acceptarea ofertei)
+- Interview-to-Offer Rate: 24% (Candidați intervievați care primesc ofertă)
+- Time to Feedback: 3 zile (Timp mediu de feedback după interviu)
+- Screening-to-Interview Rate: 38% (Candidați evaluați care ajung la interviu)
+
+Grafic „Time to Hire Trend”: Evoluția duratei de recrutare pe ultimele 6 luni (46 → 29 zile, ianuarie–iunie).
 
 ## Unde se blochează recrutarea în compania ta? (fotografia cu lacătul)
 
@@ -62,10 +71,14 @@ Ajutăm recrutorii și managerii să intervieveze și să evalueze candidații m
 
 ## Cum lucrăm
 
-1. **Analizăm procesul actual.** Discutăm cu persoanele implicate și analizăm procesul, documentele și instrumentele existente.
-2. **Stabilim ce trebuie schimbat.** Alegem schimbările care merită făcute, ordinea lor și obiectivele după care verificăm rezultatul.
-3. **Construim și testăm instrumentele.** Construim documentele, configurăm fluxurile și le testăm pe un rol sau un proces concret.
-4. **Pregătim echipa și verificăm rezultatele.** Documentăm modul de lucru, pregătim persoanele care îl vor folosi și comparăm rezultatele cu obiectivele stabilite.
+Analizăm modul în care recrutează echipa ta, prioritizăm schimbările necesare și implementăm soluții care rămân utile pe termen lung.
+
+De la diagnostic la implementare.
+
+1. **Diagnosticăm procesul actual.** Analizăm etapele recrutării, instrumentele folosite și blocajele care afectează viteza și calitatea selecției.
+2. **Stabilim prioritățile.** Identificăm intervențiile cu impact și definim obiectivele după care vom evalua rezultatele.
+3. **Implementăm soluțiile.** Construim și testăm procese, instrumente de evaluare și automatizări adaptate echipei.
+4. **Transferăm și măsurăm.** Pregătim echipa să folosească noile instrumente și verificăm rezultatele față de obiectivele stabilite.
 
 ## Întrebări frecvente
 
@@ -85,9 +98,11 @@ Activitățile repetitive: pregătirea unei note structurate pentru ATS, solicit
 
 Da. Putem lucra doar la definirea rolurilor, organizarea interviurilor, un flux de feedback sau o automatizare. Stabilim un scop delimitat și verificăm rezultatul înainte să extindem proiectul. Multe colaborări pot începe cu un audit al procesului sau cu analiza pieței pentru un singur rol.
 
-### Cu cine lucrați în training?
+### Cui se adresează programele de training în recrutare?
 
-Cu recrutorii, talent partnerii, HR managerii și managerii care angajează, inclusiv cei din echipele de vânzări. Training-ul acoperă strict procesul de recrutare: definirea rolului, interviul structurat, evaluarea, feedbackul și oferta. Nu oferim coaching sau mentorat pentru conducerea echipelor de vânzări.
+Programele noastre se adresează recrutorilor, specialiștilor și managerilor HR, precum și managerilor implicați direct în procesul de angajare.
+
+Trainingurile acoperă definirea profilului căutat, structurarea interviurilor, evaluarea candidaților, oferirea feedbackului și luarea deciziilor de selecție.
 
 ### Cum măsurăm rezultatele unui proiect de consultanță?
 
@@ -105,18 +120,18 @@ Echipa ta primește documentația și instruirea incluse în proiect. Precizăm 
 
 Costul depinde de scop: un audit, o analiză de piață pentru un rol, un workshop sau o implementare. După discuția inițială primești o propunere cu livrabilele, calendarul, implicarea echipei tale și costul proiectului. Licențele și integrările externe se clarifică separat.
 
-## CTA final
+## CTA final (ca pe Acasă: stânga titlu, subtitlu și buton, linie verticală, dreapta bifele)
 
-## Ce ai vrea să îmbunătățești în recrutare?
+## Ce ai vrea să îmbunătățești în procesul tău de recrutare?
 
-Spune-ne unde pierde timp echipa ta sau ce decizii sunt greu de luat. Analizăm situația și îți propunem un proiect de consultanță adaptat nevoilor tale.
+Pornim de la modul în care recrutezi astăzi și identificăm unde putem interveni.
 
-- Audit al procesului de recrutare
-- Instrumente de evaluare personalizate
-- Automatizări și configurare ATS
-- Training pentru echipa internă
+- Auditul procesului de recrutare
+- Instrumente de evaluare și selecție a candidaților
+- Automatizări și optimizare ATS
+- Training pentru interviuri și evaluarea candidaților
 
-[Discută despre consultanță]
+[Programează o discuție]
 
 ### Cauți sprijin direct pentru angajări?
 

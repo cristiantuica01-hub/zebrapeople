@@ -163,8 +163,8 @@
           </button>
           <div class="zp-nav__panel" id="zp-sub-resurse" data-zp-sub>
             <ul class="zp-nav__sub">
-              <li><a class="zp-nav__item" href="/resurse.html#pentru-angajatori"><span class="zp-nav__item-title">Pentru angajatori</span><span class="zp-nav__item-desc">Ghiduri și instrumente pentru procesul de recrutare.</span></a></li>
-              <li><a class="zp-nav__item" href="/resurse.html#pentru-candidati"><span class="zp-nav__item-title">Pentru candidați</span><span class="zp-nav__item-desc">Modele de CV și materiale pentru aplicare și interviuri.</span></a></li>
+              <li><a class="zp-nav__item" href="/resurse-angajatori.html"><span class="zp-nav__item-title">Pentru angajatori</span><span class="zp-nav__item-desc">Ghiduri și instrumente pentru procesul de recrutare.</span></a></li>
+              <li><a class="zp-nav__item" href="/resurse-candidati.html"><span class="zp-nav__item-title">Pentru candidați</span><span class="zp-nav__item-desc">Modele de CV și materiale pentru aplicare și interviuri.</span></a></li>
             </ul>
           </div>
         </li>
@@ -209,8 +209,8 @@
           Resurse <span class="zp-nav__caret" aria-hidden="true">▾</span>
         </button>
         <ul class="zp-mobile__sub" id="zp-m-resurse" hidden>
-          <li><a class="zp-mobile__item" href="/resurse.html#pentru-angajatori"><span class="zp-nav__item-title">Pentru angajatori</span><span class="zp-nav__item-desc">Ghiduri și instrumente pentru procesul de recrutare.</span></a></li>
-          <li><a class="zp-mobile__item" href="/resurse.html#pentru-candidati"><span class="zp-nav__item-title">Pentru candidați</span><span class="zp-nav__item-desc">Modele de CV și materiale pentru aplicare și interviuri.</span></a></li>
+          <li><a class="zp-mobile__item" href="/resurse-angajatori.html"><span class="zp-nav__item-title">Pentru angajatori</span><span class="zp-nav__item-desc">Ghiduri și instrumente pentru procesul de recrutare.</span></a></li>
+          <li><a class="zp-mobile__item" href="/resurse-candidati.html"><span class="zp-nav__item-title">Pentru candidați</span><span class="zp-nav__item-desc">Modele de CV și materiale pentru aplicare și interviuri.</span></a></li>
         </ul>
       </li>
       <li><a class="zp-mobile__link" href="/#joburi-active">Joburi</a></li>
@@ -233,7 +233,7 @@
         <img class="zp-sol-hero__img" src="/brand_assets/solutii-hero-rece.jpg" srcset="/brand_assets/solutii-hero-900-rece.jpg 900w, /brand_assets/solutii-hero-rece.jpg 1774w" sizes="(min-width: 1200px) 1120px, 100vw" alt="" width="1774" height="887" fetchpriority="high">
         <div class="zp-sol-hero__content">
           <h1 class="zp-sol-hero__title" id="hero-title">Soluții de recrutare și consultanță pentru compania ta</h1>
-          <a class="zp-btn zp-btn--primary" href="/contact.html">Hai să discutăm</a>
+          <a class="zp-btn zp-btn--primary" href="/contact.html">Programează o discuție</a>
         </div>
       </div>
     </div>
@@ -301,68 +301,69 @@
     </div>
   </section>
 
-  <!-- Comparatia: fiecare serviciu e un card rotunjit (numar, nume, o bara, apoi aceleasi patru
-       criterii), pe un panou gri pal. Pe telefon se alege un singur serviciu, din butoane (site.js). -->
+  <!-- Comparatia (refacuta 28 dec 2026 dupa modelul „Compare 07” de pe 21st.dev, ales de Cristian): un tabel text alb,
+       cu contur fin, antet gri, randuri despartite prin linii si, la final, cate un buton spre pagina fiecarui serviciu.
+       28 dec 2026: titlul si fotografia (pexels-mikhail-nilov-8101637, tonata rece) stau in acelasi card, deasupra tabelului.
+       Pe telefon se alege un singur serviciu, din butoane (site.js). -->
   <section class="zp-sol-compare" aria-labelledby="compare-title">
     <div class="zp-container">
-      <div class="zp-sol-compare__head">
-        <img class="zp-sol-compare__img" src="/brand_assets/solutii-indicator-rece.jpg" srcset="/brand_assets/solutii-indicator-1120-rece.jpg 1120w, /brand_assets/solutii-indicator-rece.jpg 2240w" sizes="(min-width: 1200px) 1120px, (min-width: 720px) 100vw, 800px" alt="" width="2240" height="533" loading="lazy" decoding="async">
-        <div class="zp-sol-compare__text">
-          <h2 class="zp-sol-compare__title" id="compare-title">Cum te poate ajuta Zebra People?</h2>
-          <p class="zp-sol-compare__sub">Alege modelul de colaborare în funcție de volumul de angajări, capacitatea echipei și obiectivele tale.</p>
-        </div>
-      </div>
       <div class="zp-cmp" data-zp-cmp data-show="1">
-        <div class="zp-cmp__tabs" role="group" aria-label="Alege modelul de colaborare">
-          <button type="button" class="zp-cmp__tab" data-col="1" aria-pressed="true">Success fee</button>
-          <button type="button" class="zp-cmp__tab" data-col="2" aria-pressed="false">Fracțională</button>
-          <button type="button" class="zp-cmp__tab" data-col="3" aria-pressed="false">Consultanță</button>
+        <div class="zp-cmp__card">
+          <div class="zp-sol-compare__head">
+            <img class="zp-sol-compare__img" src="/brand_assets/solutii-birou-1000-rece.jpg" srcset="/brand_assets/solutii-birou-1000-rece.jpg 1200w, /brand_assets/solutii-birou-rece.jpg 2400w" sizes="(min-width: 1200px) 1120px, 100vw" alt="" width="2400" height="1560" loading="lazy" decoding="async">
+            <div class="zp-sol-compare__text">
+              <h2 class="zp-sol-compare__title" id="compare-title">Cum te poate ajuta Zebra People?</h2>
+              <p class="zp-sol-compare__sub">Alege modelul de colaborare potrivit obiectivelor tale.</p>
+            </div>
+          </div>
+          <div class="zp-cmp__tabs" role="group" aria-label="Alege modelul de colaborare">
+            <button type="button" class="zp-cmp__tab" data-col="1" aria-pressed="true">Success fee</button>
+            <button type="button" class="zp-cmp__tab" data-col="2" aria-pressed="false">Fracțională</button>
+            <button type="button" class="zp-cmp__tab" data-col="3" aria-pressed="false">Consultanță</button>
+          </div>
+          <table class="zp-cmp__table" aria-labelledby="compare-title">
+            <thead>
+              <tr>
+                <td></td>
+                <th scope="col" data-col="1"><span class="zp-cmp__head"><span class="zp-cmp__num" aria-hidden="true">1</span><a class="zp-cmp__name" href="/recrutare-success-fee.html">Success fee</a></span></th>
+                <th scope="col" data-col="2"><span class="zp-cmp__head"><span class="zp-cmp__num" aria-hidden="true">2</span><a class="zp-cmp__name" href="/fractional-recruiting.html">Recrutare fracțională</a></span></th>
+                <th scope="col" data-col="3"><span class="zp-cmp__head"><span class="zp-cmp__num" aria-hidden="true">3</span><a class="zp-cmp__name" href="/consultanta-recrutare.html">Consultanță în recrutare</a></span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="zp-cmp__when">
+                <th scope="row">Când alegi acest model</th>
+                <td data-col="1" data-label="Success fee">Ai un rol specific de ocupat și vrei să externalizezi căutarea și selecția.</td>
+                <td data-col="2" data-label="Recrutare fracțională">Ai angajări recurente și ai nevoie de un recrutor care să lucreze constant cu echipa ta.</td>
+                <td data-col="3" data-label="Consultanță în recrutare">Ai deja o echipă de recrutare, dar vrei procese mai clare și mai eficiente.</td>
+              </tr>
+              <tr>
+                <th scope="row">Cum te ajutăm</th>
+                <td data-col="1" data-label="Success fee">Căutăm prin abordare directă, evaluăm candidații și îți prezentăm doar profilurile relevante pentru tine.</td>
+                <td data-col="2" data-label="Recrutare fracțională">Preluăm recrutarea pentru rolurile agreate și lucrăm integrat cu echipa ta.</td>
+                <td data-col="3" data-label="Consultanță în recrutare">Analizăm procesul actual, identificăm blocajele și construim soluții aplicabile.</td>
+              </tr>
+              <tr>
+                <th scope="row">Ce obții</th>
+                <td data-col="1" data-label="Success fee">Candidați evaluați, shortlist relevant și vizibilitate asupra pieței.</td>
+                <td data-col="2" data-label="Recrutare fracțională">Capacitate de recrutare constantă, cost predictibil și o bază de candidați care rămâne companiei.</td>
+                <td data-col="3" data-label="Consultanță în recrutare">Procese standardizate, criterii clare de evaluare și instrumente adaptate echipei.</td>
+              </tr>
+              <tr>
+                <th scope="row">Model comercial</th>
+                <td data-col="1" data-label="Success fee">Onorariu per angajare.</td>
+                <td data-col="2" data-label="Recrutare fracțională">Abonament lunar.</td>
+                <td data-col="3" data-label="Consultanță în recrutare">Onorariu per proiect.</td>
+              </tr>
+              <tr class="zp-cmp__links">
+                <td></td>
+                <td data-col="1"><a class="zp-cmp__btn" href="/recrutare-success-fee.html">Află mai multe<span class="zp-visually-hidden"> despre Success fee</span> <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></td>
+                <td data-col="2"><a class="zp-cmp__btn" href="/fractional-recruiting.html">Află mai multe<span class="zp-visually-hidden"> despre recrutarea fracțională</span> <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></td>
+                <td data-col="3"><a class="zp-cmp__btn" href="/consultanta-recrutare.html">Află mai multe<span class="zp-visually-hidden"> despre consultanța în recrutare</span> <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <table class="zp-cmp__table" aria-labelledby="compare-title">
-          <thead>
-            <tr>
-              <td></td>
-              <th scope="col" data-col="1">
-                <span class="zp-cmp__num" aria-hidden="true">1</span>
-                <span class="zp-cmp__name">Success fee</span>
-              </th>
-              <th scope="col" data-col="2">
-                <span class="zp-cmp__num" aria-hidden="true">2</span>
-                <span class="zp-cmp__name">Recrutare fracțională</span>
-              </th>
-              <th scope="col" data-col="3">
-                <span class="zp-cmp__num" aria-hidden="true">3</span>
-                <span class="zp-cmp__name">Consultanță în recrutare</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Când alegi acest model</th>
-              <td data-col="1" data-label="Success fee">Ai un rol de ocupat și vrei să externalizezi recrutarea.</td>
-              <td data-col="2" data-label="Recrutare fracțională">Ai angajări recurente și ai nevoie de capacitate suplimentară.</td>
-              <td data-col="3" data-label="Consultanță în recrutare">Ai o echipă internă și vrei să îmbunătățești modul în care recrutează.</td>
-            </tr>
-            <tr>
-              <th scope="row">Cum te ajutăm</th>
-              <td data-col="1" data-label="Success fee">Analizăm piața, căutăm direct și evaluăm candidații după cerințele rolului.</td>
-              <td data-col="2" data-label="Recrutare fracțională">Preluăm recrutarea pentru rolurile agreate și lucrăm alături de echipa ta.</td>
-              <td data-col="3" data-label="Consultanță în recrutare">Analizăm procesele și dezvoltăm instrumente adaptate echipei tale.</td>
-            </tr>
-            <tr class="zp-cmp__key">
-              <th scope="row">Ce obții</th>
-              <td data-col="1" data-label="Success fee">Candidați calificați pentru rol, o imagine a pieței și rapoarte săptămânale.</td>
-              <td data-col="2" data-label="Recrutare fracțională">Capacitate suplimentară, cost lunar predictibil și o bază de candidați reutilizabilă.</td>
-              <td data-col="3" data-label="Consultanță în recrutare">Criterii de evaluare clare, instrumente personalizate și mai puțină muncă manuală.</td>
-            </tr>
-            <tr>
-              <th scope="row">Model comercial</th>
-              <td data-col="1" data-label="Success fee">Onorariu la angajare</td>
-              <td data-col="2" data-label="Recrutare fracțională">Onorariu lunar</td>
-              <td data-col="3" data-label="Consultanță în recrutare">Cost stabilit pe proiect</td>
-            </tr>
-          </tbody>
-        </table>
       </div>
     </div>
   </section>
@@ -403,9 +404,9 @@
     <div class="zp-container">
       <div class="zp-cta-split zp-cta-split--center">
         <div class="zp-cta-split__main">
-          <h2 class="zp-cta-split__title" id="cta-title">Hai să găsim modelul potrivit pentru compania ta!</h2>
-          <p class="zp-cta-split__text">Discutăm despre nevoile de recrutare, capacitatea echipei tale și obiectivele pe care vrei să le atingi.</p>
-          <button class="zp-btn zp-btn--primary zp-cta-split__btn" type="button" data-zp-open-form><span>Vreau să angajez<svg class="zp-cta-split__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></button>
+          <h2 class="zp-cta-split__title" id="cta-title">Găsim împreună modelul potrivit companiei tale.</h2>
+          <p class="zp-cta-split__text">Analizăm nevoile de recrutare, obiectivele și capacitatea echipei tale interne.</p>
+          <button class="zp-btn zp-btn--primary zp-cta-split__btn" type="button" data-zp-open-form><span>Programează o discuție<svg class="zp-cta-split__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></button>
         </div>
       </div>
     </div>
