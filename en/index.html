@@ -34,6 +34,8 @@
   <link rel="alternate" hreflang="en" href="https://www.zebrapeople.ro/en/">
   <link rel="alternate" hreflang="x-default" href="https://www.zebrapeople.ro/">
 <!-- /zp:head -->
+  <!-- Serif italic doar pentru „România” din titlul hero-ului (29 dec 2026) -->
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
 
   <script type="application/ld+json">
     {
@@ -146,7 +148,7 @@
 </script>
 <!-- /zp:faq-schema -->
 </head>
-<body class="zp">
+<body class="zp zp-lp-page">
 
 <!-- zp:nav -->
 <a class="zp-skip" href="#continut">Skip to content</a>
@@ -190,7 +192,11 @@
       </ul>
     </nav>
 
-    <button class="zp-btn zp-btn--primary zp-btn--sm zp-nav__cta" type="button" data-zp-open-form>I want to hire</button>
+    <!-- Pe Acasa (body.zp-lp-page) limba sta langa buton, in afara capsulei, iar butonul are sageata in cerc; pe celelalte pagini zp-nav__right nu schimba nimic -->
+    <div class="zp-nav__right">
+      <a class="zp-nav__lang-out" href="/" hreflang="ro" lang="ro" aria-label="Versiunea în română">RO</a>
+      <button class="zp-btn zp-btn--primary zp-btn--sm zp-nav__cta" type="button" data-zp-open-form>I want to hire<span class="zp-nav__cta-icon" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg></span></button>
+    </div>
 
     <button class="zp-nav__burger" type="button" aria-expanded="false" aria-controls="zp-mobile" aria-label="Open menu" data-zp-burger>
       <span class="zp-nav__burger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -234,26 +240,64 @@
 
 <main id="continut" class="zp-home">
 
-  <!-- Hero -->
-  <section class="zp-hero zp-hero--home" aria-labelledby="hero-title">
-    <!-- Grila „sonar” din fundal: desenata de site.js, pur decorativa -->
-    <canvas class="zp-hero__sonar" aria-hidden="true" data-zp-sonar></canvas>
-    <div class="zp-container">
-      <!-- Eticheta optionala — text de stabilit cu Cristian -->
-      <h1 class="zp-h1 zp-hero__title" id="hero-title">Sales&nbsp;&amp; <br class="zp-hero__br-sm">Finance <br class="zp-hero__br-lg">recruitment in Romania</h1>
-      <p class="zp-hero__subtitle">We recruit the people who bring in and manage your company’s money.</p>
-      <div class="zp-btn-row">
-        <button class="zp-btn zp-btn--primary" type="button" data-zp-open-form>I want to hire</button>
-        <a class="zp-btn zp-btn--secondary" href="#joburi-active">Find a job</a>
+  <!-- Hero (29 dec 2026, aprobat de Cristian dupa test): modelul „Agency Hero Section” de pe 21st.dev — titlu centrat cu continuarea in serif italic,
+       buton negru cu sageata in cerc, avatare + stele, apoi eticheta intre doua linii si banda cu logo-uri, totul in primul ecran -->
+  <section class="zp-lp-hero" aria-labelledby="hero-title">
+    <div class="zp-lp-hero__glow" aria-hidden="true"><span class="zp-lp-hero__glow-l"></span><span class="zp-lp-hero__glow-r"></span></div>
+    <div class="zp-container zp-lp-hero__main">
+      <h1 class="zp-lp-hero__title" id="hero-title">Sales&nbsp;&amp; <br class="zp-lp-br-sm">Finance <br class="zp-lp-br-lg">recruitment in <em>Romania</em></h1>
+      <p class="zp-lp-hero__sub">We recruit the people who bring in and manage your company’s money.</p>
+      <div class="zp-lp-hero__actions">
+        <button class="zp-lp-btn" type="button" data-zp-open-form>I want to hire <span class="zp-lp-btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg></span></button>
+        <a class="zp-lp-proof" href="/en/about.html#testimoniale">
+          <span class="zp-lp-proof__faces" aria-hidden="true">
+            <img src="/brand_assets/testimoniale/razvan.jpg" alt="" width="40" height="40">
+            <img src="/brand_assets/testimoniale/adriana.jpg" alt="" width="40" height="40">
+            <img src="/brand_assets/testimoniale/cezar.jpg" alt="" width="40" height="40">
+            <img src="/brand_assets/testimoniale/iara.jpg" alt="" width="40" height="40">
+          </span>
+          <span class="zp-lp-proof__text">
+            <span class="zp-lp-proof__stars" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" width="18" height="18"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" width="18" height="18"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" width="18" height="18"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" width="18" height="18"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span>
+            <span class="zp-lp-proof__label">200+ completed projects</span>
+          </span>
+        </a>
       </div>
     </div>
-    <a class="zp-hero__scroll" href="#specializari-title" data-zp-scroll-cue>
-      <span class="zp-hero__scroll-label">Scroll</span>
-      <svg class="zp-hero__scroll-icon" viewBox="0 0 22 34" width="22" height="34" fill="none" aria-hidden="true" focusable="false">
-        <rect x="1" y="1" width="20" height="32" rx="10" stroke="currentColor" stroke-width="1.5"/>
-        <rect class="zp-hero__scroll-dot" x="9" y="6" width="4" height="7" rx="2"/>
-      </svg>
-    </a>
+    <div class="zp-lp-hero__trust">
+      <p class="zp-lp-hero__trust-label" lang="en"><span>Trusted by entrepreneurial companies, start&#8209;ups, investment funds and Fortune 500 companies</span></p>
+      <div class="zp-marquee">
+        <ul class="zp-marquee__track" aria-label="Clients we have worked with">
+          <li><span class="zp-logo" role="img" aria-label="Avon" style="--logo:url('/brand_assets/clienti/avon.png');width:116px;height:26px"></span></li>
+          <li><span class="zp-logo" role="img" aria-label="Cargus" style="--logo:url('/brand_assets/clienti/cargus.png');width:63px;height:48px"></span></li>
+          <li><span class="zp-logo" role="img" aria-label="Signify" style="--logo:url('/brand_assets/clienti/signify.png');width:94px;height:32px"></span></li>
+          <li><span class="zp-logo" role="img" aria-label="TCL" style="--logo:url('/brand_assets/clienti/tcl.png');width:80px;height:24px"></span></li>
+          <li><span class="zp-logo" role="img" aria-label="Foundever" style="--logo:url('/brand_assets/clienti/foundever.png');width:128px;height:24px"></span></li>
+          <li><span class="zp-logo" role="img" aria-label="TotalSoft" style="--logo:url('/brand_assets/clienti/totalsoft.png');width:115px;height:26px"></span></li>
+          <li><span class="zp-logo" role="img" aria-label="NCH" style="--logo:url('/brand_assets/clienti/nch.png');width:72px;height:28px"></span></li>
+          <li><span class="zp-logo" role="img" aria-label="Ascensos" style="--logo:url('/brand_assets/clienti/ascensos.png');width:128px;height:24px"></span></li>
+          <li><span class="zp-logo" role="img" aria-label="Magnor" style="--logo:url('/brand_assets/clienti/magnor.png');width:81px;height:37px"></span></li>
+          <li><span class="zp-logo" role="img" aria-label="Morphosis Capital" style="--logo:url('/brand_assets/clienti/morphosis.png');width:58px;height:52px"></span></li>
+          <li><span class="zp-logo" role="img" aria-label="Pick" style="--logo:url('/brand_assets/clienti/pick.png');width:82px;height:37px"></span></li>
+          <li><span class="zp-logo" role="img" aria-label="Stay Fit Gym" style="--logo:url('/brand_assets/clienti/stayfit.png');width:118px;height:26px"></span></li>
+          <li><span class="zp-logo" role="img" aria-label="Clinicile Excedent" style="--logo:url('/brand_assets/clienti/excedent.png');width:108px;height:47px"></span></li>
+        </ul>
+        <ul class="zp-marquee__track" aria-hidden="true">
+          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/avon.png');width:116px;height:26px"></span></li>
+          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/cargus.png');width:63px;height:48px"></span></li>
+          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/signify.png');width:94px;height:32px"></span></li>
+          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/tcl.png');width:80px;height:24px"></span></li>
+          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/foundever.png');width:128px;height:24px"></span></li>
+          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/totalsoft.png');width:115px;height:26px"></span></li>
+          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/nch.png');width:72px;height:28px"></span></li>
+          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/ascensos.png');width:128px;height:24px"></span></li>
+          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/magnor.png');width:81px;height:37px"></span></li>
+          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/morphosis.png');width:58px;height:52px"></span></li>
+          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/pick.png');width:82px;height:37px"></span></li>
+          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/stayfit.png');width:118px;height:26px"></span></li>
+          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/excedent.png');width:108px;height:47px"></span></li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <!-- Banda „Joburi active”: cardurile sunt construite de site.js din lista #joburi-active (aceeasi sursa); ascunsa fara JavaScript sau fara joburi -->
@@ -265,7 +309,7 @@
       <ul class="zp-jobstrip__track" data-zp-jobstrip-track></ul>
     </div>
     <div class="zp-container zp-jobstrip__foot">
-      <a class="zp-jobstrip__all" href="#joburi-active">See all jobs <span aria-hidden="true">→</span></a>
+      <a class="zp-jobstrip__all" href="/joburi.html">See all jobs <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -337,41 +381,6 @@
         <div class="zp-stats__item"><dt class="zp-stats__value">200+</dt><dd class="zp-stats__label">completed projects</dd></div>
       </dl>
         </div>
-      </div>
-      <p class="zp-trust__label" lang="en">Trusted by entrepreneurial companies, start&#8209;ups, investment funds and <strong>Fortune 500 companies.</strong></p>
-    </div>
-    <div class="zp-trust">
-      <div class="zp-marquee">
-        <ul class="zp-marquee__track" aria-label="Clients we have worked with">
-          <li><span class="zp-logo" role="img" aria-label="Avon" style="--logo:url('/brand_assets/clienti/avon.png');width:116px;height:26px"></span></li>
-          <li><span class="zp-logo" role="img" aria-label="Cargus" style="--logo:url('/brand_assets/clienti/cargus.png');width:63px;height:48px"></span></li>
-          <li><span class="zp-logo" role="img" aria-label="Signify" style="--logo:url('/brand_assets/clienti/signify.png');width:94px;height:32px"></span></li>
-          <li><span class="zp-logo" role="img" aria-label="TCL" style="--logo:url('/brand_assets/clienti/tcl.png');width:80px;height:24px"></span></li>
-          <li><span class="zp-logo" role="img" aria-label="Foundever" style="--logo:url('/brand_assets/clienti/foundever.png');width:128px;height:24px"></span></li>
-          <li><span class="zp-logo" role="img" aria-label="TotalSoft" style="--logo:url('/brand_assets/clienti/totalsoft.png');width:115px;height:26px"></span></li>
-          <li><span class="zp-logo" role="img" aria-label="NCH" style="--logo:url('/brand_assets/clienti/nch.png');width:72px;height:28px"></span></li>
-          <li><span class="zp-logo" role="img" aria-label="Ascensos" style="--logo:url('/brand_assets/clienti/ascensos.png');width:128px;height:24px"></span></li>
-          <li><span class="zp-logo" role="img" aria-label="Magnor" style="--logo:url('/brand_assets/clienti/magnor.png');width:81px;height:37px"></span></li>
-          <li><span class="zp-logo" role="img" aria-label="Morphosis Capital" style="--logo:url('/brand_assets/clienti/morphosis.png');width:58px;height:52px"></span></li>
-          <li><span class="zp-logo" role="img" aria-label="Pick" style="--logo:url('/brand_assets/clienti/pick.png');width:82px;height:37px"></span></li>
-          <li><span class="zp-logo" role="img" aria-label="Stay Fit Gym" style="--logo:url('/brand_assets/clienti/stayfit.png');width:118px;height:26px"></span></li>
-          <li><span class="zp-logo" role="img" aria-label="Clinicile Excedent" style="--logo:url('/brand_assets/clienti/excedent.png');width:108px;height:47px"></span></li>
-        </ul>
-        <ul class="zp-marquee__track" aria-hidden="true">
-          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/avon.png');width:116px;height:26px"></span></li>
-          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/cargus.png');width:63px;height:48px"></span></li>
-          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/signify.png');width:94px;height:32px"></span></li>
-          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/tcl.png');width:80px;height:24px"></span></li>
-          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/foundever.png');width:128px;height:24px"></span></li>
-          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/totalsoft.png');width:115px;height:26px"></span></li>
-          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/nch.png');width:72px;height:28px"></span></li>
-          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/ascensos.png');width:128px;height:24px"></span></li>
-          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/magnor.png');width:81px;height:37px"></span></li>
-          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/morphosis.png');width:58px;height:52px"></span></li>
-          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/pick.png');width:82px;height:37px"></span></li>
-          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/stayfit.png');width:118px;height:26px"></span></li>
-          <li><span class="zp-logo" style="--logo:url('/brand_assets/clienti/excedent.png');width:108px;height:47px"></span></li>
-        </ul>
       </div>
     </div>
   </section>
@@ -580,22 +589,21 @@
       <div class="zp-section__head zp-section__head--center">
         <h2 class="zp-h2" id="joburi-title">Active jobs</h2>
       </div>
-      <!-- data-category: sales / finance / executive / altele. Banda de sub hero afiseaza automat doar sales, finance si executive din aceasta lista. -->
-      <!-- Ordine: comerciale, financiare, de conducere, apoi celelalte; rolurile noi primele in grupul lor. Mod de lucru: La sediu / Hibrid / Remote / Pe teren. -->
+      <!-- Lista e generata de build-jobs.mjs: joburile din data/joburi-homepage.json, in ordinea de acolo (maximum 6).
+           Titlul, modul de lucru si locatia vin din blocul zp-job al fiecarei pagini de job. Banda de sub hero citeste aceasta lista. -->
       <ul class="zp-jobs">
-        <li data-category="sales"><a class="zp-job" href="/job-area-sales-manager-b2b-sud-est.html"><span class="zp-job__body"><span class="zp-job__title">Area Sales Manager B2B — South-East Region</span><span class="zp-job__meta">Field-based · East &amp; South-East</span></span><span class="zp-job__arrow" aria-hidden="true">↗</span></a></li>
-        <li data-category="sales"><a class="zp-job" href="/en-job-business-development-manager.html"><span class="zp-job__body"><span class="zp-job__title">Business Development Manager — Renewable Energy</span><span class="zp-job__meta">Field-based · Brașov / Constanța / Craiova</span></span><span class="zp-job__arrow" aria-hidden="true">↗</span></a></li>
-        <li data-category="sales"><a class="zp-job" href="/en-job-business-development-manager-saas.html"><span class="zp-job__body"><span class="zp-job__title">Business Development Manager (SaaS)</span><span class="zp-job__meta">Remote · Romania</span></span><span class="zp-job__arrow" aria-hidden="true">↗</span></a></li>
-        <li data-category="sales"><a class="zp-job" href="/en-job-sales-manager.html"><span class="zp-job__body"><span class="zp-job__title">Sales Manager</span><span class="zp-job__meta">On-site · Pipera, Bucharest</span></span><span class="zp-job__arrow" aria-hidden="true">↗</span></a></li>
-        <li data-category="sales"><a class="zp-job" href="/en-job-ecommerce-manager.html"><span class="zp-job__body"><span class="zp-job__title">E-commerce Manager</span><span class="zp-job__meta">On-site · Bucharest</span></span><span class="zp-job__arrow" aria-hidden="true">↗</span></a></li>
-        <li data-category="sales"><a class="zp-job" href="/en-job-marketing-specialist.html"><span class="zp-job__body"><span class="zp-job__title">Marketing Specialist</span><span class="zp-job__meta">Hybrid · Bucharest</span></span><span class="zp-job__arrow" aria-hidden="true">↗</span></a></li>
-        <li data-category="finance"><a class="zp-job" href="/en-job-senior-financial-controller.html"><span class="zp-job__body"><span class="zp-job__title">Senior Financial Controller</span><span class="zp-job__meta">On-site · Piața Victoriei, Bucharest</span></span><span class="zp-job__arrow" aria-hidden="true">↗</span></a></li>
-        <li data-category="finance"><a class="zp-job" href="/en-job-chief-accountant.html"><span class="zp-job__body"><span class="zp-job__title">Chief Accountant</span><span class="zp-job__meta">Hybrid · Bucharest</span></span><span class="zp-job__arrow" aria-hidden="true">↗</span></a></li>
-        <li data-category="executive"><a class="zp-job" href="/en-job-ceo-healthcare-platform.html"><span class="zp-job__body"><span class="zp-job__title">Chief Executive Officer — Healthcare Platform</span><span class="zp-job__meta">On-site · Bucharest</span></span><span class="zp-job__arrow" aria-hidden="true">↗</span></a></li>
-        <li data-category="executive"><a class="zp-job" href="/en-job-cto.html"><span class="zp-job__body"><span class="zp-job__title">Director of IT &amp; Digital Transformation</span><span class="zp-job__meta">On-site · Bucharest</span></span><span class="zp-job__arrow" aria-hidden="true">↗</span></a></li>
-        <li data-category="altele"><a class="zp-job" href="/en-job-hr-software-consultant.html"><span class="zp-job__body"><span class="zp-job__title">HR Software Consultant – German Speaker</span><span class="zp-job__meta">On-site · Ploiești</span></span><span class="zp-job__arrow" aria-hidden="true">↗</span></a></li>
-        <li data-category="altele"><a class="zp-job" href="/en-job-tender-engineer.html"><span class="zp-job__body"><span class="zp-job__title">Tender Engineer - Construction</span><span class="zp-job__meta">On-site · Bucharest</span></span><span class="zp-job__arrow" aria-hidden="true">↗</span></a></li>
+<!-- zp:jobs-home -->
+        <li data-category="sales"><a class="zp-job" href="/job-area-sales-manager-b2b-sud-est.html"><span class="zp-job__body"><span class="zp-job__title">Area Sales Manager B2B — Regiunea Sud-Est</span><span class="zp-job__meta">Pe teren · Est &amp; Sud-Est</span></span><span class="zp-job__arrow" aria-hidden="true">↗</span></a></li>
+        <li data-category="finance"><a class="zp-job" href="/job-senior-financial-controller.html"><span class="zp-job__body"><span class="zp-job__title">Senior Financial Controller</span><span class="zp-job__meta">La sediu · Piața Victoriei, București</span></span><span class="zp-job__arrow" aria-hidden="true">↗</span></a></li>
+        <li data-category="sales"><a class="zp-job" href="/job-business-development-manager.html"><span class="zp-job__body"><span class="zp-job__title">Business Development Manager — Energie regenerabilă</span><span class="zp-job__meta">Pe teren · Brașov / Prahova / Constanța / Craiova</span></span><span class="zp-job__arrow" aria-hidden="true">↗</span></a></li>
+        <li data-category="finance"><a class="zp-job" href="/job-chief-accountant.html"><span class="zp-job__body"><span class="zp-job__title">Chief Accountant</span><span class="zp-job__meta">Hibrid · București</span></span><span class="zp-job__arrow" aria-hidden="true">↗</span></a></li>
+        <li data-category="executive"><a class="zp-job" href="/job-ceo-healthcare-platform.html"><span class="zp-job__body"><span class="zp-job__title">Chief Executive Officer — Healthcare Platform</span><span class="zp-job__meta">București</span></span><span class="zp-job__arrow" aria-hidden="true">↗</span></a></li>
+        <li data-category="sales"><a class="zp-job" href="/job-business-development-manager-saas.html"><span class="zp-job__body"><span class="zp-job__title">Business Development Manager (SaaS)</span><span class="zp-job__meta">Remote · România</span></span><span class="zp-job__arrow" aria-hidden="true">↗</span></a></li>
+<!-- /zp:jobs-home -->
       </ul>
+      <div class="zp-jobs__more">
+        <a class="zp-btn zp-btn--secondary" href="/joburi.html">See all jobs</a>
+      </div>
     </div>
   </section>
 

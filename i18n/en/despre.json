@@ -1,5 +1,10 @@
 {
-  "raw": [],
+  "raw": [
+    [
+      "<a class=\"zp-rot-btn zp-rot-btn--ghost\" href=\"/joburi.html\">",
+      "<a class=\"zp-rot-btn zp-rot-btn--ghost\" href=\"/#joburi-active\">"
+    ]
+  ],
   "t": {
     "Despre Zebra People | Recrutare și consultanță": "About Zebra People | Recruitment and Consulting",
     "Descoperă Zebra People, agenție de recrutare și consultanță fondată de Cristian Tuica, specializată în roluri comerciale, financiare și de conducere.": "Discover Zebra People, a recruitment and consulting agency founded by Cristian Tuica, specialising in commercial, finance and leadership roles.",
@@ -81,6 +86,12 @@
     "Gândire critică": "Critical thinking",
     "Punem întrebări, verificăm presupuneri și susținem perspective diferite atunci când datele și experiența le justifică.": "We ask questions, test assumptions and argue for different perspectives when the data and experience justify them.",
     "Hai să vorbim!": "Let’s talk!",
-    "Despre un rol, o schimbare sau piața de recrutare. Ușa e deschisă.": "About a role, a change or the recruitment market. The door is open."
+    "Despre un rol, o schimbare sau piața de recrutare. Ușa e deschisă.": "About a role, a change or the recruitment market. The door is open.",
+    "Parteneri de recrutare pentru": "Recruitment partners for",
+    "companii antreprenoriale": "entrepreneurial companies",
+    "startup&#8209;uri": "start&#8209;ups",
+    "fonduri de investiții": "investment funds",
+    "companii internaționale": "international companies",
+    "Găsește un job": "Find a job"
   }
 }

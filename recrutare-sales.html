@@ -178,7 +178,11 @@
       </ul>
     </nav>
 
-    <button class="zp-btn zp-btn--primary zp-btn--sm zp-nav__cta" type="button" data-zp-open-form>Vreau să angajez</button>
+    <!-- Pe Acasa (body.zp-lp-page) limba sta langa buton, in afara capsulei, iar butonul are sageata in cerc; pe celelalte pagini zp-nav__right nu schimba nimic -->
+    <div class="zp-nav__right">
+      <a class="zp-nav__lang-out" href="/en/sales-recruitment.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <button class="zp-btn zp-btn--primary zp-btn--sm zp-nav__cta" type="button" data-zp-open-form>Vreau să angajez<span class="zp-nav__cta-icon" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg></span></button>
+    </div>
 
     <button class="zp-nav__burger" type="button" aria-expanded="false" aria-controls="zp-mobile" aria-label="Deschide meniul" data-zp-burger>
       <span class="zp-nav__burger-lines" aria-hidden="true"><span></span><span></span><span></span></span>

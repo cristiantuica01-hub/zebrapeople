@@ -822,3 +822,18 @@
   onChange(DESKTOP, enhance);
   enhance();
 })();
+
+/* Despre, hero (29 dec 2026): cuvintele din titlu se schimba la 2,4 s (urca de jos, ies in sus); pauza cand fila nu e vizibila.
+   Fraza intreaga e in H1, ascunsa vizual; partea animata e aria-hidden. */
+(function () {
+  var box = document.querySelector('[data-zp-rot]'); if (!box) return;
+  var words = box.querySelectorAll('.zp-rot__word'), i = 0;
+  if (words.length < 2) return;
+  setInterval(function () {
+    if (document.hidden) return;
+    var cur = words[i]; i = (i + 1) % words.length; var nxt = words[i];
+    cur.classList.remove('is-in'); cur.classList.add('is-out');
+    nxt.classList.remove('is-out'); void nxt.offsetWidth; nxt.classList.add('is-in');
+    setTimeout(function () { cur.classList.remove('is-out'); }, 700);
+  }, 2400);
+})();
