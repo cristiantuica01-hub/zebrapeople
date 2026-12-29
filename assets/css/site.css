@@ -4006,3 +4006,71 @@ html.zp-tmd-open { overflow: hidden; }
   .zp-rot-ctas { flex-direction: column; align-items: center; }
   .zp-rot-btn { width: min(100%, 300px); }
 }
+
+/* ==== Joburi (catalog), 29 dec 2026: modelul „Open positions” dat de Cristian ====
+   Hero split, apoi tabelul Poziție / Locație / Departament / Mod de lucru (generat de build-jobs.mjs). Tabelul are latimea
+   continutului, cat panoul hero (cerut de Cristian: liniile se opresc unde se termina continutul); textul din celule
+   are 1rem spatiu fata de margine. Antetul pe banda gri. Tot randul e link. */
+.zp-jobtable-page { --edge: 1rem; background: var(--color-bg); padding-bottom: var(--space-9); }
+/* Hero-ul paginii: panoul split de pe Success fee, mai scund (doar titlu si o fraza); fotografia centrata pe sacou si cravata */
+.zp-jobs-hero .zp-sf-hero__panel { min-height: clamp(22rem, 19rem + 4vw, 26rem); }
+.zp-jobs-hero .zp-sf-hero__media img { object-position: 50% 38%; }
+.zp-jobs-hero .zp-sf-hero__text { margin-top: .625rem; }
+.zp-jobtable-wrap { padding-top: var(--space-4); }
+.zp-jobtable {
+  width: min(100% - 2 * var(--gutter), var(--container) - 2 * var(--gutter));
+  margin: 0 auto; table-layout: fixed; border-collapse: collapse; font-size: 1rem; line-height: 1.4;
+}
+.zp-jobtable thead th {
+  padding: 1.125rem var(--edge); text-align: left; vertical-align: middle;
+  background: #F3F2F0;
+  font-family: var(--font-display); font-size: 1.0625rem; font-weight: var(--fw-bold); letter-spacing: -0.01em; color: var(--color-text);
+}
+.zp-jobtable td { padding: 1.375rem var(--edge); border-bottom: 1px solid var(--color-border); color: #52525B; vertical-align: middle; }
+/* Banda antetului cu colturi rotunjite, ca panoul hero */
+.zp-jobtable thead th:first-child { border-radius: 12px 0 0 12px; }
+.zp-jobtable thead th:last-child { border-radius: 0 12px 12px 0; }
+/* Patru coloane egale (cerut de Cristian: capetele de tabel la distante egale) */
+.zp-jobtable th { width: 25%; }
+.zp-jobtable__na { color: #A1A1AA; }
+.zp-jobtable__empty { padding: 0 var(--edge); color: var(--color-text-muted); }
+
+/* Modul de lucru ca eticheta */
+.zp-jobtable__mode {
+  display: inline-block; padding: .3rem .75rem; border-radius: 999px;
+  background: #F3F2F0; border: 1px solid #E7E5E2; color: #3F3F46;
+  font-size: .875rem; font-weight: 500; line-height: 1.2; white-space: nowrap;
+}
+
+
+/* Randul intreg e zona de click (link-ul se intinde peste rand) */
+.zp-jobtable tbody tr { position: relative; }
+.zp-jobtable__link { font-weight: 500; color: var(--color-text); text-decoration: none; }
+.zp-jobtable__link::after { content: ""; position: absolute; inset: 0; }
+.zp-jobtable tbody tr:hover td { background: #FAFAF9; }
+.zp-jobtable tbody tr:hover .zp-jobtable__link { color: var(--color-accent-press); }
+.zp-jobtable tbody tr:active td { background: var(--color-surface-tint); }
+.zp-jobtable__link:focus-visible { outline: none; }
+.zp-jobtable__link:focus-visible::after { outline: var(--focus-ring); outline-offset: -2px; }
+
+/* Telefon: fara antet; fiecare rand e un bloc: pozitia sus, dedesubt locatia, apoi departamentul si eticheta */
+@media (max-width: 719px) {
+  .zp-jobtable-page { --edge: 0px; }
+  .zp-jobtable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .zp-jobtable tbody { display: block; border-top: 1px solid var(--color-border); }
+  .zp-jobtable tbody tr { display: flex; flex-wrap: wrap; align-items: center; column-gap: .5rem; row-gap: .35rem; padding: 1.125rem var(--edge); border-bottom: 1px solid var(--color-border); }
+  .zp-jobtable td, .zp-jobtable td:first-child, .zp-jobtable td:last-child { display: block; width: auto; padding: 0; border: 0; font-size: .9375rem; }
+  .zp-jobtable td.zp-jobtable__pos { flex-basis: 100%; order: 0; font-size: 1.0625rem; }
+  .zp-jobtable td:nth-child(2) { order: 2; flex-basis: 100%; }
+  .zp-jobtable td:nth-child(3) { order: 3; }
+  .zp-jobtable td:nth-child(4) { order: 4; }
+  .zp-jobtable td:nth-child(3)::after { content: "·"; margin-left: .5rem; }
+  .zp-jobtable tbody tr:hover td { background: none; }
+}
+
+/* Paginile de job (RO si EN; paginile EN au stiluri inline, de aici selectorul mai tare): bulina in locul sagetii din liste */
+html body .job-list-ul li .bullet { position: relative; width: 6px; margin-top: 0; overflow: hidden; color: transparent; }
+html body .job-list-ul li .bullet::before {
+  content: ""; position: absolute; left: 0; top: calc(0.8em - 3px);
+  width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent-press);
+}

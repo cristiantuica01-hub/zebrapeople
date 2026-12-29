@@ -10,7 +10,8 @@
 //   titluScurt        titlul din liste; null = titlul oficial (H1-ul paginii, identic cu titlul din schema JobPosting)
 //   industrie         industria, exact ca in anuntul original
 //   industrieAfisata  eticheta afisata in interfata romaneasca, daca difera de original; altfel null
-//   domeniu           "sales" | "finance" | "executive" | "altele"
+//   domeniu           "sales" | "finance" | "executive" | "altele" — gruparea mare (data-category pe homepage)
+//   departament       departamentul real, in romana, afisat in tabelul de pe joburi.html (ex. "Vânzări", "IT", "Resurse umane")
 //   mod               "La sediu" | "Hibrid" | "Remote" | "Pe teren" | null (null = nu e confirmat in anunt, nu se afiseaza)
 //   locatie           locatia scurta din liste
 // Datele de publicare nu conteaza pentru liste (decis de Cristian, 29 dec 2026); datePosted ramane doar in schema JobPosting.
@@ -21,7 +22,7 @@
 //
 // CE GENEREAZA (continutul dintre marcaje e rescris la fiecare rulare):
 //   index.html     zp:jobs-home      — cele 6 joburi selectate (si banda de sub hero, care le citeste din JS)
-//   joburi.html    zp:jobs-count, zp:jobs-filters, zp:jobs-catalog, zp:jobs-schema
+//   joburi.html    zp:jobs-catalog (tabelul), zp:jobs-schema
 //   job-*.html     zp:robots, zp:job-back, zp:job-sidebar, zp:job-archived, zp:job-tag, zp:job-apply, zp:job-more, zp:job-sticky;
 //                  la arhivat: noindex, schema JobPosting scoasa, blocul de aplicare ascuns
 //   sitemap.xml    zp:jobs-sitemap   — catalogul si joburile active
@@ -53,15 +54,7 @@ const decode = (s) => String(s)
   .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
   .replace(/&amp;/g, '&')
   .replace(/\s+/g, ' ').trim();
-const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
-
-// Numerale romanesti: 1 poziție activă, 2–19 poziții active, 20+ de poziții active
-function plural(n, one, many) {
-  if (n === 1) return `1 ${one}`;
-  const r = n % 100;
-  return `${n} ${n !== 0 && (r === 0 || r >= 20) ? 'de ' : ''}${many}`;
-}
 
 function blockRe(name) {
   return new RegExp(`(<!-- ${name} -->)[\\s\\S]*?(<!-- /${name} -->)`);
@@ -104,7 +97,7 @@ for (const file of files) {
     short: meta.titluScurt || title,
     industry: meta.industrie || '',
     industryShown: meta.industrieAfisata || meta.industrie || '',
-    domain: meta.domeniu, mode: meta.mod ?? null, location: meta.locatie,
+    domain: meta.domeniu, department: meta.departament, mode: meta.mod ?? null, location: meta.locatie,
     date: posting && posting.datePosted,
     posting, canonical, ogUrl,
     applyHref: apply && apply[1], applyLabel: apply && apply[2],
@@ -115,11 +108,12 @@ for (const file of files) {
   if (canonical !== url) errors.push(`${file}: canonical „${canonical}”, trebuie ${url}`);
   if (ogUrl && ogUrl !== url) warnings.push(`${file}: og:url „${ogUrl}” difera de canonical`);
   if (job.status === 'activ') {
-    for (const k of ['titluScurt', 'industrie', 'industrieAfisata', 'domeniu', 'mod', 'locatie']) {
+    for (const k of ['titluScurt', 'industrie', 'industrieAfisata', 'domeniu', 'departament', 'mod', 'locatie']) {
       if (!(k in meta)) errors.push(`${file}: lipseste campul „${k}” din zp-job`);
     }
     if (!DOMAINS[job.domain]) errors.push(`${file}: domeniu necunoscut „${job.domain}”`);
     if (job.mode !== null && !MODES.includes(job.mode)) errors.push(`${file}: mod de lucru necunoscut „${job.mode}” (${MODES.join(' | ')} | null)`);
+    if (!job.department) errors.push(`${file}: lipseste departamentul`);
     if (!job.location) errors.push(`${file}: lipseste locatia`);
     if (!job.industry) errors.push(`${file}: lipseste industria`);
     if (!job.applyHref) errors.push(`${file}: nu gasesc butonul de aplicare (mailto) din blocul de jos`);
@@ -191,30 +185,22 @@ function sidebar(currentFile) {
   ].join('\n');
 }
 
-function catalogList() {
+// Catalogul (29 dec 2026, modelul „Open positions” dat de Cristian): tabel Poziție / Locație / Departament / Mod de lucru;
+// tot randul e link spre pagina jobului (acolo: lista in stanga, detaliile in dreapta)
+function catalogTable() {
+  // Joburile din acelasi departament stau impreuna: departamentele in ordinea primei aparitii in lista generala, apoi titlul
+  const deps = [...new Set(active.map((j) => j.department))];
+  const rows = [...active].sort((a, b) => deps.indexOf(a.department) - deps.indexOf(b.department) || a.short.localeCompare(b.short, 'ro'));
   return [
-    '          <ul class="job-cards" data-zp-catalog-list>',
-    ...active.map((j) => {
-      const search = fold([j.title, j.short, j.industry, j.industryShown, j.location, j.mode || '', DOMAINS[j.domain]].join(' '));
-      return `            <li data-zp-job="${esc(j.slug)}" data-domeniu="${j.domain}" data-mod="${esc(j.mode || '')}" data-search="${esc(search)}">${card(j, false)}</li>`;
-    }),
-    '          </ul>',
+    '      <table class="zp-jobtable">',
+    '        <thead><tr><th scope="col">Poziție</th><th scope="col">Locație</th><th scope="col">Departament</th><th scope="col">Mod de lucru</th></tr></thead>',
+    '        <tbody>',
+    ...rows.map((j) =>
+      `          <tr><td class="zp-jobtable__pos"><a class="zp-jobtable__link" href="/${j.file}">${esc(j.short).replace(/-/g, '&#8209;')}</a></td>` +
+      `<td>${esc(j.location)}</td><td>${esc(j.department)}</td><td>${j.mode ? `<span class="zp-jobtable__mode">${esc(j.mode)}</span>` : '<span class="zp-jobtable__na">—</span>'}</td></tr>`),
+    '        </tbody>',
+    '      </table>',
   ].join('\n');
-}
-
-function chips(name, label, id, values) {
-  const out = [
-    `          <div class="zp-catalog__group" role="group" aria-labelledby="${id}">`,
-    `            <span class="zp-catalog__label" id="${id}">${label}</span>`,
-    '            <div class="zp-catalog__chips">',
-    `              <button class="zp-chip" type="button" data-zp-filter="${name}" data-value="" aria-pressed="true">Toate <span class="zp-chip__n">${active.length}</span></button>`,
-  ];
-  for (const [value, text] of values) {
-    const n = active.filter((j) => (name === 'domeniu' ? j.domain : j.mode) === value).length;
-    if (n) out.push(`              <button class="zp-chip" type="button" data-zp-filter="${name}" data-value="${esc(value)}" aria-pressed="false">${esc(text)} <span class="zp-chip__n">${n}</span></button>`);
-  }
-  out.push('            </div>', '          </div>');
-  return out.join('\n');
 }
 
 const homeRows = featured.map((j) =>
@@ -286,12 +272,7 @@ for (const j of jobs) {
 // Catalogul
 {
   let h = read('joburi.html');
-  h = setBlock(h, 'zp:jobs-count', `        <p class="zp-catalog__count">${active.length ? plural(active.length, 'poziție activă', 'poziții active') : 'Momentan nu avem poziții active.'}</p>`, 'joburi.html');
-  h = setBlock(h, 'zp:jobs-filters', [
-    chips('domeniu', 'Domeniu', 'zp-filter-domeniu', Object.entries(DOMAINS)),
-    chips('mod', 'Mod de lucru', 'zp-filter-mod', MODES.map((m) => [m, m])),
-  ].join('\n'), 'joburi.html');
-  h = setBlock(h, 'zp:jobs-catalog', catalogList(), 'joburi.html');
+  h = setBlock(h, 'zp:jobs-catalog', active.length ? catalogTable() : '      <p class="zp-jobtable__empty">Momentan nu avem poziții active.</p>', 'joburi.html');
   h = setBlock(h, 'zp:jobs-schema', `  <script type="application/ld+json">\n${JSON.stringify(itemList, null, 2)}\n  </script>`, 'joburi.html');
   write('joburi.html', h);
 }
