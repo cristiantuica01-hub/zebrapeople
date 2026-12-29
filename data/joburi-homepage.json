@@ -1,0 +1,11 @@
+{
+  "_nota": "Joburile afisate pe homepage, in ordine (maximum 6). Slug = numele paginii fara job- si .html. Dupa modificare: node build-jobs.mjs",
+  "joburi": [
+    "area-sales-manager-b2b-sud-est",
+    "senior-financial-controller",
+    "business-development-manager",
+    "chief-accountant",
+    "ceo-healthcare-platform",
+    "business-development-manager-saas"
+  ]
+}

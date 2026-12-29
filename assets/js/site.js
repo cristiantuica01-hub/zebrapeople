@@ -641,3 +641,184 @@
     }, { rootMargin: '300px' }).observe(canvas);
   });
 })();
+
+/* ---- Joburi (29 dec 2026): catalogul joburi.html si bara de aplicare de pe paginile job-*.html ----
+   Cardurile, filtrele si numarul de pozitii sunt generate de build-jobs.mjs. Aici: cautarea, filtrele si, pe desktop,
+   panoul din dreapta, care preia anuntul din pagina jobului abia la selectare (nu exista o copie a descrierilor). */
+(function () {
+  'use strict';
+  var DESKTOP = window.matchMedia('(min-width: 960px)');
+  var STILL = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function onChange(mq, fn) { if (mq.addEventListener) mq.addEventListener('change', fn); else if (mq.addListener) mq.addListener(fn); }
+
+  /* Telefon: bara „Aplică” fixa jos apare dupa ce butonul din antet iese din ecran si dispare cand ajunge blocul de aplicare de la final */
+  var sticky = document.querySelector('[data-zp-sticky-apply]');
+  var topBtn = document.querySelector('[data-zp-apply-top]');
+  var endBlock = document.querySelector('[data-zp-apply]');
+  if (sticky && topBtn) {
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var show = false;
+      if (!DESKTOP.matches) {
+        var passed = topBtn.getBoundingClientRect().bottom < 0;
+        var reached = endBlock && !endBlock.hidden && endBlock.getBoundingClientRect().top < window.innerHeight;
+        show = passed && !reached;
+      }
+      sticky.classList.toggle('is-visible', show);
+    };
+    var schedule = function () { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    update();
+  }
+
+  /* ---- Catalogul ---- */
+  var root = document.querySelector('[data-zp-catalog]');
+  var list = root && root.querySelector('[data-zp-catalog-list]');
+  if (!list) return;
+  var items = Array.prototype.slice.call(list.children);
+  var tools = root.querySelector('[data-zp-catalog-tools]');
+  var search = root.querySelector('[data-zp-catalog-search]');
+  var status = root.querySelector('[data-zp-catalog-status]');
+  var empty = root.querySelector('[data-zp-catalog-empty]');
+  var detail = root.querySelector('[data-zp-catalog-detail]');
+  var chips = Array.prototype.slice.call(root.querySelectorAll('[data-zp-filter]'));
+  var filters = { domeniu: '', mod: '' };
+  var enhanced = false, current = null, requestId = 0, cache = {};
+
+  function fold(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  /* 1 job găsit, 2–19 joburi găsite, 20+ de joburi găsite */
+  function found(n) { if (n === 1) return '1 job găsit'; var r = n % 100; return n + (r === 0 || r >= 20 ? ' de' : '') + ' joburi găsite'; }
+  function visible() { return items.filter(function (li) { return !li.hidden; }); }
+
+  function filter() {
+    var words = fold(search.value).trim().split(/\s+/).filter(Boolean);
+    var n = 0;
+    items.forEach(function (li) {
+      var hay = li.getAttribute('data-search') || '';
+      var ok = (!filters.domeniu || li.getAttribute('data-domeniu') === filters.domeniu) &&
+        (!filters.mod || li.getAttribute('data-mod') === filters.mod) &&
+        words.every(function (w) { return hay.indexOf(w) !== -1; });
+      li.hidden = !ok;
+      if (ok) n++;
+    });
+    var active = words.length || filters.domeniu || filters.mod;
+    status.textContent = active ? (n ? found(n) : 'Niciun job găsit') : '';
+    status.classList.toggle('zp-visually-hidden', n === 0);
+    empty.hidden = n !== 0;
+    if (enhanced) {
+      if (!n) clear();
+      else if (!current || current.hidden) select(visible()[0], false);
+    }
+  }
+
+  tools.hidden = false;
+  search.addEventListener('input', filter);
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var name = chip.getAttribute('data-zp-filter');
+      filters[name] = chip.getAttribute('data-value');
+      chips.forEach(function (c) {
+        if (c.getAttribute('data-zp-filter') === name) c.setAttribute('aria-pressed', String(c === chip));
+      });
+      filter();
+    });
+  });
+  root.querySelector('[data-zp-catalog-reset]').addEventListener('click', function () {
+    search.value = '';
+    filters.domeniu = filters.mod = '';
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-value') === '')); });
+    filter();
+    search.focus();
+  });
+
+  /* ---- Desktop: panoul de detalii ---- */
+  function clear() {
+    if (current) current.querySelector('a').removeAttribute('aria-current');
+    current = null;
+    requestId++;
+    detail.innerHTML = '';
+    detail.removeAttribute('aria-busy');
+  }
+
+  function select(li, byUser) {
+    if (!li) return;
+    if (current) current.querySelector('a').removeAttribute('aria-current');
+    current = li;
+    var link = li.querySelector('a');
+    link.setAttribute('aria-current', 'true');
+    if (byUser && window.history && history.replaceState) {
+      /* URL de distribuit pentru selectie; URL-ul principal al jobului ramane pagina lui */
+      history.replaceState(null, '', location.pathname + '?job=' + encodeURIComponent(li.getAttribute('data-zp-job')));
+    }
+    load(link.getAttribute('href'), byUser);
+  }
+
+  function load(href, byUser) {
+    var id = ++requestId;
+    detail.setAttribute('aria-busy', 'true');
+    var page = cache[href] || (cache[href] = fetch(href, { credentials: 'same-origin' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }));
+    page.then(function (html) {
+      if (id !== requestId) return;
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var block = doc.querySelector('[data-zp-job-detail]');
+      if (!block) throw new Error('fara anunt');
+      block.removeAttribute('data-zp-job-detail');
+      var apply = block.querySelector('[data-zp-apply-top]');
+      if (apply) apply.removeAttribute('data-zp-apply-top');
+      /* In catalog, titlul jobului e H2 (H1-ul paginii e „Joburi active”) */
+      var h1 = block.querySelector('h1');
+      if (h1) {
+        var h2 = doc.createElement('h2');
+        h2.className = h1.className;
+        h2.innerHTML = h1.innerHTML;
+        h1.parentNode.replaceChild(h2, h1);
+      }
+      var bar = document.createElement('div');
+      bar.className = 'zp-catalog__bar';
+      var open = document.createElement('a');
+      open.className = 'zp-catalog__open';
+      open.href = href;
+      open.innerHTML = 'Deschide pagina jobului <span class="zp-catalog__open-arrow" aria-hidden="true">↗</span>';
+      bar.appendChild(open);
+      detail.innerHTML = '';
+      detail.appendChild(bar);
+      detail.appendChild(document.importNode(block, true));
+      detail.removeAttribute('aria-busy');
+      if (byUser) {
+        /* Daca anuntul precedent a fost derulat, revenim la inceputul celui nou */
+        var nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 72;
+        var top = detail.getBoundingClientRect().top;
+        if (top < nav) window.scrollTo({ top: window.pageYOffset + top - nav - 16, behavior: STILL ? 'auto' : 'smooth' });
+      }
+    }).catch(function () {
+      if (id !== requestId) return;
+      delete cache[href];
+      detail.removeAttribute('aria-busy');
+      if (byUser) location.href = href; /* fara panou, deschidem pagina jobului */
+    });
+  }
+
+  list.addEventListener('click', function (e) {
+    var link = e.target.closest('[data-zp-job-link]');
+    if (!link || !enhanced || !DESKTOP.matches) return;
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    select(link.parentNode, true);
+  });
+
+  function enhance() {
+    if (enhanced || !DESKTOP.matches || !window.fetch || !window.DOMParser) return;
+    enhanced = true;
+    root.classList.add('is-enhanced');
+    var slug = new URLSearchParams(location.search).get('job');
+    var start = slug && items.filter(function (li) { return li.getAttribute('data-zp-job') === slug; })[0];
+    select(start || visible()[0], false);
+  }
+  onChange(DESKTOP, enhance);
+  enhance();
+})();

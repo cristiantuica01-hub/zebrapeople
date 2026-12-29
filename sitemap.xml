@@ -50,44 +50,25 @@
     <loc>https://www.zebrapeople.ro/contact.html</loc>
     <lastmod>2026-11-04</lastmod>
   </url>
+  <!-- zp:jobs-sitemap -->
+  <url>
+    <loc>https://www.zebrapeople.ro/joburi.html</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
   <url>
     <loc>https://www.zebrapeople.ro/job-area-sales-manager-b2b-sud-est.html</loc>
     <lastmod>2026-11-09</lastmod>
-  </url>
-  <url>
-    <loc>https://www.zebrapeople.ro/job-business-development-manager-saas.html</loc>
-    <lastmod>2026-08-10</lastmod>
   </url>
   <url>
     <loc>https://www.zebrapeople.ro/job-business-development-manager.html</loc>
     <lastmod>2026-08-10</lastmod>
   </url>
   <url>
-    <loc>https://www.zebrapeople.ro/job-senior-financial-controller.html</loc>
-    <lastmod>2026-10-27</lastmod>
-  </url>
-  <url>
-    <loc>https://www.zebrapeople.ro/job-ceo-healthcare-platform.html</loc>
-    <lastmod>2026-08-10</lastmod>
-  </url>
-  <url>
-    <loc>https://www.zebrapeople.ro/job-chief-accountant.html</loc>
-    <lastmod>2026-09-01</lastmod>
-  </url>
-  <url>
-    <loc>https://www.zebrapeople.ro/job-cto.html</loc>
+    <loc>https://www.zebrapeople.ro/job-business-development-manager-saas.html</loc>
     <lastmod>2026-08-10</lastmod>
   </url>
   <url>
     <loc>https://www.zebrapeople.ro/job-ecommerce-manager.html</loc>
-    <lastmod>2026-08-10</lastmod>
-  </url>
-  <url>
-    <loc>https://www.zebrapeople.ro/job-hr-software-consultant.html</loc>
-    <lastmod>2026-08-10</lastmod>
-  </url>
-  <url>
-    <loc>https://www.zebrapeople.ro/job-inginer-ofertare.html</loc>
     <lastmod>2026-08-10</lastmod>
   </url>
   <url>
@@ -98,6 +79,31 @@
     <loc>https://www.zebrapeople.ro/job-sales-manager.html</loc>
     <lastmod>2026-08-10</lastmod>
   </url>
+  <url>
+    <loc>https://www.zebrapeople.ro/job-chief-accountant.html</loc>
+    <lastmod>2026-09-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.zebrapeople.ro/job-senior-financial-controller.html</loc>
+    <lastmod>2026-10-27</lastmod>
+  </url>
+  <url>
+    <loc>https://www.zebrapeople.ro/job-ceo-healthcare-platform.html</loc>
+    <lastmod>2026-08-10</lastmod>
+  </url>
+  <url>
+    <loc>https://www.zebrapeople.ro/job-cto.html</loc>
+    <lastmod>2026-08-10</lastmod>
+  </url>
+  <url>
+    <loc>https://www.zebrapeople.ro/job-hr-software-consultant.html</loc>
+    <lastmod>2026-08-10</lastmod>
+  </url>
+  <url>
+    <loc>https://www.zebrapeople.ro/job-inginer-ofertare.html</loc>
+    <lastmod>2026-08-10</lastmod>
+  </url>
+<!-- /zp:jobs-sitemap -->
   <url>
     <loc>https://www.zebrapeople.ro/en-job-business-development-manager-saas.html</loc>
     <lastmod>2026-08-10</lastmod>

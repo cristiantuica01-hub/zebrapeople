@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- zp:robots -->
+  <meta name="robots" content="noindex, follow">
+<!-- /zp:robots -->
   <meta name="description" content="Production Manager — Aplică prin Zebra People">
   <title>Production Manager — Zebra People</title>
-  <meta name="robots" content="noindex">
   <link rel="canonical" href="https://www.zebrapeople.ro/job-production-manager.html">
 
   <meta property="og:type" content="article">
@@ -22,100 +24,29 @@
   <meta name="twitter:title" content="Production Manager — Zebra People">
   <meta name="twitter:description" content="Production Manager — Producție alimentară · București • On-site. Aplică prin Zebra People.">
   <meta name="twitter:image" content="https://www.zebrapeople.ro/brand_assets/og-share.png">
-  <link rel="icon" href="brand_assets/Favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="brand_assets/Webclip.svg">
+  <!-- zp:head -->
+<link rel="icon" href="/brand_assets/Favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/brand_assets/Webclip.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: { brand: '#E321D7', 'brand-dim': 'rgba(227,33,215,0.12)' },
-          fontFamily: { display: ['Plus Jakarta Sans', 'sans-serif'], body: ['Inter', 'sans-serif'] }
-        }
-      }
-    }
-  </script>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { background-color: #FAFAFA; color: #1A1A1A; font-family: 'Inter', sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-    ::-webkit-scrollbar { width: 3px; } ::-webkit-scrollbar-track { background: #FAFAFA; } ::-webkit-scrollbar-thumb { background: #E321D7; border-radius: 2px; }
-    .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
-    .lang-nav-inner { display: flex; align-items: center; gap: 0; margin-left: 14px; }
-    .lang-top-btn { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; color: #A1A1AA; text-decoration: none; padding: 3px 8px; border-radius: 3px; border: 1px solid transparent; cursor: pointer; background: none; transition: color 0.2s; }
-    .lang-top-btn.active { color: #71717A; border-color: #DBC0D8; }
-    #navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 16px 24px; background: rgba(255,255,255,0.97); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid #F0E6EF; box-shadow: 0 1px 12px rgba(0,0,0,0.4); transition: background 0.35s ease, backdrop-filter 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; }
-    #navbar.scrolled { background: rgba(255,255,255,0.99); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-bottom-color: #F0E6EF; box-shadow: 0 1px 16px rgba(0,0,0,0.55); }
-    .navbar-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .navbar-left { display: flex; align-items: center; flex-shrink: 0; }
-    .navbar-center { display: flex; justify-content: center; align-items: center; flex: 1; }
-    .navbar-right { display: flex; align-items: center; justify-content: flex-end; flex-shrink: 0; gap: 16px; }
-    .nav-link { color: #71717A; font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 500; text-decoration: none; transition: color 0.2s ease; position: relative; white-space: nowrap; }
-    .nav-link::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: #E321D7; transition: width 0.25s ease; }
-    .nav-link:hover { color: #E321D7; } .nav-link:hover::after { width: 100%; }
-    .nav-link:focus-visible { outline: 2px solid #E321D7; outline-offset: 4px; border-radius: 3px; }
-    .btn-nav-cta { display: inline-flex; align-items: center; background: #E321D7; color: #fff; padding: 8px 18px; border-radius: 7px; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 16px; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; border: none; cursor: pointer; box-shadow: 0 2px 10px rgba(227,33,215,0.35), 0 1px 3px rgba(0,0,0,0.4); transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease; }
-    .btn-nav-cta:hover { transform: translateY(-1px) scale(1.02); box-shadow: 0 5px 20px rgba(227,33,215,0.5), 0 2px 6px rgba(0,0,0,0.5); }
-    .btn-nav-cta:active { transform: translateY(0) scale(0.97); }
-    #mobile-menu { display: none; position: fixed; top: 72px; left: 0; right: 0; background: rgba(255,255,255,0.97); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-bottom: 1px solid #F0E6EF; padding: 28px 24px 32px; z-index: 999; }
-    #mobile-menu.open { display: block; }
-    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: #E321D7; color: #fff; padding: 12px 26px; border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; border: none; cursor: pointer; box-shadow: 0 2px 12px rgba(227,33,215,0.4), 0 1px 3px rgba(0,0,0,0.5); transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease; }
-    .btn-primary:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 6px 28px rgba(227,33,215,0.55), 0 2px 8px rgba(0,0,0,0.6); }
-    .btn-primary:active { transform: translateY(0) scale(0.97); }
-    .form-group { display: flex; flex-direction: column; gap: 7px; }
-    .form-label { font-size: 12px; font-weight: 600; color: #71717A; letter-spacing: 0.02em; font-family: 'Inter', sans-serif; }
-    .form-input { background: rgba(0,0,0,0.03); border: 1px solid #F0E6EF; border-radius: 10px; padding: 13px 16px; color: #1A1A1A; font-family: 'Inter', sans-serif; font-size: 15px; outline: none; transition: border-color 0.2s, background 0.2s, box-shadow 0.2s; width: 100%; }
-    .form-input::placeholder { color: #A1A1AA; }
-    .form-input:focus { border-color: #E321D7; background: rgba(227,33,215,0.04); box-shadow: 0 0 0 3px rgba(227,33,215,0.12); }
-    .form-input[type="file"] { padding: 10px 16px; cursor: pointer; }
-    .form-input[type="file"]::file-selector-button { background: rgba(227,33,215,0.12); border: 1px solid rgba(227,33,215,0.3); color: #E321D7; border-radius: 6px; padding: 6px 14px; font-size: 12px; font-weight: 600; cursor: pointer; margin-right: 12px; font-family: 'Inter', sans-serif; transition: background 0.2s; }
-    .form-input[type="file"]::file-selector-button:hover { background: rgba(227,33,215,0.22); }
-    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
-    .job-split { display: grid; grid-template-columns: 2fr 3fr; gap: 32px; align-items: start; }
-    .job-list-panel { position: sticky; top: 96px; }
-    .job-list-heading { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; color: #A1A1AA; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
-    .job-list-item { display: block; text-decoration: none; background: #FFFFFF; border: 1px solid #F4ECF3; border-left: 3px solid transparent; border-radius: 10px; padding: 16px 18px; margin-bottom: 8px; cursor: pointer; transition: border-color 0.2s, background 0.2s, box-shadow 0.2s; }
-    .job-list-item:hover:not(.active) { border-color: #EBD5E9; border-left-color: rgba(227,33,215,0.4); background: rgba(0,0,0,0.015); }
-    .job-list-item:focus-visible { outline: 2px solid #E321D7; outline-offset: 2px; }
-    .job-list-item.active { background: #FFFFFF; border-color: #F0E6EF; border-left-color: #E321D7; box-shadow: 0 2px 12px rgba(0,0,0,0.4), 0 0 20px rgba(227,33,215,0.06); }
-    .job-list-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; color: #1A1A1A; margin-bottom: 4px; }
-    .job-list-company { font-size: 12px; color: #E321D7; font-weight: 600; letter-spacing: 0.04em; margin-bottom: 6px; }
-    .job-list-meta { font-size: 12px; color: #A1A1AA; line-height: 1.5; }
-    .job-detail-block { background: #FFFFFF; border: 1px solid #F0E6EF; border-radius: 16px; padding: 40px; margin-bottom: 24px; }
-    .job-title-h { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(24px,3.5vw,36px); font-weight: 800; letter-spacing: -0.03em; color: #1A1A1A; margin-bottom: 10px; line-height: 1.1; }
-    .job-company-tag { font-size: 11px; font-weight: 700; color: #E321D7; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px; }
-    .job-meta-row { font-size: 13px; color: #71717A; margin-bottom: 24px; line-height: 1.6; }
-    .job-divider { border: none; border-top: 1px solid #F0E6EF; margin: 0 0 24px; }
-    .job-desc { font-size: 15px; color: #71717A; line-height: 1.75; margin-bottom: 28px; }
-    .job-section-title { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; color: #E321D7; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px; margin-top: 32px; }
-    .job-section-title:first-of-type { margin-top: 0; }
-    .job-list-ul { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
-    .job-list-ul li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: #71717A; line-height: 1.6; }
-    .job-list-ul li .bullet { color: #E321D7; flex-shrink: 0; margin-top: 2px; }
-    .job-form-block { background: #FFFFFF; border: 1px solid #F0E6EF; border-radius: 16px; padding: 40px; }
-    .job-form-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: #1A1A1A; margin-bottom: 28px; }
-    .job-list-mobile { display: none; margin-top: 32px; }
-    .job-list-mobile-toggle { width: 100%; background: rgba(0,0,0,0.03); border: 1px solid #F0E6EF; border-radius: 10px; padding: 14px 18px; color: #71717A; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; text-align: left; display: flex; align-items: center; justify-content: space-between; transition: background 0.2s, border-color 0.2s; }
-    .job-list-mobile-toggle:hover { background: #F0E6EF; border-color: #DBC0D8; }
-    .job-list-mobile-inner { padding-top: 12px; }
-    .job-list-mobile-inner.hidden-list { display: none; }
-    @media (max-width: 768px) { .job-split { grid-template-columns: 1fr; } .job-list-panel { display: none; } .job-list-mobile { display: block; } .footer-grid { grid-template-columns: 1fr !important; } .job-detail-block { padding: 24px; } .job-form-block { padding: 24px; } }
-    @media (max-width: 540px) { .form-row-2 { grid-template-columns: 1fr !important; } }
-  </style>
-  <!-- zp:assets -->
-<!-- Doar CSS + JS comun, pentru paginile vechi (joburi, politica, termeni) care isi incarca singure fonturile -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/assets/js/site.js" defer></script>
   <link rel="alternate" hreflang="ro" href="https://www.zebrapeople.ro/job-production-manager.html">
   <link rel="alternate" hreflang="en" href="https://www.zebrapeople.ro/en-job-production-manager.html">
   <link rel="alternate" hreflang="x-default" href="https://www.zebrapeople.ro/job-production-manager.html">
-<!-- /zp:assets -->
+<!-- /zp:head -->
+  <!-- zp:job -->
+  <script type="application/json" id="zp-job">
+  {
+    "status": "arhivat",
+    "industrie": "Producție alimentară"
+  }
+  </script>
+  <!-- /zp:job -->
 </head>
-<body>
+<body class="zp">
 
 <!-- zp:nav -->
 <a class="zp-skip" href="#continut">Sari la conținut</a>
@@ -164,7 +95,7 @@
             </ul>
           </div>
         </li>
-        <li><a class="zp-nav__link" href="/#joburi-active">Joburi</a></li>
+        <li><a class="zp-nav__link" href="/joburi.html">Joburi</a></li>
         <li><a class="zp-nav__link" href="/contact.html">Contact</a></li>
         <li><a class="zp-nav__link zp-nav__lang" href="/en-job-production-manager.html" hreflang="en" lang="en" aria-label="English version">EN</a></li>
       </ul>
@@ -210,7 +141,7 @@
           <li><a class="zp-mobile__item" href="/resurse-candidati.html"><span class="zp-nav__item-title">Pentru candidați</span><span class="zp-nav__item-desc">Modele de CV și materiale pentru aplicare și interviuri.</span></a></li>
         </ul>
       </li>
-      <li><a class="zp-mobile__link" href="/#joburi-active">Joburi</a></li>
+      <li><a class="zp-mobile__link" href="/joburi.html">Joburi</a></li>
       <li><a class="zp-mobile__link" href="/contact.html">Contact</a></li>
       <li><a class="zp-mobile__link zp-mobile__lang" href="/en-job-production-manager.html" hreflang="en" lang="en">English</a></li>
     </ul>
@@ -221,79 +152,49 @@
 </header>
 <!-- /zp:nav -->
 
-<main id="continut" style="padding-top:40px;padding-bottom:80px;">
+<main id="continut" class="zp-jobpage">
   <div class="zp-container">
+<!-- zp:job-back -->
+    <a class="job-back" href="/joburi.html"><span class="job-back__arrow" aria-hidden="true">←</span> Toate joburile</a>
+<!-- /zp:job-back -->
     <div class="job-split">
 
-      <aside class="job-list-panel">
-        <div class="job-list-heading">Joburi Active</div>
-        <a href="job-area-sales-manager-b2b-sud-est.html" class="job-list-item">
-          <div class="job-list-title">Area Sales Manager B2B — Regiunea Sud-Est</div>
-          <div class="job-list-company">Intralogistică</div>
-          <div class="job-list-meta">Pe teren · Est &amp; Sud-Est</div>
-        </a>
-        <a href="job-senior-financial-controller.html" class="job-list-item">
-          <div class="job-list-title">Senior Financial Controller</div>
-          <div class="job-list-company">Private Healthcare</div>
-          <div class="job-list-meta">Full-time · Piața Victoriei, București · On-site</div>
-        </a>
-        <a href="job-business-development-manager.html" class="job-list-item">
-          <div class="job-list-title">Business Development Manager</div>
-          <div class="job-list-company">Energie regenerabilă</div>
-          <div class="job-list-meta">Full-time · Brașov / Constanța / Craiova · Teren</div>
-        </a>
-        <a href="job-hr-software-consultant.html" class="job-list-item">
-          <div class="job-list-title">HR Software Consultant</div>
-          <div class="job-list-company">Grup industrial</div>
-          <div class="job-list-meta">Full-time · Ploiești · On-site</div>
-        </a>
-        <a href="job-inginer-ofertare.html" class="job-list-item">
-          <div class="job-list-title">Inginer Ofertare</div>
-          <div class="job-list-company">Construcții</div>
-          <div class="job-list-meta">Full-time · București · On-site</div>
-        </a>
-        <a href="job-business-development-manager-saas.html" class="job-list-item">
-          <div class="job-list-title">Business Development Manager (SaaS)</div>
-          <div class="job-list-company">Software / SaaS</div>
-          <div class="job-list-meta">Full-time · Remote · România</div>
-        </a>
-        <a href="job-ceo-healthcare-platform.html" class="job-list-item">
-          <div class="job-list-title">Chief Executive Officer</div>
-          <div class="job-list-company">Private Healthcare</div>
-          <div class="job-list-meta">Full-time · București · On-site</div>
-        </a>
-        <a href="job-sales-manager.html" class="job-list-item">
-          <div class="job-list-title">Sales Manager</div>
-          <div class="job-list-company">Servicii recurente</div>
-          <div class="job-list-meta">Full-time · Pipera, București · On-site</div>
-        </a>
-        <a href="job-chief-accountant.html" class="job-list-item">
-          <div class="job-list-title">Chief Accountant</div>
-          <div class="job-list-company">Retail &amp; E-commerce</div>
-          <div class="job-list-meta">Full-time · București · Hybrid</div>
-        </a>
-        <a href="job-cto.html" class="job-list-item">
-          <div class="job-list-title">Director of IT &amp; Digital Transformation</div>
-          <div class="job-list-company">Specialty retail</div>
-          <div class="job-list-meta">Full-time · București · Sky Tower</div>
-        </a>
-        <a href="job-ecommerce-manager.html" class="job-list-item">
-          <div class="job-list-title">E-commerce Manager</div>
-          <div class="job-list-company">Retail &amp; Luxury</div>
-          <div class="job-list-meta">Full-time · București · Sky Tower</div>
-        </a>
-        <a href="job-marketing-specialist.html" class="job-list-item">
-          <div class="job-list-title">Marketing Specialist</div>
-          <div class="job-list-company">Clinică stomatologică</div>
-          <div class="job-list-meta">Full-time · București · Hybrid</div>
-        </a>
+      <aside class="job-list-panel" aria-label="Joburi active">
+<!-- zp:job-sidebar -->
+        <p class="job-sidebar__heading">Joburi active</p>
+        <ul class="job-cards">
+          <li><a class="job-card" href="/job-area-sales-manager-b2b-sud-est.html" data-zp-job-link><span class="job-card__title">Area Sales Manager B2B — Regiunea Sud-Est</span><span class="job-card__industry">Intralogistică</span><span class="job-card__meta">Pe teren · Est &amp; Sud-Est</span></a></li>
+          <li><a class="job-card" href="/job-business-development-manager.html" data-zp-job-link><span class="job-card__title">Business Development Manager — Energie regenerabilă</span><span class="job-card__industry">Energie regenerabilă</span><span class="job-card__meta">Pe teren · Brașov / Prahova / Constanța / Craiova</span></a></li>
+          <li><a class="job-card" href="/job-business-development-manager-saas.html" data-zp-job-link><span class="job-card__title">Business Development Manager (SaaS)</span><span class="job-card__industry">Software / SaaS</span><span class="job-card__meta">Remote · România</span></a></li>
+          <li><a class="job-card" href="/job-ecommerce-manager.html" data-zp-job-link><span class="job-card__title">E-commerce Manager</span><span class="job-card__industry">Retail &amp; Luxury Goods</span><span class="job-card__meta">La sediu · București</span></a></li>
+          <li><a class="job-card" href="/job-marketing-specialist.html" data-zp-job-link><span class="job-card__title">Marketing Specialist</span><span class="job-card__industry">Clinică stomatologică premium</span><span class="job-card__meta">Hibrid · București</span></a></li>
+          <li><a class="job-card" href="/job-sales-manager.html" data-zp-job-link><span class="job-card__title">Sales Manager</span><span class="job-card__industry">Servicii recurente / Abonamente</span><span class="job-card__meta">La sediu · Pipera, București</span></a></li>
+          <li><a class="job-card" href="/job-chief-accountant.html" data-zp-job-link><span class="job-card__title">Chief Accountant</span><span class="job-card__industry">Retail &amp; E-commerce</span><span class="job-card__meta">Hibrid · București</span></a></li>
+          <li><a class="job-card" href="/job-senior-financial-controller.html" data-zp-job-link><span class="job-card__title">Senior Financial Controller</span><span class="job-card__industry">Private Healthcare</span><span class="job-card__meta">La sediu · Piața Victoriei, București</span></a></li>
+          <li><a class="job-card" href="/job-ceo-healthcare-platform.html" data-zp-job-link><span class="job-card__title">Chief Executive Officer — Healthcare Platform</span><span class="job-card__industry">Private Healthcare</span><span class="job-card__meta">București</span></a></li>
+          <li><a class="job-card" href="/job-cto.html" data-zp-job-link><span class="job-card__title">Director of IT &amp; Digital Transformation</span><span class="job-card__industry">Specialty retail</span><span class="job-card__meta">La sediu · București</span></a></li>
+          <li><a class="job-card" href="/job-hr-software-consultant.html" data-zp-job-link><span class="job-card__title">HR Software Consultant – German Speaker</span><span class="job-card__industry">Grup industrial</span><span class="job-card__meta">La sediu · Ploiești</span></a></li>
+          <li><a class="job-card" href="/job-inginer-ofertare.html" data-zp-job-link><span class="job-card__title">Inginer Ofertare - Construcții</span><span class="job-card__industry">Construcții</span><span class="job-card__meta">La sediu · București</span></a></li>
+        </ul>
+<!-- /zp:job-sidebar -->
       </aside>
 
       <div>
-        <div class="job-detail-block">
+        <!-- zp:job-archived -->
+        <div class="job-closed" role="status">
+          <p class="job-closed__title">Acest rol nu mai este activ.</p>
+          <p class="job-closed__text">Explorează celelalte oportunități disponibile prin Zebra People.</p>
+          <a class="zp-btn zp-btn--primary" href="/joburi.html">Vezi joburile active</a>
+        </div>
+<!-- /zp:job-archived -->
+        <div class="job-detail-block" data-zp-job-detail>
           <h1 class="job-title-h">Production Engineer / Production Manager</h1>
+          <!-- zp:job-tag -->
           <div class="job-company-tag">Producție alimentară</div>
+<!-- /zp:job-tag -->
           <div class="job-meta-row">Full-time &nbsp;|&nbsp; București • On-site &nbsp;|&nbsp; Negociabil + suport relocare</div>
+<!-- zp:job-apply -->
+<!-- /zp:job-apply -->
           <hr class="job-divider">
           <p class="job-desc">Recrutăm Production Manager pentru o companie importantă din industria alimentară, cu o poziție consolidată pe piață și parteneriate active cu branduri internaționale. Rolul este dedicat liniei de producție pentru sosuri (muștar, ketchup, maioneză) — o poziție strategică cu responsabilități directe asupra performanței liniei și respectării standardelor de calitate și siguranță alimentară.</p>
 
@@ -317,40 +218,25 @@
           </ul>
         </div>
 
-        <div class="job-form-block">
+        <div class="job-form-block" data-zp-apply hidden>
           <h2 class="job-form-title">Aplică pentru acest rol</h2>
-          <p style="font-size:14.5px;color:#71717A;line-height:1.7;margin:0 0 24px;">Apasă butonul de mai jos — se deschide emailul tău cu subiectul deja completat. Atașează CV-ul și trimite.</p>
-          <a href="mailto:office@zebramarket.ro?subject=Aplicare%3A%20Production%20Engineer%20%2F%20Production%20Manager&amp;body=Bun%C4%83%20ziua%2C%0A%0AA%C8%99%20dori%20s%C4%83%20aplic%20pentru%20rolul%20de%20Production%20Engineer%20%2F%20Production%20Manager.%0A%0AAta%C8%99ez%20CV-ul%20meu.%0A%0A---%20ATA%C8%98EAZ%C4%82%20CV-UL%20%C3%8ENAINTE%20DE%20A%20TRIMITE%20---%0A%0ANume%3A%0ATelefon%3A%0A%0AMul%C8%9Bumesc%2C%0A" class="btn-primary" style="width:100%;justify-content:center;font-size:15px;padding:15px 24px;">
+          <p class="job-form-text">Apasă butonul de mai jos — se deschide emailul tău cu subiectul deja completat. Atașează CV-ul și trimite.</p>
+          <a href="mailto:office@zebramarket.ro?subject=Aplicare%3A%20Production%20Engineer%20%2F%20Production%20Manager&amp;body=Bun%C4%83%20ziua%2C%0A%0AA%C8%99%20dori%20s%C4%83%20aplic%20pentru%20rolul%20de%20Production%20Engineer%20%2F%20Production%20Manager.%0A%0AAta%C8%99ez%20CV-ul%20meu.%0A%0A---%20ATA%C8%98EAZ%C4%82%20CV-UL%20%C3%8ENAINTE%20DE%20A%20TRIMITE%20---%0A%0ANume%3A%0ATelefon%3A%0A%0AMul%C8%9Bumesc%2C%0A" class="zp-btn zp-btn--primary job-form-btn">
             Aplică pentru acest rol
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="1.5"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <p style="font-size:12.5px;color:#A1A1AA;line-height:1.6;margin:18px 0 0;text-align:center;">Nu funcționează butonul? Scrie-ne direct la <a href="mailto:office@zebramarket.ro" style="color:#E321D7;font-weight:600;text-decoration:none;">office@zebramarket.ro</a></p>
+          <p class="job-form-fallback">Nu funcționează butonul? Scrie-ne direct la <a href="mailto:office@zebramarket.ro" class="job-form-link">office@zebramarket.ro</a></p>
         </div>
 
-        <div class="job-list-mobile">
-          <button class="job-list-mobile-toggle" id="mobile-jobs-toggle" aria-expanded="false">
-            <span>Vezi alte joburi active</span>
-            <svg id="mobile-jobs-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" style="transition:transform 0.2s;flex-shrink:0;"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="job-list-mobile-inner hidden-list" id="mobile-jobs-list">
-            <a href="job-area-sales-manager-b2b-sud-est.html" class="job-list-item"><div class="job-list-title">Area Sales Manager B2B — Regiunea Sud-Est</div><div class="job-list-company">Intralogistică</div><div class="job-list-meta">Pe teren · Est &amp; Sud-Est</div></a>
-            <a href="job-senior-financial-controller.html" class="job-list-item"><div class="job-list-title">Senior Financial Controller</div><div class="job-list-company">Private Healthcare</div><div class="job-list-meta">Full-time · Piața Victoriei, București · On-site</div></a>
-            <a href="job-business-development-manager.html" class="job-list-item"><div class="job-list-title">Business Development Manager</div><div class="job-list-company">Energie regenerabilă</div><div class="job-list-meta">Full-time · Brașov / Constanța / Craiova · Teren</div></a>
-            <a href="job-hr-software-consultant.html" class="job-list-item"><div class="job-list-title">HR Software Consultant</div><div class="job-list-company">Grup industrial</div><div class="job-list-meta">Full-time · Ploiești · On-site</div></a>
-            <a href="job-inginer-ofertare.html" class="job-list-item"><div class="job-list-title">Inginer Ofertare</div><div class="job-list-company">Construcții</div><div class="job-list-meta">Full-time · București · On-site</div></a>
-            <a href="job-business-development-manager-saas.html" class="job-list-item"><div class="job-list-title">Business Development Manager (SaaS)</div><div class="job-list-company">Software / SaaS</div><div class="job-list-meta">Full-time · Remote · România</div></a>
-            <a href="job-ceo-healthcare-platform.html" class="job-list-item"><div class="job-list-title">Chief Executive Officer</div><div class="job-list-company">Private Healthcare</div><div class="job-list-meta">Full-time · București · On-site</div></a>
-            <a href="job-sales-manager.html" class="job-list-item"><div class="job-list-title">Sales Manager</div><div class="job-list-company">Servicii recurente</div><div class="job-list-meta">Full-time · Pipera, București · On-site</div></a>
-            <a href="job-chief-accountant.html" class="job-list-item"><div class="job-list-title">Chief Accountant</div><div class="job-list-company">Retail &amp; E-commerce</div><div class="job-list-meta">Full-time · București · Hybrid</div></a>
-            <a href="job-cto.html" class="job-list-item"><div class="job-list-title">Director of IT &amp; Digital Transformation</div><div class="job-list-company">Specialty retail</div><div class="job-list-meta">Full-time · București · Sky Tower</div></a>
-            <a href="job-ecommerce-manager.html" class="job-list-item"><div class="job-list-title">E-commerce Manager</div><div class="job-list-company">Retail &amp; Luxury</div><div class="job-list-meta">Full-time · București · Sky Tower</div></a>
-            <a href="job-marketing-specialist.html" class="job-list-item"><div class="job-list-title">Marketing Specialist</div><div class="job-list-company">Clinică stomatologică</div><div class="job-list-meta">Full-time · București · Hybrid</div></a>
-          </div>
-        </div>
+<!-- zp:job-more -->
+        <a class="zp-btn zp-btn--secondary job-more" href="/joburi.html">Vezi toate joburile active</a>
+<!-- /zp:job-more -->
       </div>
 
     </div>
   </div>
+<!-- zp:job-sticky -->
+<!-- /zp:job-sticky -->
 </main>
 
 <!-- zp:footer -->
@@ -387,7 +273,7 @@
         <p class="zp-footer__title">Companie</p>
         <ul class="zp-footer__list">
           <li><a href="/despre.html">Despre</a></li>
-          <li><a href="/#joburi-active">Joburi</a></li>
+          <li><a href="/joburi.html">Joburi</a></li>
           <li><a href="/resurse.html">Resurse</a></li>
           <li><a href="/contact.html">Contact</a></li>
         </ul>
@@ -459,18 +345,5 @@
 </dialog>
 <!-- /zp:form -->
 
-<script>
-  const mjToggle = document.getElementById('mobile-jobs-toggle');
-  const mjList = document.getElementById('mobile-jobs-list');
-  const mjArrow = document.getElementById('mobile-jobs-arrow');
-  if (mjToggle) {
-    mjToggle.addEventListener('click', () => {
-      const expanded = mjToggle.getAttribute('aria-expanded') === 'true';
-      mjToggle.setAttribute('aria-expanded', String(!expanded));
-      mjList.classList.toggle('hidden-list', expanded);
-      mjArrow.style.transform = expanded ? '' : 'rotate(180deg)';
-    });
-  }
-</script>
 </body>
 </html>
