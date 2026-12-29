@@ -1,0 +1,63 @@
+<form class="zp-form zp-contact__form" method="POST" action="https://formspree.io/f/" data-formspree-id="" data-zp-contact-form novalidate>
+  <input type="hidden" name="_subject" value="Contact (EN) - Zebra People">
+  <input type="hidden" name="limba" value="en">
+  <div class="zp-hp" aria-hidden="true">
+    <label for="zp-c-gotcha">Leave this field empty</label>
+    <input type="text" id="zp-c-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+  </div>
+
+  <p class="zp-contact__inactive" hidden data-zp-inactive>The form is not active yet. Until then, write to us at <a class="zp-link" href="mailto:office@zebramarket.ro">office@zebramarket.ro</a>.</p>
+
+  <div class="zp-contact__pair">
+    <div class="zp-field">
+      <label for="zp-c-nume">Name <span class="zp-field__req" aria-hidden="true">*</span></label>
+      <input type="text" id="zp-c-nume" name="Nume" autocomplete="name" required aria-describedby="zp-c-nume-err" data-zp-msg-missing="Please enter your name.">
+      <p class="zp-field__error" id="zp-c-nume-err" hidden></p>
+    </div>
+    <div class="zp-field">
+      <label for="zp-c-email">Email <span class="zp-field__req" aria-hidden="true">*</span></label>
+      <input type="email" id="zp-c-email" name="email" autocomplete="email" required aria-describedby="zp-c-email-err" data-zp-msg-missing="Please enter your email address." data-zp-msg-invalid="This email address doesn’t look right. Example: name@company.com">
+      <p class="zp-field__error" id="zp-c-email-err" hidden></p>
+    </div>
+  </div>
+
+  <div class="zp-contact__pair">
+    <div class="zp-field">
+      <label for="zp-c-companie">Company <span class="zp-field__opt">(optional)</span></label>
+      <input type="text" id="zp-c-companie" name="Companie" autocomplete="organization">
+    </div>
+    <div class="zp-field">
+      <label for="zp-c-telefon">Phone <span class="zp-field__opt">(optional)</span></label>
+      <input type="tel" id="zp-c-telefon" name="Telefon" autocomplete="tel">
+    </div>
+  </div>
+
+  <div class="zp-field">
+    <label for="zp-c-subiect">How can we help? <span class="zp-field__req" aria-hidden="true">*</span></label>
+    <div class="zp-field__select">
+      <select id="zp-c-subiect" name="Cu ce te putem ajuta" required aria-describedby="zp-c-subiect-err" data-zp-msg-missing="Please choose an option." data-zp-subject>
+        <option value="">Choose an option</option>
+        <option>Recruitment</option>
+        <option>Fractional recruiting</option>
+        <option>Recruitment consulting</option>
+        <option>I am a candidate</option>
+        <option>Other request</option>
+      </select>
+    </div>
+    <p class="zp-field__error" id="zp-c-subiect-err" hidden></p>
+    <p class="zp-contact__candidate" hidden data-zp-candidate>Looking for a role? See our <a class="zp-link" href="/en/#joburi-active">active jobs</a>. You send your CV from each job page, not through this form.</p>
+  </div>
+
+  <div class="zp-field">
+    <label for="zp-c-mesaj">Your message <span class="zp-field__req" aria-hidden="true">*</span></label>
+    <textarea id="zp-c-mesaj" name="Mesaj" rows="6" required aria-describedby="zp-c-mesaj-err" data-zp-msg-missing="Briefly tell us how we can help."></textarea>
+    <p class="zp-field__error" id="zp-c-mesaj-err" hidden></p>
+  </div>
+
+  <p class="zp-form__note">Fields marked with <span aria-hidden="true">*</span><span class="zp-visually-hidden">an asterisk</span> are required. We use this information only to reply to your request. Details in our <a class="zp-link" href="/en/privacy-policy.html">Privacy policy</a>.</p>
+
+  <button class="zp-btn zp-btn--primary zp-contact__submit" type="submit" data-zp-submit>Send message</button>
+  <p class="zp-form__status zp-form__status--error" role="alert" hidden data-zp-error>Your message could not be sent. Please try again or write to us at <a class="zp-link" href="mailto:office@zebramarket.ro">office@zebramarket.ro</a>.</p>
+</form>
+
+<p class="zp-form__status zp-form__status--ok" role="status" hidden data-zp-ok>Thank you! We have received your message and will reply by email.</p>

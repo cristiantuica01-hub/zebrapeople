@@ -193,6 +193,9 @@ body.zp {
 .zp-nav__link:active, .zp-nav__toggle-sub:active { color: var(--color-accent-press); }
 .zp-nav__link:focus-visible, .zp-nav__toggle-sub:focus-visible { outline: var(--focus-ring); outline-offset: 0; }
 .zp-nav__link[aria-current="page"] { color: var(--color-accent); }
+/* Comutatorul de limba (RO / EN), ultimul in meniu, separat discret de restul linkurilor */
+.zp-nav__lang { margin-left: var(--space-2); padding-inline: var(--space-2); color: var(--color-text-muted); letter-spacing: 0.04em; }
+.zp-mobile__lang { color: var(--color-text-muted); }
 
 .zp-nav__caret { display: inline-block; transition: transform var(--duration-fast) var(--ease-out); }
 .zp-nav__toggle-sub[aria-expanded="true"] .zp-nav__caret { transform: rotate(180deg); }

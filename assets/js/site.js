@@ -1,6 +1,8 @@
 /* Zebra People — comportament comun: meniu, sub-meniurile Soluții si Expertiză, formularul "Vreau să angajez". */
 (function () {
   'use strict';
+  /* Limba paginii: paginile din /en/ au <html lang="en">; textele scrise din JS urmeaza limba */
+  var EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
 
   /* ---- Meniu mobil ---- */
   var burger = document.querySelector('[data-zp-burger]');
@@ -8,7 +10,7 @@
   function setMobile(open) {
     if (!burger || !mobile) return;
     burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Închide meniul' : 'Deschide meniul');
+    burger.setAttribute('aria-label', open ? (EN ? 'Close menu' : 'Închide meniul') : (EN ? 'Open menu' : 'Deschide meniul'));
     mobile.hidden = !open;
   }
   if (burger && mobile) {
@@ -111,8 +113,8 @@
       var a = document.createElement('a');
       a.className = 'zp-jobcard__link';
       a.href = link.getAttribute('href');
-      a.setAttribute('aria-label', 'Vezi rolul: ' + name);
-      a.innerHTML = 'Vezi rolul <span class="zp-jobcard__arrow" aria-hidden="true">→</span>';
+      a.setAttribute('aria-label', (EN ? 'View role: ' : 'Vezi rolul: ') + name);
+      a.innerHTML = (EN ? 'View role' : 'Vezi rolul') + ' <span class="zp-jobcard__arrow" aria-hidden="true">→</span>';
       card.appendChild(a);
       item.appendChild(card);
       track.appendChild(item);
@@ -428,7 +430,7 @@
     var cSubject = cForm.querySelector('[data-zp-subject]');
     var cCandidate = cForm.querySelector('[data-zp-candidate]');
     cSubject.addEventListener('change', function () {
-      cCandidate.hidden = cSubject.value !== 'Sunt candidat';
+      cCandidate.hidden = cSubject.value !== 'Sunt candidat' && cSubject.value !== 'I am a candidate';
     });
 
     /* Un camp completat doar cu spatii conteaza ca gol */

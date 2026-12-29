@@ -36,12 +36,33 @@ const BLOCKS = {
 
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\s+$/, '');
 
+// Versiunea EN (28 dec 2026): perechile RO -> EN din i18n/pages.json (generate de build-en.mjs) si perechile de joburi
+// job-X.html -> en-job-X.html. Comutatorul de limba din meniu ({{LANG_ALT}}) duce la pereche, altfel la /en/.
+// Paginile cu pereche in i18n/pages.json primesc si legaturile hreflang in head.
+const SITE = 'https://www.zebrapeople.ro';
+const EN_PAGES = Object.fromEntries(Object.entries(JSON.parse(read('i18n/pages.json'))).filter(([k]) => !k.startsWith('_')));
+const JOB_EN = { 'job-inginer-ofertare.html': 'en-job-tender-engineer.html' };
+const urlOf = (f) => '/' + f.replace(/(^|\/)index\.html$/, '$1');
+function langAlt(file) {
+  if (EN_PAGES[file]) return urlOf(EN_PAGES[file]);
+  const job = JOB_EN[file] || (file.startsWith('job-') ? 'en-' + file : null);
+  if (job && fs.existsSync(path.join(ROOT, job))) return '/' + job;
+  return '/en/';
+}
+function hreflang(file) {
+  if (!EN_PAGES[file]) return '';
+  const ro = SITE + urlOf(file), en = SITE + urlOf(EN_PAGES[file]);
+  return `\n  <link rel="alternate" hreflang="ro" href="${ro}">\n  <link rel="alternate" hreflang="en" href="${en}">\n  <link rel="alternate" hreflang="x-default" href="${ro}">`;
+}
+
 function partial(name, file) {
   let html = read(BLOCKS[name]);
   if (name === 'nav') {
     // Marcheaza pagina curenta in meniu (desktop + mobil)
     html = html.split(`href="/${file}"`).join(`href="/${file}" aria-current="page"`);
+    html = html.split('{{LANG_ALT}}').join(langAlt(file));
   }
+  if (name === 'head') html += hreflang(file);
   if (name === 'form' || name === 'contact-form') {
     html = html
       .replace('data-formspree-id=""', `data-formspree-id="${FORMSPREE_ID}"`)

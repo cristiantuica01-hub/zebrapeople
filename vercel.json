@@ -1,5 +1,15 @@
 {
   "rewrites": [
-    { "source": "/fisa-de-rol", "destination": "/fisa-de-rol.html" }
+    {
+      "source": "/fisa-de-rol",
+      "destination": "/fisa-de-rol.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/en.html",
+      "destination": "/en/",
+      "permanent": true
+    }
   ]
 }

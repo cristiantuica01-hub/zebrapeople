@@ -51,12 +51,6 @@
     <lastmod>2026-11-04</lastmod>
   </url>
   <url>
-    <loc>https://www.zebrapeople.ro/en.html</loc>
-    <lastmod>2026-08-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://www.zebrapeople.ro/job-area-sales-manager-b2b-sud-est.html</loc>
     <lastmod>2026-11-09</lastmod>
   </url>
@@ -159,5 +153,53 @@
   <url>
     <loc>https://www.zebrapeople.ro/despre.html</loc>
     <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://www.zebrapeople.ro/en/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.zebrapeople.ro/en/solutions.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.zebrapeople.ro/en/success-fee-recruitment.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.zebrapeople.ro/en/fractional-recruiting.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.zebrapeople.ro/en/recruitment-consulting.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.zebrapeople.ro/en/sales-recruitment.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.zebrapeople.ro/en/finance-recruitment.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.zebrapeople.ro/en/executive-search.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.zebrapeople.ro/en/about.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.zebrapeople.ro/en/contact.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.zebrapeople.ro/en/privacy-policy.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.zebrapeople.ro/en/terms.html</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>

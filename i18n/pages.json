@@ -1,0 +1,15 @@
+{
+  "_doc": "Perechile RO -> EN generate de build-en.mjs. Cheia: pagina romaneasca din radacina; valoarea: fisierul englezesc. Paginile de joburi au perechile lor (en-job-*.html) si nu apar aici.",
+  "index.html": "en/index.html",
+  "solutii.html": "en/solutions.html",
+  "recrutare-success-fee.html": "en/success-fee-recruitment.html",
+  "fractional-recruiting.html": "en/fractional-recruiting.html",
+  "consultanta-recrutare.html": "en/recruitment-consulting.html",
+  "recrutare-sales.html": "en/sales-recruitment.html",
+  "recrutare-finance.html": "en/finance-recruitment.html",
+  "executive-search.html": "en/executive-search.html",
+  "despre.html": "en/about.html",
+  "contact.html": "en/contact.html",
+  "politica.html": "en/privacy-policy.html",
+  "termeni.html": "en/terms.html"
+}
