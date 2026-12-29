@@ -57,7 +57,7 @@ const BLOCKS = {
 };
 
 // Blocuri generate care se traduc pe loc, ca text obisnuit al paginii (vezi pasul 2)
-const CONTENT_BLOCKS = new Set(['jobs-home']);
+const CONTENT_BLOCKS = new Set(['jobs-home', 'jobs-catalog', 'jobs-schema']);
 
 const ATTRS = ['alt', 'aria-label', 'title', 'placeholder', 'data-zp-msg-missing', 'data-zp-msg-invalid', 'data-zp-role-label', 'data-label'];
 const META_TRANSLATE = /(?:name|property)="(?:description|og:title|og:description|og:image:alt|twitter:title|twitter:description|twitter:image:alt)"/;
