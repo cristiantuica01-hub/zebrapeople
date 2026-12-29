@@ -56,6 +56,9 @@ const BLOCKS = {
   framework: 'partials/en/framework.html',
 };
 
+// Blocuri generate care se traduc pe loc, ca text obisnuit al paginii (vezi pasul 2)
+const CONTENT_BLOCKS = new Set(['jobs-home']);
+
 const ATTRS = ['alt', 'aria-label', 'title', 'placeholder', 'data-zp-msg-missing', 'data-zp-msg-invalid', 'data-zp-role-label', 'data-label'];
 const META_TRANSLATE = /(?:name|property)="(?:description|og:title|og:description|og:image:alt|twitter:title|twitter:description|twitter:image:alt)"/;
 const LD_SKIP = new Set(['@context', '@type', '@id', 'url', 'logo', 'image', 'sameAs', 'email', 'telephone', 'addressCountry', 'postalCode', 'inLanguage', 'priceCurrency', 'contentUrl', 'item', 'width', 'height']);
@@ -97,9 +100,12 @@ for (const [roFile, enFile] of Object.entries(PAGES)) {
     html = html.split(from).join(to);
   }
 
-  // 2. Blocurile comune se scot din traducere (le inlocuim la final cu varianta EN)
+  // 2. Blocurile comune se scot din traducere (le inlocuim la final cu varianta EN). Blocurile generate care sunt continut
+  //    de pagina (lista de joburi de pe homepage, scrisa de build-jobs.mjs) raman pe loc si se traduc ca restul paginii:
+  //    texte din i18n/en/<pagina>.json, linkurile spre en-job-*.html.
   const held = [];
   html = html.replace(/(<!-- zp:([a-z-]+) -->)[\s\S]*?(<!-- \/zp:\2 -->)/g, (all, open, name, close) => {
+    if (CONTENT_BLOCKS.has(name)) return all;
     held.push({ open, name, close, inner: all.slice(open.length, all.length - close.length) });
     return `\u0000BLOCK${held.length - 1}\u0000`;
   });
