@@ -589,7 +589,14 @@ body.zp {
 .zp-proof-split { display: grid; gap: var(--space-8); }
 .zp-proof-split__side { min-width: 0; }
 @media (min-width: 960px) {
-  .zp-proof-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: var(--space-9); align-items: center; }
+  /* Titlul incepe la nivelul panoului din spatele fotografiei: panoul porneste la 11% din inaltimea scenei
+     (scena = 93% din latime x 713/1116), deci la ~6.54% din latimea ei; -0.2em scoate spatiul de deasupra literelor */
+  .zp-home-proof__inner { container-type: inline-size; }
+  .zp-proof-split {
+    --scene-w: min(560px, (100cqi - var(--space-9)) * 1.1 / 2.1);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: var(--space-9); align-items: start;
+  }
+  .zp-proof-split__text { padding-top: calc(var(--scene-w) * 0.0654 - 0.2 * var(--h2-std)); }
 }
 /* Fotografia decupata (fond transparent) sta pe panoul albastru-gri si il depaseste putin sus; peste ea, notificarile */
 .zp-scene { position: relative; max-width: 560px; margin: 0 auto; }
@@ -3580,9 +3587,23 @@ html.zp-tmd-open { overflow: hidden; }
 /* ==== Acasa, hero dupa „Agency Hero Section” (21st.dev / shadcnspace), aprobat 29 dec 2026 dupa test-acasa.html ====
    Clasa body.zp-lp-page e doar pe index.html. Prefix zp-lp-. */
 
-/* Elementele adaugate in meniul comun: pe celelalte pagini nu schimba nimic */
+/* Elementele adaugate in meniul comun. Pe desktop, pe toate paginile, limba sta in dreapta, langa buton,
+   in afara listei de linkuri (ca pe Acasa); sageata in cerc din buton ramane doar pe Acasa */
 .zp-nav__right { display: contents; }
 .zp-nav__lang-out, .zp-nav__cta-icon { display: none; }
+@media (min-width: 1024px) {
+  .zp-nav__list > li:has(.zp-nav__lang) { display: none; }
+  .zp-nav__right { display: flex; align-items: center; gap: 1.25rem; }
+  .zp-nav__lang-out {
+    display: inline-grid; place-items: center; min-width: 40px; height: 40px; padding: 0 10px; border-radius: 999px;
+    font-family: var(--font-body); font-size: .875rem; font-weight: 500; letter-spacing: .04em;
+    color: var(--color-text-muted); text-decoration: none;
+    transition: transform .35s cubic-bezier(.34, 1.56, .64, 1);
+  }
+  .zp-nav__lang-out:hover { color: var(--color-text); background: #F1F0EE; }
+  .zp-nav__lang-out:active { transform: scale(.95); color: var(--color-accent-press); }
+  .zp-nav__lang-out:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+}
 
 /* Meniul pe Acasa: linkurile intr-o capsula gri, limba in afara ei, butonul negru cu sageata in cerc */
 .zp-lp-page .zp-nav { border-bottom: 0; }
@@ -3601,19 +3622,6 @@ html.zp-tmd-open { overflow: hidden; }
   .zp-lp-page .zp-nav__toggle-sub[aria-expanded="true"] { background: #FFFFFF; color: var(--color-text); }
   .zp-lp-page .zp-nav__link:active,
   .zp-lp-page .zp-nav__toggle-sub:active { color: var(--color-accent-press); }
-  .zp-lp-page .zp-nav__list > li:has(.zp-nav__lang) { display: none; }
-
-  .zp-lp-page .zp-nav__right { display: flex; align-items: center; gap: 1.25rem; }
-  .zp-lp-page .zp-nav__lang-out {
-    display: inline-grid; place-items: center; min-width: 40px; height: 40px; padding: 0 10px; border-radius: 999px;
-    font-family: var(--font-body); font-size: .875rem; font-weight: 500; letter-spacing: .04em;
-    color: var(--color-text-muted); text-decoration: none;
-    transition: transform .35s cubic-bezier(.34, 1.56, .64, 1);
-  }
-  .zp-lp-page .zp-nav__lang-out:hover { color: var(--color-text); background: #F1F0EE; }
-  .zp-lp-page .zp-nav__lang-out:active { transform: scale(.95); color: var(--color-accent-press); }
-  .zp-lp-page .zp-nav__lang-out:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
-
   .zp-lp-page .zp-nav__cta,
   .zp-lp-page .zp-nav__cta:hover,
   .zp-lp-page .zp-nav__cta:active {
