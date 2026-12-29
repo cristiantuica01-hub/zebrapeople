@@ -41,11 +41,6 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body { background-color: #FAFAFA; color: #1A1A1A; font-family: 'Inter', sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-    body::after {
-      content: ''; position: fixed; inset: 0; z-index: 9998; pointer-events: none; opacity: 0.04;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-repeat: repeat; background-size: 200px 200px;
-    }
     ::-webkit-scrollbar { width: 3px; }
     ::-webkit-scrollbar-track { background: #FAFAFA; }
     ::-webkit-scrollbar-thumb { background: #E321D7; border-radius: 2px; }
@@ -114,55 +109,104 @@
     @media (max-width: 768px) { .job-split { grid-template-columns: 1fr; } .job-list-panel { display: none; } .job-list-mobile { display: block; } .footer-grid { grid-template-columns: 1fr !important; } .job-detail-block { padding: 24px; } .job-form-block { padding: 24px; } }
     @media (max-width: 540px) { .form-row-2 { grid-template-columns: 1fr !important; } }
   </style>
+  <!-- zp:assets -->
+<!-- Doar CSS + JS comun, pentru paginile vechi (joburi, politica, termeni) care isi incarca singure fonturile -->
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/site.js" defer></script>
+  <link rel="alternate" hreflang="ro" href="https://www.zebrapeople.ro/job-hr-software-consultant.html">
+  <link rel="alternate" hreflang="en" href="https://www.zebrapeople.ro/en-job-hr-software-consultant.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.zebrapeople.ro/job-hr-software-consultant.html">
+<!-- /zp:assets -->
 </head>
 <body>
 
-<nav id="navbar">
-  <div class="navbar-inner">
-    <div class="navbar-left">
-      <a href="en.html"><img src="brand_assets/Zebra%20Dark.svg" alt="Zebra People" style="height:64px;width:auto;" /></a>
-    </div>
-    <div class="navbar-center hidden md:flex" style="gap:28px;">
-      <a href="en.html#what-we-do" class="nav-link">How We Work</a>
-      <a href="en.html#services" class="nav-link">Solutions</a>
-      <a href="en.html#industries" class="nav-link">Hire Talent</a>
-      <a href="en.html#joburi-active" class="nav-link" style="color:#E321D7;">Active Jobs</a>
-    </div>
-    <div class="navbar-right hidden md:flex">
-      <a href="mailto:office@zebramarket.ro" class="btn-nav-cta">Contact us</a>
-      <div class="lang-nav-inner">
-        <a href="job-hr-software-consultant.html" class="lang-top-btn">RO</a>
-        <span class="lang-top-sep">/</span>
-        <span class="lang-top-btn active">EN</span>
-      </div>
-    </div>
-    <button id="menu-toggle" class="md:hidden flex flex-col gap-[5px] p-2 cursor-pointer" style="margin-left:auto;" aria-label="Toggle menu">
-      <span class="block w-6 h-0.5 bg-gray-800 rounded transition-all duration-200" id="bar1"></span>
-      <span class="block w-6 h-0.5 bg-gray-800 rounded transition-all duration-200" id="bar2"></span>
-      <span class="block w-4 h-0.5 bg-gray-800 rounded transition-all duration-200" id="bar3"></span>
+<!-- zp:nav -->
+<a class="zp-skip" href="#continut">Skip to content</a>
+<header class="zp zp-nav" data-zp-nav>
+  <div class="zp-container zp-nav__inner">
+    <a class="zp-nav__logo" href="/en/" aria-label="Zebra People, home page">
+      <img src="/brand_assets/Zebra%20Dark.svg" alt="Zebra People" width="132" height="44">
+    </a>
+
+    <nav class="zp-nav__menu" aria-label="Main menu">
+      <ul class="zp-nav__list">
+        <li class="zp-nav__sub-wrap">
+          <button class="zp-nav__toggle-sub" type="button" aria-expanded="false" aria-controls="zp-sub-solutii" data-zp-sub-toggle>
+            Solutions <span class="zp-nav__caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="zp-nav__panel" id="zp-sub-solutii" data-zp-sub>
+            <ul class="zp-nav__sub">
+              <li><a class="zp-nav__item" href="/en/success-fee-recruitment.html"><span class="zp-nav__item-title">Success fee</span><span class="zp-nav__item-desc">For one specific position you need to fill.</span></a></li>
+              <li><a class="zp-nav__item" href="/en/fractional-recruiting.html"><span class="zp-nav__item-title">Fractional recruiting</span><span class="zp-nav__item-desc">Recruiting capacity embedded in your team through a monthly partnership.</span></a></li>
+              <li><a class="zp-nav__item" href="/en/recruitment-consulting.html"><span class="zp-nav__item-title">Recruitment consulting</span><span class="zp-nav__item-desc">Clearer processes, less manual work and a better-prepared team.</span></a></li>
+            </ul>
+            <a class="zp-nav__all" href="/en/solutions.html">See all solutions <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="zp-nav__sub-wrap">
+          <button class="zp-nav__toggle-sub" type="button" aria-expanded="false" aria-controls="zp-sub-expertiza" data-zp-sub-toggle>
+            Expertise <span class="zp-nav__caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="zp-nav__panel" id="zp-sub-expertiza" data-zp-sub>
+            <ul class="zp-nav__sub">
+              <li><a class="zp-nav__item" href="/en/sales-recruitment.html"><span class="zp-nav__item-title">Sales &amp; business development</span><span class="zp-nav__item-desc">Commercial roles, from specialists to directors.</span></a></li>
+              <li><a class="zp-nav__item" href="/en/finance-recruitment.html"><span class="zp-nav__item-title">Finance &amp; accounting</span><span class="zp-nav__item-desc">Accounting, control and financial leadership roles.</span></a></li>
+              <li><a class="zp-nav__item" href="/en/executive-search.html"><span class="zp-nav__item-title">Executive Search</span><span class="zp-nav__item-desc">Recruitment for leadership positions.</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a class="zp-nav__link" href="/en/about.html">About</a></li>
+        <li><a class="zp-nav__link" href="/en/#joburi-active">Jobs</a></li>
+        <li><a class="zp-nav__link" href="/en/contact.html">Contact</a></li>
+        <li><a class="zp-nav__link zp-nav__lang" href="/job-hr-software-consultant.html" hreflang="ro" lang="ro" aria-label="Versiunea în română">RO</a></li>
+      </ul>
+    </nav>
+
+    <button class="zp-btn zp-btn--primary zp-btn--sm zp-nav__cta" type="button" data-zp-open-form>I want to hire</button>
+
+    <button class="zp-nav__burger" type="button" aria-expanded="false" aria-controls="zp-mobile" aria-label="Open menu" data-zp-burger>
+      <span class="zp-nav__burger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
   </div>
-</nav>
 
-<div id="mobile-menu">
-  <div class="flex flex-col gap-5">
-    <a href="en.html#what-we-do" class="nav-link mobile-close" style="font-size:16px;">How We Work</a>
-    <a href="en.html#services" class="nav-link mobile-close" style="font-size:16px;">Solutions</a>
-    <a href="en.html#industries" class="nav-link mobile-close" style="font-size:16px;">Hire Talent</a>
-    <a href="en.html#joburi-active" class="nav-link mobile-close" style="font-size:16px;color:#E321D7;">Active Jobs</a>
-    <div style="border-top:1px solid #F0E6EF;padding-top:20px;">
-      <a href="mailto:office@zebramarket.ro" class="btn-nav-cta mobile-close" style="width:100%;justify-content:center;">Contact us</a>
+  <nav class="zp-mobile" id="zp-mobile" aria-label="Mobile menu" hidden data-zp-mobile>
+    <ul class="zp-mobile__list">
+      <li>
+        <button class="zp-mobile__toggle" type="button" aria-expanded="false" aria-controls="zp-m-solutii" data-zp-acc>
+          Solutions <span class="zp-nav__caret" aria-hidden="true">▾</span>
+        </button>
+        <ul class="zp-mobile__sub" id="zp-m-solutii" hidden>
+          <li><a class="zp-mobile__item" href="/en/success-fee-recruitment.html"><span class="zp-nav__item-title">Success fee</span><span class="zp-nav__item-desc">For one specific position you need to fill.</span></a></li>
+          <li><a class="zp-mobile__item" href="/en/fractional-recruiting.html"><span class="zp-nav__item-title">Fractional recruiting</span><span class="zp-nav__item-desc">Recruiting capacity embedded in your team through a monthly partnership.</span></a></li>
+          <li><a class="zp-mobile__item" href="/en/recruitment-consulting.html"><span class="zp-nav__item-title">Recruitment consulting</span><span class="zp-nav__item-desc">Clearer processes, less manual work and a better-prepared team.</span></a></li>
+          <li><a class="zp-mobile__all" href="/en/solutions.html">See all solutions <span aria-hidden="true">→</span></a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="zp-mobile__toggle" type="button" aria-expanded="false" aria-controls="zp-m-expertiza" data-zp-acc>
+          Expertise <span class="zp-nav__caret" aria-hidden="true">▾</span>
+        </button>
+        <ul class="zp-mobile__sub" id="zp-m-expertiza" hidden>
+          <li><a class="zp-mobile__item" href="/en/sales-recruitment.html"><span class="zp-nav__item-title">Sales &amp; business development</span><span class="zp-nav__item-desc">Commercial roles, from specialists to directors.</span></a></li>
+          <li><a class="zp-mobile__item" href="/en/finance-recruitment.html"><span class="zp-nav__item-title">Finance &amp; accounting</span><span class="zp-nav__item-desc">Accounting, control and financial leadership roles.</span></a></li>
+          <li><a class="zp-mobile__item" href="/en/executive-search.html"><span class="zp-nav__item-title">Executive Search</span><span class="zp-nav__item-desc">Recruitment for leadership positions.</span></a></li>
+        </ul>
+      </li>
+      <li><a class="zp-mobile__link" href="/en/about.html">About</a></li>
+      <li><a class="zp-mobile__link" href="/en/#joburi-active">Jobs</a></li>
+      <li><a class="zp-mobile__link" href="/en/contact.html">Contact</a></li>
+      <li><a class="zp-mobile__link zp-mobile__lang" href="/job-hr-software-consultant.html" hreflang="ro" lang="ro">Română</a></li>
+    </ul>
+    <div class="zp-mobile__cta-bar">
+      <button class="zp-btn zp-btn--primary zp-mobile__cta" type="button" data-zp-open-form>I want to hire</button>
     </div>
-    <div style="display:flex;align-items:center;justify-content:center;padding-top:4px;">
-      <a href="job-hr-software-consultant.html" class="lang-top-btn">RO</a>
-      <span class="lang-top-sep">/</span>
-      <span class="lang-top-btn active">EN</span>
-    </div>
-  </div>
-</div>
+  </nav>
+</header>
+<!-- /zp:nav -->
 
-<main style="padding-top:96px;padding-bottom:80px;">
-  <div style="max-width:1280px;margin:0 auto;padding:0 24px;">
+<main id="continut" style="padding-top:40px;padding-bottom:80px;">
+  <div class="zp-container">
     <div class="job-split">
 
       <aside class="job-list-panel">
@@ -349,73 +393,111 @@
   </div>
 </main>
 
-<footer style="border-top:1px solid #F4ECF3;padding:64px 24px 40px;">
-  <div style="max-width:1280px;margin:0 auto;">
-    <div class="footer-grid">
-      <div>
-        <img src="brand_assets/Zebra%20Dark.svg" alt="Zebra People" style="height:28px;width:auto;margin-bottom:18px;opacity:0.85;">
-        <p style="color:#A1A1AA;font-size:14px;line-height:1.75;max-width:260px;margin-bottom:20px;">Behind every great business<br>is a good recruiter.</p>
-        <a href="https://www.linkedin.com/company/zebra-people-hr/" target="_blank" rel="noopener"
-           style="display:inline-flex;align-items:center;gap:8px;color:#A1A1AA;font-size:13px;text-decoration:none;transition:color 0.2s;"
-           onmouseover="this.style.color='#E321D7'" onmouseout="this.style.color='#A1A1AA'">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="1.5"/></svg>
-          LinkedIn
+<!-- zp:footer -->
+<footer class="zp zp-footer">
+  <div class="zp-container">
+    <div class="zp-footer__grid">
+      <div class="zp-footer__brand">
+        <a class="zp-nav__logo" href="/en/" aria-label="Zebra People, home page">
+          <img src="/brand_assets/Zebra%20Dark.svg" alt="Zebra People" width="144" height="48" loading="lazy">
         </a>
+        <p class="zp-footer__tagline">Your specialist for recruiting commercial and finance roles in Romania.</p>
       </div>
-      <div>
-        <h4 class="font-display" style="font-size:13px;font-weight:700;color:#71717A;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:18px;">Services</h4>
-        <ul style="display:flex;flex-direction:column;gap:10px;list-style:none;">
-          <li><a href="en.html#services" style="color:#A1A1AA;font-size:14px;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#E321D7'" onmouseout="this.style.color='#A1A1AA'">Success Fee</a></li>
-          <li><a href="en.html#services" style="color:#A1A1AA;font-size:14px;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#E321D7'" onmouseout="this.style.color='#A1A1AA'">Recruitment Subscription</a></li>
+
+      <nav aria-label="Solutions">
+        <p class="zp-footer__title">Solutions</p>
+        <ul class="zp-footer__list">
+          <li><a href="/en/success-fee-recruitment.html">Success fee</a></li>
+          <li><a href="/en/fractional-recruiting.html">Fractional recruiting</a></li>
+          <li><a href="/en/recruitment-consulting.html">Recruitment consulting</a></li>
+          <li><a href="/en/solutions.html">All solutions →</a></li>
         </ul>
-      </div>
-      <div>
-        <h4 class="font-display" style="font-size:13px;font-weight:700;color:#71717A;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:18px;">Company</h4>
-        <ul style="display:flex;flex-direction:column;gap:10px;list-style:none;">
-          <li><a href="en.html#industries" style="color:#A1A1AA;font-size:14px;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#E321D7'" onmouseout="this.style.color='#A1A1AA'">Industries</a></li>
-          <li><a href="en.html#contact" style="color:#A1A1AA;font-size:14px;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#E321D7'" onmouseout="this.style.color='#A1A1AA'">Contact</a></li>
+      </nav>
+
+      <nav aria-label="Expertise">
+        <p class="zp-footer__title">Expertise</p>
+        <ul class="zp-footer__list">
+          <li><a href="/en/sales-recruitment.html">Sales &amp; business development</a></li>
+          <li><a href="/en/finance-recruitment.html">Finance &amp; accounting</a></li>
+          <li><a href="/en/executive-search.html">Executive Search</a></li>
         </ul>
-      </div>
+      </nav>
+
+      <nav aria-label="Company">
+        <p class="zp-footer__title">Company</p>
+        <ul class="zp-footer__list">
+          <li><a href="/en/about.html">About</a></li>
+          <li><a href="/en/#joburi-active">Jobs</a></li>
+          <li><a href="/en/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
       <div>
-        <h4 class="font-display" style="font-size:13px;font-weight:700;color:#71717A;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:18px;">Language</h4>
-        <ul style="display:flex;flex-direction:column;gap:10px;list-style:none;">
-          <li><a href="job-hr-software-consultant.html" style="color:#A1A1AA;font-size:14px;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#E321D7'" onmouseout="this.style.color='#A1A1AA'">Română</a></li>
-          <li><span style="color:#E321D7;font-size:14px;font-weight:600;">English</span></li>
+        <p class="zp-footer__title">Contact</p>
+        <ul class="zp-footer__list">
+          <li><a href="mailto:office@zebramarket.ro">office@zebramarket.ro</a></li>
+          <li><address class="zp-footer__address">Global City, Șoseaua București Nord 10, Bucharest, Romania</address></li>
+          <li><a href="https://www.linkedin.com/company/zebra-people-hr/" target="_blank" rel="noopener">LinkedIn</a></li>
         </ul>
       </div>
     </div>
-    <div style="border-top:1px solid #F4ECF3;padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
-      <p style="color:#A1A1AA;font-size:13px;">© 2024 Zebra People. All rights reserved.</p>
-      <div style="display:flex;gap:20px;">
-        <a href="#" style="color:#A1A1AA;font-size:13px;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#666'" onmouseout="this.style.color='#A1A1AA'">Privacy Policy</a>
-        <a href="#" style="color:#A1A1AA;font-size:13px;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#666'" onmouseout="this.style.color='#A1A1AA'">Terms & Conditions</a>
+
+    <div class="zp-footer__bottom">
+      <p>© 2026 Zebra People</p>
+      <div class="zp-footer__legal">
+        <a href="/en/privacy-policy.html">Privacy policy</a>
+        <a href="/en/terms.html">Terms and conditions</a>
       </div>
     </div>
   </div>
 </footer>
+<!-- /zp:footer -->
+
+<!-- zp:form -->
+<dialog class="zp zp-dialog" id="vreau-sa-angajez" aria-labelledby="zp-form-title" data-zp-dialog>
+  <div class="zp-dialog__inner">
+    <div class="zp-dialog__head">
+      <h2 class="zp-h3" id="zp-form-title">I want to hire</h2>
+      <button class="zp-dialog__close" type="button" aria-label="Close" data-zp-close-form>×</button>
+    </div>
+
+    <form class="zp-form" method="POST" action="https://formspree.io/f/" data-formspree-id="" data-zp-form novalidate>
+      <input type="hidden" name="_subject" value="I want to hire (EN) - Zebra People">
+      <input type="hidden" name="limba" value="en">
+      <div class="zp-hp" aria-hidden="true">
+        <label for="zp-gotcha">Leave this field empty</label>
+        <input type="text" id="zp-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="zp-field">
+        <label for="zp-nume">Name</label>
+        <input type="text" id="zp-nume" name="Nume" autocomplete="name" required>
+      </div>
+      <div class="zp-field">
+        <label for="zp-rol">Role you are hiring for</label>
+        <input type="text" id="zp-rol" name="Rolul căutat" required>
+      </div>
+      <div class="zp-field">
+        <label for="zp-companie">Company name</label>
+        <input type="text" id="zp-companie" name="Numele companiei" autocomplete="organization" required>
+      </div>
+      <div class="zp-field">
+        <label for="zp-email">Email address</label>
+        <input type="email" id="zp-email" name="email" autocomplete="email" required>
+      </div>
+
+      <p class="zp-form__note">We use this information only to reply to your request. Details in our <a class="zp-link" href="/en/privacy-policy.html">Privacy policy</a>.</p>
+
+      <button class="zp-btn zp-btn--primary zp-form__submit" type="submit" data-zp-submit>Send</button>
+      <p class="zp-form__status zp-form__status--error" role="alert" hidden data-zp-error>Your message could not be sent. Please try again or write to us at <a class="zp-link" href="mailto:office@zebramarket.ro">office@zebramarket.ro</a>.</p>
+    </form>
+
+    <p class="zp-form__status zp-form__status--ok" role="status" hidden data-zp-ok>Thank you! We have received your request and will get back to you with the next steps.</p>
+  </div>
+</dialog>
+<!-- /zp:form -->
 
 <script>
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
-  const toggle = document.getElementById('menu-toggle');
-  const menu = document.getElementById('mobile-menu');
-  let open = false;
-  toggle.addEventListener('click', () => {
-    open = !open; menu.classList.toggle('open', open);
-    document.getElementById('bar3').style.width = open ? '24px' : '16px';
-    document.getElementById('bar1').style.transform = open ? 'translateY(6px) rotate(45deg)' : '';
-    document.getElementById('bar2').style.opacity = open ? '0' : '1';
-    document.getElementById('bar3').style.transform = open ? 'translateY(-6px) rotate(-45deg)' : '';
-  });
-  document.querySelectorAll('.mobile-close').forEach(el => {
-    el.addEventListener('click', () => {
-      open = false; menu.classList.remove('open');
-      document.getElementById('bar1').style.transform = '';
-      document.getElementById('bar2').style.opacity = '1';
-      document.getElementById('bar3').style.transform = '';
-      document.getElementById('bar3').style.width = '16px';
-    });
-  });
   const mjToggle = document.getElementById('mobile-jobs-toggle');
   const mjList = document.getElementById('mobile-jobs-list');
   const mjArrow = document.getElementById('mobile-jobs-arrow');

@@ -11,7 +11,7 @@
 //   <!-- zp:contact-form -->…<!-- /zp:contact-form --> <- partials/form-contact.html (pagina Contact)
 //   <!-- zp:framework -->…<!-- /zp:framework --> <- partials/framework.html
 //   <!-- zp:faq-schema -->…<!-- /zp:faq-schema -->  <- generat din FAQ-ul vizibil
-// e inlocuit. Paginile fara marcaje nu sunt atinse.
+// e inlocuit. In paginile en-job-*.html, meniul, footerul si formularul vin din partials/en/. Paginile fara marcaje nu sunt atinse.
 //
 // Scriptul nu rescrie texte. Raporteaza doar raspunsurile FAQ care ies din 40–60 de cuvinte.
 
@@ -34,6 +34,14 @@ const BLOCKS = {
   framework: 'partials/framework.html', // cele 4 carduri „Cum lucrăm – Zebra Framework” (textul de pe homepage)
 };
 
+// Paginile de joburi in engleza (en-job-*.html) primesc meniul, footerul si formularul in engleza (29 dec 2026).
+const BLOCKS_EN = {
+  nav: 'partials/en/nav.html',
+  footer: 'partials/en/footer.html',
+  form: 'partials/en/form-angajare.html',
+};
+const isEnJob = (f) => f.startsWith('en-job-');
+
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\s+$/, '');
 
 // Versiunea EN (28 dec 2026): perechile RO -> EN din i18n/pages.json (generate de build-en.mjs) si perechile de joburi
@@ -42,27 +50,38 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\s+$/, 
 const SITE = 'https://www.zebrapeople.ro';
 const EN_PAGES = Object.fromEntries(Object.entries(JSON.parse(read('i18n/pages.json'))).filter(([k]) => !k.startsWith('_')));
 const JOB_EN = { 'job-inginer-ofertare.html': 'en-job-tender-engineer.html' };
+const JOB_RO = Object.fromEntries(Object.entries(JOB_EN).map(([ro, en]) => [en, ro]));
 const urlOf = (f) => '/' + f.replace(/(^|\/)index\.html$/, '$1');
+const exists = (f) => fs.existsSync(path.join(ROOT, f));
+// Perechea [ro, en] a unei pagini de job, daca ambele exista
+function jobPair(file) {
+  if (file.startsWith('job-')) { const en = JOB_EN[file] || 'en-' + file; return exists(en) ? [file, en] : null; }
+  if (isEnJob(file)) { const ro = JOB_RO[file] || file.slice(3); return exists(ro) ? [ro, file] : null; }
+  return null;
+}
 function langAlt(file) {
   if (EN_PAGES[file]) return urlOf(EN_PAGES[file]);
-  const job = JOB_EN[file] || (file.startsWith('job-') ? 'en-' + file : null);
-  if (job && fs.existsSync(path.join(ROOT, job))) return '/' + job;
+  const pair = jobPair(file);
+  if (isEnJob(file)) return pair ? '/' + pair[0] : '/';
+  if (pair) return '/' + pair[1];
   return '/en/';
 }
 function hreflang(file) {
-  if (!EN_PAGES[file]) return '';
-  const ro = SITE + urlOf(file), en = SITE + urlOf(EN_PAGES[file]);
+  const pair = EN_PAGES[file] ? [file, EN_PAGES[file]] : jobPair(file);
+  if (!pair) return '';
+  const ro = SITE + urlOf(pair[0]), en = SITE + urlOf(pair[1]);
   return `\n  <link rel="alternate" hreflang="ro" href="${ro}">\n  <link rel="alternate" hreflang="en" href="${en}">\n  <link rel="alternate" hreflang="x-default" href="${ro}">`;
 }
 
 function partial(name, file) {
-  let html = read(BLOCKS[name]);
+  let html = read((isEnJob(file) && BLOCKS_EN[name]) || BLOCKS[name]);
   if (name === 'nav') {
     // Marcheaza pagina curenta in meniu (desktop + mobil)
     html = html.split(`href="/${file}"`).join(`href="/${file}" aria-current="page"`);
     html = html.split('{{LANG_ALT}}').join(langAlt(file));
   }
   if (name === 'head') html += hreflang(file);
+  if (name === 'assets' && jobPair(file)) html += hreflang(file); // paginile de joburi nu au blocul head
   if (name === 'form' || name === 'contact-form') {
     html = html
       .replace('data-formspree-id=""', `data-formspree-id="${FORMSPREE_ID}"`)
