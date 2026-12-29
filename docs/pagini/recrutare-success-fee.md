@@ -106,7 +106,7 @@ Primești de la început un plan de proiect, cu etapele și calendarul estimat. 
 
 ### Ce se întâmplă dacă persoana angajată pleacă?
 
-Oferim o garanție de înlocuire, în condițiile stabilite prin contract. Perioada acoperită, situațiile în care se aplică și condițiile reluării căutării sunt precizate în propunerea de colaborare.
+Oferim o garanție de înlocuire pentru recrutările efectuate, în condițiile agreate prin contract. Dacă persoana angajată pleacă în perioada de garanție, reluăm căutarea pentru același rol. Durata garanției și situațiile în care se aplică sunt stabilite înainte de începerea colaborării, în propunerea de colaborare.
 
 ### Ce se întâmplă dacă apar mai multe roluri?
 

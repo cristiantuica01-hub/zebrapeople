@@ -189,7 +189,7 @@ Sectiunea "Întrebări frecvente" de pe homepage (text scris de Cristian, 19 oct
 > Durata depinde de specializarea rolului, de serviciul ales și de etapele de selecție ale companiei. Fiecare client primește de la început un plan de proiect, cu etapele și calendarul estimat. Pe parcurs, comunicăm progresul și eventualele ajustări necesare.
 >
 > **Ce se întâmplă dacă persoana angajată pleacă?**
-> Oferim o garanție de înlocuire, în condițiile stabilite prin contract. Perioada acoperită, situațiile în care se aplică și condițiile reluării căutării sunt precizate în propunerea de colaborare.
+> Oferim o garanție de înlocuire pentru recrutările efectuate, în condițiile agreate prin contract. Dacă persoana angajată pleacă în perioada de garanție, reluăm căutarea pentru același rol. Durata garanției și situațiile în care se aplică sunt stabilite înainte de începerea colaborării, în propunerea de colaborare.
 >
 > **Cum ne puteți ajuta dacă avem deja o echipă de recrutare?**
 > Putem prelua recrutarea pentru anumite roluri sau putem ajuta echipa prin consultanță. Clarificăm cerințele împreună cu managerii, structurăm interviurile și feedbackul, îmbunătățim comunicarea și identificăm activitățile care pot fi automatizate. Putem oferi și ghidaj pentru alegerea sau configurarea unui ATS.
@@ -304,7 +304,7 @@ Reguli vizuale: situatiile, rolurile, evaluarea si metoda apar in **carduri**; c
 > Durata depinde de specializarea rolului, de serviciul ales și de etapele de selecție ale companiei. Primești de la început un plan de proiect, cu etapele și calendarul estimat. Pe parcurs, comunicăm progresul și eventualele ajustări necesare.
 >
 > **Există o garanție de înlocuire?**
-> Oferim o garanție de înlocuire, în condițiile stabilite prin contract. Perioada acoperită, situațiile în care se aplică și condițiile reluării căutării sunt precizate în propunerea de colaborare.
+> Oferim o garanție de înlocuire pentru recrutările efectuate, în condițiile agreate prin contract. Dacă persoana angajată pleacă în perioada de garanție, reluăm căutarea pentru același rol. Durata garanției și situațiile în care se aplică sunt stabilite înainte de începerea colaborării, în propunerea de colaborare.
 >
 > ## Ce rol ai nevoie să ocupi?
 > Spune-ne ce trebuie să realizeze viitorul coleg și unde ai nevoie de sprijin. Clarificăm profilul, etapele și condițiile colaborării.
@@ -401,7 +401,7 @@ Scopul paginii: dovada ca Zebra intelege responsabilitatea financiara concreta a
 > Durata depinde de specializarea poziției, pachetul salarial oferit și etapele de selecție. Primești de la început un plan de proiect, cu etapele și calendarul estimat. Comunicăm progresul și eventualele ajustări necesare pe parcursul colaborării.
 >
 > **Există o garanție de înlocuire?**
-> Oferim o garanție de înlocuire, în condițiile stabilite prin contract. Perioada acoperită, situațiile în care se aplică și condițiile reluării căutării sunt precizate în propunerea de colaborare.
+> Oferim o garanție de înlocuire pentru recrutările efectuate, în condițiile agreate prin contract. Dacă persoana angajată pleacă în perioada de garanție, reluăm căutarea pentru același rol. Durata garanției și situațiile în care se aplică sunt stabilite înainte de începerea colaborării, în propunerea de colaborare.
 >
 > ## Ce responsabilități financiare trebuie să preia următorul coleg?
 > Spune-ne ce rol ai nevoie să ocupi și în ce context. Clarificăm profilul, etapele și condițiile colaborării.
@@ -485,14 +485,11 @@ Exceptie de la regula "fara industrii": pe aceasta pagina, industriile si etapel
 > **Cum evaluați un candidat pentru o poziție de conducere?**
 > Analizăm experiența în context: ce responsabilitate a avut, ce decizii i-au aparținut, ce echipă și resurse a gestionat și cum a obținut rezultatele prezentate. Raportăm aceste informații la mandatul tău. În recomandările noastre explicăm experiența relevantă și eventualele diferențe față de profilul agreat.
 >
-> **Cine coordonează proiectul?**
-> Fiecare mandat este coordonat direct de Cristian Tuica, fondatorul Zebra People, de la definirea rolului până la acceptarea ofertei. Ai același interlocutor pentru direcția căutării, discuțiile despre candidați și coordonarea procesului de selecție.
->
 > **Cât durează un proiect de executive search?**
 > Durata depinde de specificul poziției, piața vizată și etapele de selecție. La început stabilim un calendar estimativ pentru maparea pieței, prezentarea candidaților și interviuri. Primești actualizări săptămânale despre progres, răspunsurile din piață și eventualele ajustări necesare.
 >
 > **Există o garanție de înlocuire?**
-> Da, colaborarea include condiții de înlocuire, stabilite contractual. Înainte de începerea proiectului clarificăm perioada acoperită, situațiile în care se aplică și responsabilitățile fiecărei părți.
+> Oferim o garanție de înlocuire pentru recrutările efectuate, în condițiile agreate prin contract. Dacă persoana angajată pleacă în perioada de garanție, reluăm căutarea pentru același rol. Durata garanției și situațiile în care se aplică sunt stabilite înainte de începerea colaborării, în propunerea de colaborare.
 >
 > ## Ai un rol de conducere de ocupat?
 > Spune-ne ce responsabilitate va prelua viitorul lider și ce obiective ai pentru companie. Discutăm despre mandat, profilul potrivit și modul de colaborare.

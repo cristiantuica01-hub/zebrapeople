@@ -84,15 +84,15 @@ De la diagnostic la implementare.
 
 ### Lucrați și cu companii care au deja o echipă de recrutare?
 
-Da. Lucrăm cu echipa ta de recrutare și cu managerii implicați în selecție. Putem îmbunătăți o singură etapă care creează dificultăți sau putem construi împreună un mod de lucru comun, de la definirea rolului până la feedback și ofertă.
+Da. Lucrăm cu echipa ta de recrutare și cu managerii implicați în selecție. Putem îmbunătăți o singură etapă care creează dificultăți sau putem construi împreună un mod de lucru comun, de la definirea rolului până la feedback și ofertă, cu responsabilități clare pentru fiecare.
 
 ### Avem nevoie de aplicații noi pentru a automatiza recrutarea?
 
-Nu neapărat. Analizăm mai întâi aplicațiile pe care echipa ta le utilizează deja și posibilitățile de integrare dintre acestea. Recomandăm instrumente noi atunci când infrastructura existentă nu poate susține eficient obiectivele proiectului.
+Nu neapărat. Analizăm mai întâi aplicațiile pe care echipa ta le utilizează deja, cum ar fi ATS-ul, emailul sau calendarul, și posibilitățile de integrare dintre acestea. Recomandăm instrumente noi doar atunci când infrastructura existentă nu poate susține eficient obiectivele proiectului.
 
 ### Ce activități din recrutare pot fi automatizate?
 
-Activitățile repetitive: pregătirea unei note structurate pentru ATS, solicitările de feedback, reminderele și centralizarea informațiilor pentru raportare. Alegem fluxurile în funcție de volumul activității, instrumentele pe care le ai și verificările umane necesare.
+Activitățile repetitive: pregătirea unei note structurate pentru ATS, solicitările de feedback, reminderele, comunicările administrative cu candidații și centralizarea informațiilor pentru raportare. Alegem fluxurile în funcție de volumul activității, instrumentele pe care le ai și verificările umane necesare. Deciziile de selecție rămân în responsabilitatea oamenilor.
 
 ### Putem începe cu o singură problemă?
 
@@ -100,13 +100,11 @@ Da. Putem lucra doar la definirea rolurilor, organizarea interviurilor, un flux 
 
 ### Cui se adresează programele de training în recrutare?
 
-Programele noastre se adresează recrutorilor, specialiștilor și managerilor HR, precum și managerilor implicați direct în procesul de angajare.
-
-Trainingurile acoperă definirea profilului căutat, structurarea interviurilor, evaluarea candidaților, oferirea feedbackului și luarea deciziilor de selecție.
+Programele noastre se adresează recrutorilor, specialiștilor și managerilor HR, precum și managerilor implicați direct în procesul de angajare. Trainingurile acoperă definirea profilului căutat, structurarea interviurilor, evaluarea candidaților, oferirea feedbackului și luarea deciziilor de selecție. Pornim de la procesul și rolurile pe care le recrutează echipa ta.
 
 ### Cum măsurăm rezultatele unui proiect de consultanță?
 
-Stabilim de la început indicatorii relevanți pentru obiectivele proiectului. Aceștia pot include timpul alocat activităților administrative, durata etapelor de recrutare, viteza de colectare a feedbackului sau vizibilitatea asupra proiectelor active. Comparăm situația inițială cu rezultatele obținute după implementare.
+Stabilim de la început indicatorii relevanți pentru obiectivele proiectului. Aceștia pot include timpul alocat activităților administrative, durata etapelor de recrutare, viteza de colectare a feedbackului sau vizibilitatea asupra proiectelor active. Comparăm situația inițială cu rezultatele obținute după implementare și stabilim împreună ce mai trebuie ajustat.
 
 ### Cum sunt gestionate datele candidaților și folosirea AI?
 
@@ -114,7 +112,7 @@ Stabilim ce informații sunt necesare, cine are acces și în ce instrumente sun
 
 ### Ce se întâmplă după implementare?
 
-Echipa ta primește documentația și instruirea incluse în proiect. Precizăm de la început cine administrează fluxurile și ce suport este inclus. Dacă este nevoie de mentenanță sau de ajustări recurente, le stabilim ca parte distinctă a colaborării.
+Echipa ta primește documentația și instruirea incluse în proiect, astfel încât să poată folosi independent soluțiile implementate. Precizăm de la început cine administrează fluxurile și ce suport este inclus. Dacă este nevoie de mentenanță sau de ajustări recurente, le stabilim ca parte distinctă a colaborării.
 
 ### Cât costă consultanța în recrutare?
 

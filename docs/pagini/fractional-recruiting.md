@@ -77,19 +77,15 @@ Text final de la Cristian (8 dec 2026), în ordinea lui; răspunsurile despre co
 
 ### Cum funcționează și cât costă?
 
-Recrutarea fracțională funcționează pe baza unui abonament lunar, cu o durată inițială de minimum 3 luni. Această perioadă ne permite să înțelegem nevoile companiei, să stabilim prioritățile și să construim un pipeline relevant de candidați.
-
-Pe măsură ce colaborarea avansează, acumulăm informații despre piață, dezvoltăm relații cu profesioniști relevanți și optimizăm căutările. Astfel, valoarea serviciului se consolidează în timp, inclusiv pentru recrutările viitoare.
-
-Abonamentul acoperă capacitatea și activitățile agreate, fără un onorariu separat pentru fiecare angajare. Costul depinde de capacitatea alocată și de rolurile incluse; îl stabilim după o primă discuție.
+Recrutarea fracțională funcționează pe baza unui abonament lunar, cu o durată inițială de minimum 3 luni, în care înțelegem nevoile companiei și construim un pipeline relevant de candidați. Abonamentul acoperă capacitatea și activitățile agreate, fără un onorariu separat pentru fiecare angajare. Costul depinde de capacitatea alocată și de rolurile incluse; îl stabilim după o primă discuție.
 
 ### Ce se întâmplă dacă volumul de recrutare scade?
 
-Reevaluăm prioritățile și capacitatea necesară. În funcție de obiective, putem concentra activitatea pe pozițiile dificile, dezvoltarea pipeline-urilor sau pregătirea recrutărilor viitoare. Eventualele modificări ale capacității, duratei sau condițiilor comerciale se fac conform acordului de colaborare.
+Reevaluăm împreună prioritățile și capacitatea necesară. În funcție de obiective, putem concentra activitatea pe pozițiile dificile, dezvoltarea pipeline-urilor sau pregătirea recrutărilor viitoare, astfel încât capacitatea agreată să fie folosită util. Eventualele modificări ale capacității, duratei sau condițiilor comerciale se fac conform acordului de colaborare.
 
 ### Trebuie să avem deja o echipă internă de recrutare?
 
-Nu. Putem lucra direct cu managerii responsabili de angajare sau alături de echipa ta de HR și Talent Acquisition. Preluăm activitățile agreate și stabilim responsabilitățile fiecărei părți, astfel încât recrutarea să se integreze în modul de lucru al companiei.
+Nu. Putem lucra direct cu managerii responsabili de angajare sau alături de echipa ta de HR și Talent Acquisition. La început preluăm activitățile agreate și stabilim responsabilitățile fiecărei părți, astfel încât recrutarea să se integreze în modul de lucru și în instrumentele companiei.
 
 ### Putem include și sisteme de sourcing, ATS sau automatizări?
 
