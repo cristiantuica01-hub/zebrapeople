@@ -156,233 +156,77 @@
 
 <main id="continut">
 
-  <!-- Intro compact -->
+  <!-- Pagina comuna de resurse (30 dec 2026, aprobata de Cristian): impartita in doua, angajatori (panou deschis) si
+       candidati (panou inchis), fiecare cu poza, descrierea din meniu si linkul spre pagina lui; tot panoul e link.
+       Dedesubt, toate articolele publicate, cel mai nou primul: lista o scrie build-serie.mjs intre marcajele zp:resurse-toate. -->
   <section class="zp-res-intro" aria-labelledby="resurse-title">
     <div class="zp-container">
       <h1 class="zp-h1 zp-res-intro__title" id="resurse-title">Resurse pentru recrutare și carieră</h1>
       <p class="zp-lead zp-res-intro__text">Articole și instrumente practice pentru echipele care recrutează și profesioniștii care își caută următorul rol.</p>
-      <div class="zp-res-jumps">
-        <a class="zp-link-arrow zp-res-jump" href="#pentru-angajatori">Pentru angajatori <span class="zp-link-arrow__icon" aria-hidden="true">↓</span></a>
-        <a class="zp-link-arrow zp-res-jump" href="#pentru-candidati">Pentru candidați <span class="zp-link-arrow__icon" aria-hidden="true">↓</span></a>
+      <div class="zp-aud">
+        <a class="zp-aud__panel" href="/resurse-angajatori.html">
+          <img class="zp-aud__img" src="/brand_assets/resurse-pentru-angajatori.jpg" alt="" width="1600" height="1066" style="object-position: 40% 50%" decoding="async">
+          <div class="zp-aud__body">
+            <h2 class="zp-aud__title">Pentru angajatori</h2>
+            <p class="zp-aud__text">Ghiduri și instrumente pentru procesul de recrutare.</p>
+            <span class="zp-btn zp-aud__btn">Accesează resursele pentru angajatori <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="zp-aud__panel zp-aud__panel--dark" href="/resurse-candidati.html">
+          <img class="zp-aud__img" src="/brand_assets/resurse-pentru-candidati.jpg" alt="" width="1066" height="1600" style="object-position: 50% 22%" decoding="async">
+          <div class="zp-aud__body">
+            <h2 class="zp-aud__title">Pentru candidați</h2>
+            <p class="zp-aud__text">Modele de CV și materiale pentru aplicare și interviuri.</p>
+            <span class="zp-btn zp-btn--primary zp-aud__btn">Accesează resursele pentru candidați <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- Pentru angajatori -->
-  <section class="zp-section zp-res-employers" id="pentru-angajatori" aria-labelledby="angajatori-title">
+  <section class="zp-section zp-rl zp-rl--all" aria-labelledby="ultimele-titlu">
     <div class="zp-container">
-      <h2 class="zp-h2 zp-res-heading" id="angajatori-title">Pentru angajatori</h2>
-
-      <div class="zp-res-series-head">
-        <h3 class="zp-h3" id="serie-title">Un proces de recrutare mai bun</h3>
-        <p class="zp-res-series-head__text">O serie de articole pentru manageri și echipe de HR, despre deciziile care contează în fiecare etapă: de la definirea rolului și evaluarea candidaților până la ofertă și primele luni în companie.</p>
-      </div>
-
-      <!-- Partea 1 nu e inca publicata: fara link. Cand pagina e gata, „În curând” devine linkul „Citește articolul →”.
-           Compozitia din stanga e tipografica si provizorie; se poate inlocui cu o imagine editoriala. -->
-      <article class="zp-res-feature" aria-labelledby="partea-1-title">
-        <div class="zp-res-type" aria-hidden="true">
-          <p class="zp-res-type__part">Partea <span class="zp-res-type__num">1</span></p>
-          <p class="zp-res-type__phases"><span>Definești</span><span>Testezi</span><span>Decizi și păstrezi</span></p>
+      <h2 class="zp-h2 zp-rl__heading" id="ultimele-titlu">Ultimele articole</h2>
+      <!-- zp:resurse-toate -->
+      <a class="zp-rl__feature" href="/resurse/angajatori/integrarea-noului-angajat-primele-90-de-zile/">
+        <img class="zp-rl__img" src="/brand_assets/serie-primele-90-de-zile.jpg" alt="Calendar cu zile marcate cu pioneze roșii și data de 30 încercuită" width="1600" height="1067" style="object-position: 50% 85%" decoding="async">
+        <div class="zp-rl__body">
+          <h2 class="zp-rl__title zp-title2"><span class="zp-title2__serie">Partea 5. Un proces de recrutare mai bun.</span> <span class="zp-title2__parte">Integrarea noului angajat și primele 90 de zile</span></h2>
+          <p class="zp-rl__text">Cum stabilești obiectivele pentru primele 90 de zile, ce sprijin oferi noului angajat și cum evaluezi dacă recrutarea a avut rezultatul dorit.</p>
+          <span class="zp-btn zp-rl__btn">Citește articolul <span aria-hidden="true">→</span></span>
         </div>
-        <div class="zp-res-feature__body">
-          <p class="zp-res-label">Un proces de recrutare mai bun · Partea 1</p>
-          <h4 class="zp-res-feature__title" id="partea-1-title">Definirea rolului: ce trebuie clarificat înainte să începi recrutarea</h4>
-          <p class="zp-res-feature__text">Obiectivele poziției, responsabilitățile și așteptările pe care managerul și recrutorul trebuie să le stabilească împreună.</p>
-          <span class="zp-soon">În curând</span>
-        </div>
-      </article>
-
-      <!-- Cuprinsul seriei, in ordinea procesului. Cand un articol e publicat, titlul devine link, iar „În curând” se inlocuieste cu sageata. -->
-      <div class="zp-res-toc" id="cuprins-serie">
-        <h4 class="zp-res-toc__title">Cuprinsul seriei</h4>
-
-        <div class="zp-res-phase">
-          <p class="zp-res-phase__name" id="etapa-definesti">Definești</p>
-          <div>
-            <ol class="zp-res-steps" aria-labelledby="etapa-definesti">
-              <li class="zp-res-step">
-                <span class="zp-res-step__num" aria-hidden="true">1</span>
-                <div class="zp-res-step__main"><p class="zp-res-step__title"><span class="zp-visually-hidden">Partea 1. </span>Claritatea rolului</p><p class="zp-res-step__text">De ce există rolul și ce trebuie să fie diferit după 12 luni</p></div>
-                <span class="zp-soon">În curând</span>
-              </li>
-              <li class="zp-res-step">
-                <span class="zp-res-step__num" aria-hidden="true">2</span>
-                <div class="zp-res-step__main"><p class="zp-res-step__title"><span class="zp-visually-hidden">Partea 2. </span>Criteriile de evaluare</p><p class="zp-res-step__text">După ce îi compari pe candidați și cât contează fiecare criteriu</p></div>
-                <span class="zp-soon">În curând</span>
-              </li>
-              <li class="zp-res-step">
-                <span class="zp-res-step__num" aria-hidden="true">3</span>
-                <div class="zp-res-step__main"><p class="zp-res-step__title"><span class="zp-visually-hidden">Partea 3. </span>Anunțul</p><p class="zp-res-step__text">Ce spui despre rol ca să atragi profilul potrivit, nu volum</p></div>
-                <span class="zp-soon">În curând</span>
-              </li>
-            </ol>
-            <p class="zp-res-phase__note"><span aria-hidden="true">↓</span> Rolul și criteriile stabilite aici devin baza interviurilor.</p>
+      </a>
+      <ul class="zp-rl__cards zp-rl__cards--3">
+        <li><a class="zp-rcard" href="/resurse/angajatori/pregatirea-ofertei-de-angajare/">
+          <div class="zp-rcard__media"><img class="zp-rcard__img" src="/brand_assets/serie-oferta-angajare.jpg" alt="" width="1600" height="1068" style="object-position: 50% 55%" loading="lazy" decoding="async"></div>
+          <div class="zp-rcard__body">
+            <h2 class="zp-rcard__title zp-title2"><span class="zp-title2__serie">Partea 4. Un proces de recrutare mai bun.</span> <span class="zp-title2__parte">Pregătirea și prezentarea ofertei de angajare</span></h2>
+            <p class="zp-rcard__text">Ce trebuie să clarifici înainte de a prezenta o ofertă de angajare, cum gestionezi negocierea și contraofertele și ce faci până în prima zi de lucru a noului coleg.</p>
           </div>
-        </div>
-
-        <div class="zp-res-phase">
-          <p class="zp-res-phase__name" id="etapa-testezi">Testezi</p>
-          <div>
-            <ol class="zp-res-steps" start="4" aria-labelledby="etapa-testezi">
-              <li class="zp-res-step">
-                <span class="zp-res-step__num" aria-hidden="true">4</span>
-                <div class="zp-res-step__main"><p class="zp-res-step__title"><span class="zp-visually-hidden">Partea 4. </span>Întrebările de interviu</p><p class="zp-res-step__text">Cum derivi întrebările din criterii, aceleași la toți candidații</p></div>
-                <span class="zp-soon">În curând</span>
-              </li>
-              <li class="zp-res-step">
-                <span class="zp-res-step__num" aria-hidden="true">5</span>
-                <div class="zp-res-step__main"><p class="zp-res-step__title"><span class="zp-visually-hidden">Partea 5. </span>Notarea candidaților</p><p class="zp-res-step__text">Scara legată de dovadă, nu de impresie</p></div>
-                <span class="zp-soon">În curând</span>
-              </li>
-            </ol>
-            <p class="zp-res-phase__note"><span aria-hidden="true">↓</span> Evaluările documentate susțin decizia de angajare.</p>
+        </a></li>
+        <li><a class="zp-rcard" href="/resurse/angajatori/interviul-si-evaluarea-candidatilor/">
+          <div class="zp-rcard__media"><img class="zp-rcard__img" src="/brand_assets/serie-interviu-evaluare.jpg" alt="" width="1066" height="1600" style="object-position: 50% 45%" loading="lazy" decoding="async"></div>
+          <div class="zp-rcard__body">
+            <h2 class="zp-rcard__title zp-title2"><span class="zp-title2__serie">Partea 3. Un proces de recrutare mai bun.</span> <span class="zp-title2__parte">Interviul și evaluarea candidaților</span></h2>
+            <p class="zp-rcard__text">Cum transformi criteriile unui rol în întrebări de interviu, evaluezi experiența candidaților și iei o decizie de angajare argumentată.</p>
           </div>
-        </div>
-
-        <div class="zp-res-phase">
-          <p class="zp-res-phase__name" id="etapa-decizi">Decizi și păstrezi</p>
-          <div>
-            <ol class="zp-res-steps" start="6" aria-labelledby="etapa-decizi">
-              <li class="zp-res-step">
-                <span class="zp-res-step__num" aria-hidden="true">6</span>
-                <div class="zp-res-step__main"><p class="zp-res-step__title"><span class="zp-visually-hidden">Partea 6. </span>Oferta și închiderea</p><p class="zp-res-step__text">Ce verifici înainte de a face oferta</p></div>
-                <span class="zp-soon">În curând</span>
-              </li>
-              <li class="zp-res-step">
-                <span class="zp-res-step__num" aria-hidden="true">7</span>
-                <div class="zp-res-step__main"><p class="zp-res-step__title"><span class="zp-visually-hidden">Partea 7. </span>Primele 90 de zile</p><p class="zp-res-step__text">Planul de integrare și verificarea</p></div>
-                <span class="zp-soon">În curând</span>
-              </li>
-            </ol>
-            <p class="zp-res-phase__note"><span aria-hidden="true">↺</span> Primele 90 de zile verifică obiectivele stabilite la început.</p>
+        </a></li>
+        <li><a class="zp-rcard" href="/resurse/angajatori/redactarea-anuntului-de-angajare/">
+          <div class="zp-rcard__media"><img class="zp-rcard__img" src="/brand_assets/serie-anunt-angajare.jpg" alt="" width="1600" height="1067" loading="lazy" decoding="async"></div>
+          <div class="zp-rcard__body">
+            <h2 class="zp-rcard__title zp-title2"><span class="zp-title2__serie">Partea 2. Un proces de recrutare mai bun.</span> <span class="zp-title2__parte">Redactarea anunțului de angajare</span></h2>
+            <p class="zp-rcard__text">Cum transformi informațiile despre un rol într-un anunț care atrage candidați relevanți și îi ajută să decidă dacă oportunitatea li se potrivește.</p>
           </div>
-        </div>
-      </div>
-
-      <!-- Articole independente, in afara seriei -->
-      <div class="zp-res-solo">
-        <h3 class="zp-h3 zp-res-solo__title">Alte articole</h3>
-        <div class="zp-res-solo__grid">
-          <article class="zp-res-card zp-res-card--row">
-            <div class="zp-ill zp-ill--light" aria-hidden="true">
-              <svg viewBox="0 0 800 450" focusable="false">
-                <path class="zp-ill__soft zp-ill__dash" d="M140 225C200 80 280 80 320 225S440 370 480 225 600 80 660 225"/>
-                <path class="zp-ill__accent zp-ill__bold" d="M140 225H660"/>
-                <circle class="zp-ill__fill-ink" cx="140" cy="225" r="11"/>
-                <circle class="zp-ill__fill-accent" cx="660" cy="225" r="13"/>
-              </svg>
-            </div>
-            <div class="zp-res-card__body">
-              <p class="zp-res-label">Articol</p>
-              <h4 class="zp-res-card__title">Cum simplifici procesul de aplicare</h4>
-              <span class="zp-soon">În curând</span>
-            </div>
-          </article>
-          <article class="zp-res-card zp-res-card--row">
-            <div class="zp-ill zp-ill--light" aria-hidden="true">
-              <svg viewBox="0 0 800 450" focusable="false">
-                <path class="zp-ill__soft" d="M130 170H430"/>
-                <path class="zp-ill__ink zp-ill__bold" d="M130 280H390"/>
-                <path class="zp-ill__soft" d="M670 170H470"/>
-                <circle class="zp-ill__bg zp-ill__accent zp-ill__bold" cx="520" cy="280" r="46"/>
-                <path class="zp-ill__accent zp-ill__bold" d="M502 262 538 298M538 262 502 298"/>
-              </svg>
-            </div>
-            <div class="zp-res-card__body">
-              <p class="zp-res-label">Articol</p>
-              <h4 class="zp-res-card__title">Ofertele tale sunt refuzate?</h4>
-              <span class="zp-soon">În curând</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pentru candidați -->
-  <section class="zp-section zp-section--neutral zp-res-candidates" id="pentru-candidati" aria-labelledby="candidati-title">
-    <div class="zp-container">
-      <h2 class="zp-h2 zp-res-heading" id="candidati-title">Pentru candidați</h2>
-
-      <div class="zp-res-cand">
-        <!-- Documentele nu exista inca: ilustratie a tipurilor de materiale, nu previzualizare. Fara buton de descarcare. -->
-        <article class="zp-res-card zp-res-card--pack" aria-labelledby="pachet-title">
-          <div class="zp-ill zp-ill--dark" aria-hidden="true">
-            <svg viewBox="0 0 800 450" focusable="false">
-              <rect class="zp-ill__ink" x="100" y="125" width="120" height="200" rx="8"/>
-              <path class="zp-ill__soft" d="M126 175H194M126 215H194M126 255H172"/>
-              <path class="zp-ill__ink" d="M320 150C296 134 272 134 260 140V310C272 304 296 304 320 320 344 304 368 304 380 310V140C368 134 344 134 320 150ZM320 150V320"/>
-              <path class="zp-ill__ink" d="M432 145H528A12 12 0 0 1 540 157V255A12 12 0 0 1 528 267H476L446 300V267H432A12 12 0 0 1 420 255V157A12 12 0 0 1 432 145Z"/>
-              <path class="zp-ill__accent zp-ill__bold" d="M452 192H508M452 224H490"/>
-              <rect class="zp-ill__ink" x="580" y="145" width="120" height="160" rx="8"/>
-              <path class="zp-ill__soft" d="M580 198H700M580 252H700M620 145V305M660 145V305"/>
-            </svg>
+        </a></li>
+        <li><a class="zp-rcard" href="/resurse/angajatori/definirea-rolului-in-recrutare/">
+          <div class="zp-rcard__media"><img class="zp-rcard__img" src="/brand_assets/serie-definirea-rolului.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+          <div class="zp-rcard__body">
+            <h2 class="zp-rcard__title zp-title2"><span class="zp-title2__serie">Partea 1. Un proces de recrutare mai bun.</span> <span class="zp-title2__parte">Definirea rolului</span></h2>
+            <p class="zp-rcard__text">Ce trebuie să stabilească managerul și recrutorul înainte de a începe căutarea candidaților și cum pot evita schimbarea criteriilor pe parcursul recrutării.</p>
           </div>
-          <div class="zp-res-card__body">
-            <p class="zp-res-label">Pachet</p>
-            <h3 class="zp-res-card__title zp-res-card__title--pack" id="pachet-title">Pregătit pentru următorul job</h3>
-            <p class="zp-res-card__text">Un pachet practic cu model de CV, ghid de aplicare, materiale pentru interviu și un tabel pentru urmărirea aplicărilor.</p>
-            <ul class="zp-res-includes">
-              <li>Model de CV</li>
-              <li>Ghid de aplicare</li>
-              <li>Materiale pentru interviu</li>
-              <li>Tabel de urmărire a aplicărilor</li>
-            </ul>
-            <span class="zp-soon">În curând</span>
-          </div>
-        </article>
-
-        <div class="zp-res-cand__side">
-          <article class="zp-res-card zp-res-card--cv">
-            <div class="zp-ill zp-ill--light" aria-hidden="true">
-              <svg viewBox="0 0 800 343" focusable="false">
-                <rect class="zp-ill__ink" x="310" y="36" width="180" height="271" rx="8"/>
-                <path class="zp-ill__soft" d="M342 92H458M342 142H458M342 192H458"/>
-                <path class="zp-ill__ink" d="M342 242H412"/>
-                <path class="zp-ill__accent zp-ill__bold" d="M424 224V260"/>
-              </svg>
-            </div>
-            <div class="zp-res-card__body">
-              <p class="zp-res-label">Model editabil</p>
-              <h3 class="zp-res-card__title">Model de CV în Word</h3>
-              <p class="zp-res-card__text zp-res-card__text--sm">Va fi disponibil separat și ca parte din pachet.</p>
-              <span class="zp-soon">În curând</span>
-            </div>
-          </article>
-
-          <article class="zp-res-card">
-            <div class="zp-ill zp-ill--light" aria-hidden="true">
-              <svg viewBox="0 0 800 450" focusable="false">
-                <rect class="zp-ill__ink" x="280" y="56" width="240" height="338" rx="8"/>
-                <path class="zp-ill__soft" d="M326 118H474M326 174H474M326 230H474M326 286H474M326 342H474"/>
-                <path class="zp-ill__accent zp-ill__bold" d="M318 174H482M318 286H482M318 342H482"/>
-              </svg>
-            </div>
-            <div class="zp-res-card__body">
-              <p class="zp-res-label">Articol</p>
-              <h3 class="zp-res-card__title">5 lucruri de eliminat din CV</h3>
-              <span class="zp-soon">În curând</span>
-            </div>
-          </article>
-
-          <article class="zp-res-card">
-            <div class="zp-ill zp-ill--light" aria-hidden="true">
-              <svg viewBox="0 0 800 450" focusable="false">
-                <rect class="zp-ill__soft" x="300" y="92" width="200" height="290" rx="8"/>
-                <rect class="zp-ill__bg zp-ill__ink" x="264" y="66" width="200" height="290" rx="8"/>
-                <path class="zp-ill__soft" d="M300 126H428M300 176H428M300 226H428M300 276H384"/>
-                <path class="zp-ill__accent zp-ill__bold" d="M560 66V382M540 66H580M540 382H580"/>
-              </svg>
-            </div>
-            <div class="zp-res-card__body">
-              <p class="zp-res-label">Articol</p>
-              <h3 class="zp-res-card__title">Cât de lung ar trebui să fie CV-ul tău?</h3>
-              <span class="zp-soon">În curând</span>
-            </div>
-          </article>
-        </div>
-      </div>
+        </a></li>
+      </ul>
+      <!-- /zp:resurse-toate -->
     </div>
   </section>
 

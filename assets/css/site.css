@@ -4347,3 +4347,29 @@ a.zp-rcard:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
 
 /* Cuvinte cu cratima care nu trebuie despartite la capat de rand (ex. „ales-o”) */
 .zp-nowrap { white-space: nowrap; }
+
+/* 30 dec 2026: linkul „Vezi toate resursele” sub cele 3 articole de pe Acasa, centrat ca titlul sectiunii;
+   pe pagina comuna (resurse.html), doua jumatati: angajatori (panou deschis) si candidati (panou inchis) */
+.zp-res-all { display: flex; justify-content: center; margin-top: var(--space-7); }
+.zp-res-all .zp-link-arrow { min-height: 44px; display: inline-flex; align-items: center; }
+.zp-aud { display: grid; gap: var(--space-4); margin-top: var(--space-7); }
+.zp-aud__panel {
+  display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius-lg); background: var(--color-surface-tint);
+  color: var(--color-text); text-decoration: none; transition: transform var(--duration-base) var(--ease-spring);
+}
+.zp-aud__panel--dark { background: var(--color-surface-dark); color: var(--color-on-dark); }
+.zp-aud__img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.zp-aud__body { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: var(--space-6) var(--space-5); }
+.zp-aud__title { font-family: var(--font-display); font-size: var(--fs-h2-sm); font-weight: var(--fw-bold); line-height: 1.2; letter-spacing: var(--tracking-snug); color: inherit; }
+.zp-aud__text { margin-top: var(--space-2); font-size: 1.0625rem; line-height: 1.6; color: var(--color-text-body); }
+.zp-aud__panel--dark .zp-aud__text { color: var(--color-on-dark-muted); }
+.zp-aud__btn { margin-top: var(--space-5); min-height: 44px; background: var(--color-text); color: var(--color-on-dark); line-height: 1.3; text-align: left; }
+.zp-aud__panel--dark .zp-aud__btn { background: var(--color-accent); color: var(--color-on-accent); }
+.zp-aud__panel:hover { transform: translateY(-3px); }
+.zp-aud__panel:active { transform: translateY(0); }
+.zp-aud__panel:focus-visible { outline: var(--focus-ring); outline-offset: 4px; }
+.zp-rl--all .zp-rl__heading { margin-bottom: var(--space-6); }
+@media (min-width: 900px) {
+  .zp-aud { grid-template-columns: 1fr 1fr; gap: var(--space-5); }
+  .zp-aud__body { padding: var(--space-7); }
+}

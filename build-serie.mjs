@@ -402,4 +402,6 @@ if (PREVIEW) {
   }
   writeBetween('resurse-angajatori.html', 'serie-lista', hubList());
   writeBetween('index.html', 'resurse-acasa', homeList());
+  // Pagina comuna (resurse.html): toate articolele publicate, cel mai nou primul, aceeasi lista ca pe resurse-angajatori.html
+  writeBetween('resurse.html', 'resurse-toate', hubList());
 }
