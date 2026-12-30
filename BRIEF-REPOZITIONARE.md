@@ -516,7 +516,20 @@ Pagina /resurse are **doua sectiuni**, pe aceeasi pagina, cu navigare din hero:
 - **Pentru angajatori** (dominanta vizual: scopul e credibilitatea)
 - **Pentru candidați** (compacta)
 
-### Pentru angajatori: seria de 7 pasi, in 3 faze
+### Pentru angajatori: seria „Un proces de recrutare mai bun” (decis 30 decembrie 2026, inlocuieste seria de 7 pasi de mai jos)
+
+- **5 articole** in loc de 7 pasi, inspirata ca structura si concept din „A Better Recruitment Process” (Thomas Lee Recruitment). Numele „Fix Broken Recruitment” nu se mai foloseste.
+- Public: manageri, antreprenori, profesionisti HR. Continut educational, din perspectiva unui recrutor cu experienta; exemple practice; fara promovare comerciala agresiva.
+- Fiecare articol: titlu „Un proces de recrutare mai bun, partea N. <Subiect>”, autor „Cristian Tuica, Fondator Zebra People”, o resursa descarcabila gratuita (fara formular) si navigare intre articolele seriei. Articolele se pot citi individual; impreuna formeaza un ghid complet.
+- Textul vine integral de la Cristian; pe site se adauga doar diacriticele.
+- Implementare: `data/serie-proces-recrutare.json` + `build-serie.mjs`; URL-uri `/resurse/angajatori/<slug>/`.
+- Partea 1 (publicata pe revamp-2026, 30 dec): **Definirea rolului**, resursa „Fișa de definire a rolului” (PDF, 2 pagini), slug `definirea-rolului-in-recrutare`.
+- Partile 2–5: subiecte de confirmat de Cristian (propunere: anuntul, interviul si evaluarea, oferta, primele 90 de zile).
+- Imaginea articolelor: fotografie (Cristian, 30 dec: arata mai bine decat copertile desenate).
+
+Planul initial (22 octombrie 2026), pastrat ca istoric:
+
+#### Seria de 7 pasi, in 3 faze
 
 **Faza 01 — Definești**
 1. Claritatea rolului: de ce există rolul și ce trebuie să fie diferit după 12 luni
@@ -562,7 +575,7 @@ Structura fiecarui pas (800-1200 de cuvinte, nu mai mult):
 
 Decis (22 octombrie 2026): **7 pagini separate + hub**. Hub-ul e sectiunea "Pentru angajatori" de pe /resurse (cele 3 faze si 7 pasi, cu cascada vizibila), iar fiecare pas are pagina si URL propriu. Seria e o resursa publica pentru angajatori, **separata de metodologia interna Zebra** (grile, ponderi, documente interne).
 
-Numele seriei de 7 pasi (decis de Cristian, 22 octombrie 2026): **Fix Broken Recruitment**, cu subtitlu descriptiv in romana pe hub si in titlurile paginilor, pentru cautari: „Ghid de angajare în 7 pași: de la definirea rolului la primele 90 de zile". "Zebra Framework" ramane rezervat celor 4 pasi ai serviciului de recrutare.
+Numele seriei de 7 pasi (decis de Cristian, 22 octombrie 2026; **inlocuit pe 30 decembrie 2026** de „Un proces de recrutare mai bun”, vezi mai sus): **Fix Broken Recruitment**, cu subtitlu descriptiv in romana pe hub si in titlurile paginilor, pentru cautari: „Ghid de angajare în 7 pași: de la definirea rolului la primele 90 de zile". "Zebra Framework" ramane rezervat celor 4 pasi ai serviciului de recrutare.
 
 Varianta vizuala aleasa (22 octombrie 2026, macheta "clean"), adaptata la deciziile de mai sus:
 

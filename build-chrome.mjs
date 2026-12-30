@@ -125,7 +125,15 @@ function faqSchema(html, file, warnings) {
   return `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>`;
 }
 
-const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'));
+// Paginile din radacina + articolele din /resurse/ (generate de build-serie.mjs, ex. resurse/angajatori/<slug>/index.html)
+const listHtml = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((d) => {
+  const p = path.posix.join(dir, d.name);
+  return d.isDirectory() ? listHtml(p) : d.name.endsWith('.html') ? [p] : [];
+});
+const pages = [
+  ...fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')),
+  ...(exists('resurse') ? listHtml('resurse') : []),
+];
 const warnings = [];
 let touched = 0;
 

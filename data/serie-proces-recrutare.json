@@ -1,0 +1,70 @@
+{
+  "_info": "Seria „Un proces de recrutare mai bun” (decisa 30 dec 2026). Un articol nou = o intrare in „articole” + fisierul cu textul in data/serie-proces-recrutare/. Apoi: node build-serie.mjs && node build-chrome.mjs. Navigarea intre articole leaga doar articolele din aceasta lista. „planificate” = subiecte PROVIZORII pentru previzualizare (node build-serie.mjs --preview); nu apar pe paginile reale.",
+  "serie": "Un proces de recrutare mai bun",
+  "total": 5,
+  "categorie": "Resurse pentru angajatori",
+  "categorieUrl": "/resurse-angajatori.html",
+  "autor": {
+    "nume": "Cristian Tuica",
+    "rol": "Fondator Zebra People",
+    "foto": "/assets/resurse/autor-cristian-tuica.jpg",
+    "url": "/despre.html"
+  },
+  "articole": [
+    {
+      "nr": 1,
+      "url": "/resurse/angajatori/definirea-rolului-in-recrutare/",
+      "titlu": "Un proces de recrutare mai bun, partea 1. Definirea rolului",
+      "subiect": "Definirea rolului",
+      "descriere": "Ce trebuie să stabilească managerul și recrutorul înainte de a începe căutarea candidaților și cum pot evita schimbarea criteriilor pe parcursul recrutării.",
+      "metaTitle": "Cum definești un rol înainte de recrutare | Zebra People",
+      "metaDescription": "Află cum stabilești obiectivele, cerințele și criteriile de selecție înainte de recrutare. Descarcă gratuit fișa de definire a rolului.",
+      "data": "2026-12-30",
+      "imagine": "/brand_assets/intro-birou-cv.jpg",
+      "imagineAlt": "CV-uri și o grilă de evaluare a candidaților pe o masă de birou",
+      "imagineLatime": 1200,
+      "imagineInaltime": 800,
+      "continut": "data/serie-proces-recrutare/01-definirea-rolului.html",
+      "resursa": {
+        "titlu": "Fișa de definire a rolului",
+        "paragrafe": [
+          "Am pregătit o fișă de două pagini pe care o poți completa împreună cu managerul care angajează, cu recrutorul intern sau cu agenția de recrutare cu care lucrezi.",
+          "Informațiile stabilite acum vor sta la baza anunțului de recrutare, a căutării candidaților și a întrebărilor de interviu.",
+          "Iar după primele 90 de zile de la angajare, vei putea reveni la obiectivele inițiale pentru a evalua progresul noului coleg."
+        ],
+        "fisier": "/assets/resurse/fisa-de-definire-a-rolului-zebra-people.pdf",
+        "numeDescarcare": "Fisa de definire a rolului - Zebra People.pdf",
+        "format": "PDF",
+        "pagini": 2,
+        "previzualizare": "/assets/resurse/fisa-de-definire-a-rolului-p1.jpg",
+        "buton": "Descarcă gratuit fișa de definire a rolului"
+      }
+    }
+  ],
+  "planificate": [
+    {
+      "nr": 2,
+      "subiect": "Anunțul de recrutare",
+      "descriere": "Cum transformi rezultatele și cerințele stabilite cu managerul într-un anunț care atrage profilul potrivit, nu volum.",
+      "imagine": "/brand_assets/joburi-hero-900.jpg"
+    },
+    {
+      "nr": 3,
+      "subiect": "Interviul și evaluarea candidaților",
+      "descriere": "Cum construiești întrebările din criteriile de evaluare și cum compari candidații pe aceleași criterii, pe baza unor exemple concrete.",
+      "imagine": "/brand_assets/consultanta-analiza-1400.jpg"
+    },
+    {
+      "nr": 4,
+      "subiect": "Oferta",
+      "descriere": "Ce verifici înainte de a face oferta și cum reduci riscul ca un candidat bun să o refuze.",
+      "imagine": "/brand_assets/consulting-handshake-900.jpg"
+    },
+    {
+      "nr": 5,
+      "subiect": "Primele 90 de zile",
+      "descriere": "Cum stabilești obiectivele primelor trei luni și cum verifici progresul noului coleg față de ce ai stabilit la început.",
+      "imagine": "/brand_assets/sf-evaluare.jpg"
+    }
+  ]
+}
