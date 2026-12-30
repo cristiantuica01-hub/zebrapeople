@@ -438,16 +438,35 @@
     </div>
   </section>
 
-  <!-- 4. Cum lucrăm (test, 28 dec 2026): dupa screenshot-ul „delivery framework”. Titlul in stanga; in dreapta o
-       cronologie verticala: noduri numerotate pe o linie, fiecare cu cardul etapei (titlu + text, fara bife).
-       Sub 1024px titlul sta deasupra. Cercul 1 pulseaza („suntem aici”). Textele: brief-ul lui Cristian din 28 dec. -->
+  <!-- 4. Cum lucrăm (varianta A, aprobata 30 dec 2026): titlul, fraza si un card-grafic in stanga, dupa screenshot-ul
+       Horilla HR — durata pe etape inainte/dupa (46 → 29 zile, aceleasi cifre ca graficul din hero). Pasii raman in dreapta.
+       Barele cresc la scroll (assets/js/site.js, .zp-lw-card). CSS: blocul „Cum lucrăm, card-grafic” din site.css. -->
   <section class="zp-section" id="cum-lucram" aria-labelledby="metoda-title">
     <div class="zp-container">
-      <div class="zp-flow">
+      <div class="zp-flow zp-lw">
         <div class="zp-flow__intro">
           <h2 class="zp-h2 zp-flow__title" id="metoda-title">Cum lucrăm</h2>
           <p class="zp-flow__lead">Analizăm modul în care recrutează echipa ta, prioritizăm schimbările necesare și implementăm soluții care rămân utile pe termen lung.</p>
-          <p class="zp-flow__note">De la diagnostic la implementare.</p>
+          <figure class="zp-lw-card" aria-labelledby="lw-a-title">
+            <div class="zp-lw-card__head">
+              <div><p class="zp-lw-card__title" id="lw-a-title">Durata fiecărei etape</p><p class="zp-lw-card__sub">Zile, înainte și după intervenție</p></div>
+              <ul class="zp-lw-legend zp-list-reset">
+                <li><i class="zp-lw-sw zp-lw-sw--before"></i>Înainte · 46 zile</li>
+                <li><i class="zp-lw-sw zp-lw-sw--after"></i>După · 29 zile</li>
+              </ul>
+            </div>
+            <div class="zp-lw-chart" role="img" aria-label="Zile pe etapă, înainte și după: screening 12 și 7, interviuri 16 și 10, feedback 8 și 4, ofertă 10 și 8.">
+              <div class="zp-lw-y" aria-hidden="true"><span>16</span><span>12</span><span>8</span><span>4</span><span>0</span></div>
+              <div class="zp-lw-plot" aria-hidden="true">
+                <div class="zp-lw-group"><b class="zp-lw-bar zp-lw-bar--before" style="--v:12"><em>12</em></b><b class="zp-lw-bar zp-lw-bar--after" style="--v:7"><em>7</em></b></div>
+                <div class="zp-lw-group"><b class="zp-lw-bar zp-lw-bar--before" style="--v:16"><em>16</em></b><b class="zp-lw-bar zp-lw-bar--after" style="--v:10"><em>10</em></b></div>
+                <div class="zp-lw-group"><b class="zp-lw-bar zp-lw-bar--before" style="--v:8"><em>8</em></b><b class="zp-lw-bar zp-lw-bar--after" style="--v:4"><em>4</em></b></div>
+                <div class="zp-lw-group"><b class="zp-lw-bar zp-lw-bar--before" style="--v:10"><em>10</em></b><b class="zp-lw-bar zp-lw-bar--after" style="--v:8"><em>8</em></b></div>
+              </div>
+              <div class="zp-lw-x" aria-hidden="true"><span>Screening</span><span>Interviuri</span><span>Feedback</span><span>Ofertă</span></div>
+            </div>
+            <figcaption class="zp-lw-card__note">Exemplu ilustrativ</figcaption>
+          </figure>
         </div>
         <ol class="zp-flow__steps zp-list-reset">
           <li class="zp-flow__step">

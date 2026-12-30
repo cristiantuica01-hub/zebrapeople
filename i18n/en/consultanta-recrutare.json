@@ -70,7 +70,6 @@
     "Modele de evaluare adaptate rolurilor pe care le recrutezi": "Evaluation templates tailored to the roles you recruit for",
     "Cum lucrăm": "How we work",
     "Analizăm modul în care recrutează echipa ta, prioritizăm schimbările necesare și implementăm soluții care rămân utile pe termen lung.": "We analyse how your team recruits, prioritise the changes needed and implement solutions that stay useful in the long term.",
-    "De la diagnostic la implementare.": "From diagnosis to implementation.",
     "Diagnosticăm procesul actual": "We diagnose the current process",
     "Analizăm etapele recrutării, instrumentele folosite și blocajele care afectează viteza și calitatea selecției.": "We analyse the recruitment stages, the tools used and the bottlenecks that affect the speed and quality of selection.",
     "Stabilim prioritățile": "We set the priorities",
@@ -112,6 +111,16 @@
     "Activitățile repetitive: pregătirea unei note structurate pentru ATS, solicitările de feedback, reminderele, comunicările administrative cu candidații și centralizarea informațiilor pentru raportare. Alegem fluxurile în funcție de volumul activității, instrumentele pe care le ai și verificările umane necesare. Deciziile de selecție rămân în responsabilitatea oamenilor.": "Repetitive tasks: preparing a structured note for the ATS, feedback requests, reminders, administrative communication with candidates and gathering information for reporting. We choose the workflows based on activity volume, the tools you have and the human checks needed. Selection decisions remain the responsibility of people.",
     "Programele noastre se adresează recrutorilor, specialiștilor și managerilor HR, precum și managerilor implicați direct în procesul de angajare. Trainingurile acoperă definirea profilului căutat, structurarea interviurilor, evaluarea candidaților, oferirea feedbackului și luarea deciziilor de selecție. Pornim de la procesul și rolurile pe care le recrutează echipa ta.": "Our programmes are designed for recruiters, HR specialists and managers, as well as managers directly involved in hiring. The training covers defining the profile, structuring interviews, assessing candidates, giving feedback and making selection decisions. We start from your team’s process and the roles it recruits for.",
     "Stabilim de la început indicatorii relevanți pentru obiectivele proiectului. Aceștia pot include timpul alocat activităților administrative, durata etapelor de recrutare, viteza de colectare a feedbackului sau vizibilitatea asupra proiectelor active. Comparăm situația inițială cu rezultatele obținute după implementare și stabilim împreună ce mai trebuie ajustat.": "We set the indicators relevant to the project’s objectives at the outset. These may include time spent on administrative tasks, the length of recruitment stages, the speed of collecting feedback or visibility over active projects. We compare the starting point with the results after implementation and agree together what still needs adjusting.",
-    "Echipa ta primește documentația și instruirea incluse în proiect, astfel încât să poată folosi independent soluțiile implementate. Precizăm de la început cine administrează fluxurile și ce suport este inclus. Dacă este nevoie de mentenanță sau de ajustări recurente, le stabilim ca parte distinctă a colaborării.": "Your team receives the documentation and training included in the project, so it can use the implemented solutions independently. We specify from the outset who manages the workflows and what support is included. If maintenance or recurring adjustments are needed, we agree them as a separate part of the collaboration."
+    "Echipa ta primește documentația și instruirea incluse în proiect, astfel încât să poată folosi independent soluțiile implementate. Precizăm de la început cine administrează fluxurile și ce suport este inclus. Dacă este nevoie de mentenanță sau de ajustări recurente, le stabilim ca parte distinctă a colaborării.": "Your team receives the documentation and training included in the project, so it can use the implemented solutions independently. We specify from the outset who manages the workflows and what support is included. If maintenance or recurring adjustments are needed, we agree them as a separate part of the collaboration.",
+    "Durata fiecărei etape": "Time spent in each stage",
+    "Zile, înainte și după intervenție": "Days, before and after our work",
+    "Înainte · 46 zile": "Before · 46 days",
+    "După · 29 zile": "After · 29 days",
+    "Zile pe etapă, înainte și după: screening 12 și 7, interviuri 16 și 10, feedback 8 și 4, ofertă 10 și 8.": "Days per stage, before and after: screening 12 and 7, interviews 16 and 10, feedback 8 and 4, offer 10 and 8.",
+    "Screening": "Screening",
+    "Interviuri": "Interviews",
+    "Feedback": "Feedback",
+    "Ofertă": "Offer",
+    "Exemplu ilustrativ": "Illustrative example"
   }
 }

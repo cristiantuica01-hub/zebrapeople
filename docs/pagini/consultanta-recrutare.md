@@ -73,7 +73,7 @@ Ajutăm recrutorii și managerii să intervieveze și să evalueze candidații m
 
 Analizăm modul în care recrutează echipa ta, prioritizăm schimbările necesare și implementăm soluții care rămân utile pe termen lung.
 
-De la diagnostic la implementare.
+Card-grafic sub frază, fără linie magenta deasupra (30 decembrie 2026, înlocuiește „De la diagnostic la implementare.”): **Durata fiecărei etape** · Zile, înainte și după intervenție · Înainte · 46 zile / După · 29 zile · Screening 12 → 7, Interviuri 16 → 10, Feedback 8 → 4, Ofertă 10 → 8 · Exemplu ilustrativ.
 
 1. **Diagnosticăm procesul actual.** Analizăm etapele recrutării, instrumentele folosite și blocajele care afectează viteza și calitatea selecției.
 2. **Stabilim prioritățile.** Identificăm intervențiile cu impact și definim obiectivele după care vom evalua rezultatele.

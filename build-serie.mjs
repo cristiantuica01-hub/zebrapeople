@@ -22,6 +22,16 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SITE = 'https://www.zebrapeople.ro';
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/serie-proces-recrutare.json'), 'utf8'));
 const articole = [...data.articole].sort((a, b) => a.nr - b.nr);
+// Resurse pentru candidați (din 30 dec 2026): articole independente, fara serie si fara resursa descarcabila.
+// Aceeasi pagina de articol, fara timeline/resursa; intra in listele de pe Acasa, resurse.html si resurse-candidati.html.
+const candFile = path.join(ROOT, 'data/articole-candidati.json');
+const cand = fs.existsSync(candFile) ? JSON.parse(fs.readFileSync(candFile, 'utf8')) : { articole: [] };
+const candidati = cand.articole.map((a) => ({ ...a, tip: 'candidati' }));
+const eCand = (a) => a.tip === 'candidati';
+const ctx = (a) => eCand(a) ? { categorie: cand.categorie, categorieUrl: cand.categorieUrl } : { categorie: data.categorie, categorieUrl: data.categorieUrl };
+// Toate articolele publicate, cel mai nou primul; la aceeasi data, articolele pentru candidati (publicate dupa serie) sunt primele
+const toateArticolele = () => [...articole, ...candidati].sort((a, b) =>
+  b.data.localeCompare(a.data) || (eCand(b) - eCand(a)) || ((b.nr || 0) - (a.nr || 0)));
 const PREVIEW = process.argv.some((x) => x === '--preview' || x.startsWith('--preview='));
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -40,6 +50,12 @@ const MIME_DOC = { '.pdf': 'application/pdf', '.docx': 'application/vnd.openxmlf
 // Titlul pe doua randuri (Cristian, 30 dec 2026): „Un proces de recrutare mai bun, partea N.” / „<subiect>”; fiecare rand e un bloc (CSS .zp-title2)
 // Titlul pe doua randuri, „Partea N” primul (storyline; decis 30 dec 2026): „Partea 1. Un proces de recrutare mai bun.” / „Definirea rolului” (cu punct, ca sa se vada unde se termina randul 1)
 const titlu2 = (a) => `<span class="zp-title2__serie">Partea ${a.nr}. ${esc(data.serie)}.</span> <span class="zp-title2__parte">${esc(a.subiect)}</span>`;
+
+// Titlul pe doua randuri pentru orice articol: seria („Partea N. …” / subiect) sau articolul pentru candidati (titluRand1 / titluRand2).
+// Fara titluRand2, articolul pentru candidati are un singur titlu (si pe Acasa nu are eticheta gri), ca „10 lucruri…” (30 dec 2026)
+const titluHtml = (a) => eCand(a)
+  ? (a.titluRand2 ? `<span class="zp-title2__serie">${esc(a.titluRand1)}</span> <span class="zp-title2__parte">${esc(a.titluRand2)}</span>` : esc(a.titluRand1 || a.titlu))
+  : titlu2(a);
 
 function seriesSteps(curent) {
   const items = [];
@@ -128,6 +144,18 @@ const ctaBloc = (cta) => `
     </section>
 `;
 
+// NEFOLOSIT din 30 dec 2026: Cristian a cerut ca si candidatii sa aiba caseta neagra centrata (ctaBloc), doar cu alt mesaj.
+// Pastrat pentru varianta deschisa, cu chenar. Butonul trimite CV-ul prin mailto.
+const ctaDiscret = (cta) => !cta ? '' : `
+    <section class="zp-container zp-art__cta" aria-labelledby="cta-titlu">
+      <div class="zp-art__cta-card">
+        <h2 class="zp-art__cta-title" id="cta-titlu">${esc(cta.titlu)}</h2>
+        <p class="zp-art__cta-text">${esc(cta.descriere)}</p>
+        <a class="zp-btn zp-art__cta-btn" href="${esc(cta.url)}">${esc(cta.buton)} <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+`;
+
 function finalSerie(art) {
   const sc = art.serieCompleta, cta = art.cta;
   const rand = (a) => {
@@ -189,7 +217,28 @@ function related(art) {
     </nav>`;
 }
 
+// Finalul unui articol pentru candidati: celelalte articole pentru candidati (maximum 3, cele mai noi), apoi linkul spre toate
+function relatedCandidati(art) {
+  const altele = candidati.filter((a) => a.url !== art.url).sort((a, b) => b.data.localeCompare(a.data)).slice(0, 3);
+  const lista = altele.length ? `
+      <h2 class="zp-art__related-title" id="similare-titlu">${esc(cand.categorie)}</h2>
+      <ul class="zp-rl__cards zp-rl__cards--3">${altele.map((a) => `
+          <li><a class="zp-rcard" href="${a.url}">
+            <div class="zp-rcard__media"><img class="zp-rcard__img" src="${a.imagine}" alt="" width="${a.imagineLatime}" height="${a.imagineInaltime}"${poz(a)} loading="lazy" decoding="async"></div>
+            <div class="zp-rcard__body">
+              <h3 class="zp-rcard__title zp-title2">${titluHtml(a)}</h3>
+              <p class="zp-rcard__text">${esc(a.descriere)}</p>
+            </div>
+          </a></li>`).join('')}
+      </ul>` : '';
+  return `
+    <nav class="zp-container zp-art__related"${altele.length ? ' aria-labelledby="similare-titlu"' : ' aria-label="Resurse"'}>${lista}
+      <a class="zp-link-arrow zp-art__back" href="${cand.categorieUrl}">Toate resursele pentru candidați <span class="zp-link-arrow__icon" aria-hidden="true">→</span></a>
+    </nav>`;
+}
+
 function page(art) {
+  const c = ctx(art), serie = !eCand(art);
   const url = abs(art.url);
   const continut = fs.readFileSync(path.join(ROOT, art.continut), 'utf8').trim().replace(/\n/g, '\n        ');
   const r = art.resursa;
@@ -209,16 +258,15 @@ function page(art) {
       mainEntityOfPage: url,
       author: { '@type': 'Person', name: a.nume, jobTitle: a.rol, url: abs(a.url) },
       publisher: { '@id': `${SITE}/#organization`, '@type': 'EmploymentAgency', name: 'Zebra People', url: `${SITE}/` },
-      isPartOf: { '@type': 'CreativeWorkSeries', name: data.serie },
-      position: art.nr,
-      associatedMedia: { '@type': 'DigitalDocument', name: r.titlu, encodingFormat: MIME_DOC[path.extname(r.fisier)] || 'application/octet-stream', url: abs(r.fisier) },
+      ...(serie ? { isPartOf: { '@type': 'CreativeWorkSeries', name: data.serie }, position: art.nr } : {}),
+      ...(r ? { associatedMedia: { '@type': 'DigitalDocument', name: r.titlu, encodingFormat: MIME_DOC[path.extname(r.fisier)] || 'application/octet-stream', url: abs(r.fisier) } } : {}),
     },
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Acasă', item: `${SITE}/` },
-        { '@type': 'ListItem', position: 2, name: data.categorie, item: abs(data.categorieUrl) },
+        { '@type': 'ListItem', position: 2, name: c.categorie, item: abs(c.categorieUrl) },
         { '@type': 'ListItem', position: 3, name: art.titlu, item: url },
       ],
     },
@@ -245,7 +293,7 @@ function page(art) {
   <meta property="og:locale" content="ro_RO">
   <meta property="article:published_time" content="${art.data}">
   <meta property="article:author" content="${esc(a.nume)}">
-  <meta property="article:section" content="${esc(data.categorie)}">
+  <meta property="article:section" content="${esc(c.categorie)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(art.titlu)}">
   <meta name="twitter:description" content="${esc(art.metaDescription)}">
@@ -264,16 +312,16 @@ ${JSON.stringify(ld, null, 2)}
 <!-- /zp:nav -->
 
 <main id="continut">
-  <!-- Generat de build-serie.mjs din data/serie-proces-recrutare.json. Nu edita aici: modificarile se pierd la urmatoarea rulare. -->
+  <!-- Generat de build-serie.mjs din ${serie ? 'data/serie-proces-recrutare.json' : 'data/articole-candidati.json'}. Nu edita aici: modificarile se pierd la urmatoarea rulare. -->
   <article class="zp-art">
     <header class="zp-container zp-art__head">
       <nav class="zp-art__crumbs" aria-label="Breadcrumb">
         <ol>
-          <li><a href="${data.categorieUrl}">${esc(data.categorie)}</a></li>
-          <li><span aria-current="page">${esc(data.serie)}</span></li>
+          <li><a href="${c.categorieUrl}">${esc(c.categorie)}</a></li>${serie ? `
+          <li><span aria-current="page">${esc(data.serie)}</span></li>` : ''}
         </ol>
       </nav>
-      <h1 class="zp-art__title zp-title2">${titlu2(art)}</h1>
+      <h1 class="zp-art__title zp-title2${serie ? '' : ' zp-art__title--lung'}">${titluHtml(art)}</h1>
 ${LAYOUT_TEST ? '' : `      <div class="zp-art__series">
         <span class="zp-art__series-label">Partea ${art.nr} din ${data.total}</span>
         <ol class="zp-art__steps" aria-label="Articolele seriei, ${art.nr} din ${data.total}">
@@ -296,13 +344,13 @@ ${LAYOUT_TEST ? `      <div class="zp-art__meta">
     <figure class="zp-container zp-art__hero">
       <img src="${art.imagine}" alt="${esc(art.imagineAlt)}" width="${art.imagineLatime}" height="${art.imagineInaltime}"${poz(art)} fetchpriority="high" decoding="async">
     </figure>
-${LAYOUT_TEST ? timeline(art) : ''}
+${LAYOUT_TEST && serie ? timeline(art) : ''}
     <div class="zp-container zp-art__body">
       <div class="zp-art__prose">
         ${LAYOUT_TEST && art.primulTitlu ? `<h2 id="inceput">${esc(art.primulTitlu)}</h2>\n        ` : ''}${continut}
       </div>
     </div>
-
+${r ? `
     <section class="zp-container zp-art__res" id="resursa" aria-labelledby="resursa-titlu">
       <div class="zp-art__res-card">
         <a class="zp-art__res-preview" href="${r.fisier}" download="${esc(r.numeDescarcare)}" tabindex="-1" aria-hidden="true">
@@ -320,11 +368,11 @@ ${LAYOUT_TEST ? timeline(art) : ''}
         </div>
       </div>
     </section>
-${art.incheiere ? `
+` : ''}${art.incheiere ? `
     <div class="zp-container zp-art__body zp-art__outro">
       <div class="zp-art__prose"><p>${incheiere(art)}</p></div>
     </div>
-` : ''}${LAYOUT_TEST ? ctaBloc(data.ctaArticol) : (art.serieCompleta ? finalSerie(art) : '')}${related(art)}
+` : ''}${LAYOUT_TEST ? ctaBloc(serie ? data.ctaArticol : cand.cta) : (art.serieCompleta ? finalSerie(art) : '')}${serie ? related(art) : relatedCandidati(art)}
   </article>
 </main>
 
@@ -341,14 +389,15 @@ ${art.incheiere ? `
 
 // Lista de pe resurse-angajatori.html, intre <!-- zp:serie-lista --> si <!-- /zp:serie-lista -->: cel mai nou articol e principal,
 // celelalte sunt carduri cu miniatura, cate 3 pe rand (decis 30 dec 2026). Doar articole publicate.
-function hubList() {
-  const ord = [...articole].sort((a, b) => b.data.localeCompare(a.data) || b.nr - a.nr);
+function hubList(lista = articole) {
+  const ord = lista === articole ? [...articole].sort((a, b) => b.data.localeCompare(a.data) || b.nr - a.nr) : lista;
+  if (!ord.length) return '';
   const [f, ...rest] = ord;
   const feature = `
       <a class="zp-rl__feature" href="${f.url}">
         <img class="zp-rl__img" src="${f.imagine}" alt="${esc(f.imagineAlt)}" width="${f.imagineLatime}" height="${f.imagineInaltime}"${poz(f)} decoding="async">
         <div class="zp-rl__body">
-          <h2 class="zp-rl__title zp-title2">${titlu2(f)}</h2>
+          <h2 class="zp-rl__title zp-title2">${titluHtml(f)}</h2>
           <p class="zp-rl__text">${esc(f.descriere)}</p>
           <span class="zp-btn zp-rl__btn">Citește articolul <span aria-hidden="true">→</span></span>
         </div>
@@ -358,7 +407,7 @@ function hubList() {
         <li><a class="zp-rcard" href="${a.url}">
           <div class="zp-rcard__media"><img class="zp-rcard__img" src="${a.imagine}" alt="" width="${a.imagineLatime}" height="${a.imagineInaltime}"${poz(a)} loading="lazy" decoding="async"></div>
           <div class="zp-rcard__body">
-            <h2 class="zp-rcard__title zp-title2">${titlu2(a)}</h2>
+            <h2 class="zp-rcard__title zp-title2">${titluHtml(a)}</h2>
             <p class="zp-rcard__text">${esc(a.descriere)}</p>
           </div>
         </a></li>`).join('')}
@@ -366,16 +415,31 @@ function hubList() {
   return feature + cards;
 }
 
+// Pagina comuna resurse.html (Cristian, 30 dec 2026): sus, principal, doar ultimul articol scris; dedesubt cele doua audiente
+// alternate (incepand cu cealalta audienta decat cea de sus), fiecare cel mai nou primul, ca o serie lunga dintr-o audienta
+// sa nu le ascunda pe ale celeilalte. Cand una se termina, restul celeilalte vine la coada.
+function mixAudiente(lista) {
+  if (!lista.length) return lista;
+  const [f, ...rest] = lista;
+  const a = rest.filter((x) => eCand(x) !== eCand(f)), b = rest.filter((x) => eCand(x) === eCand(f));
+  const out = [f];
+  for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) out.push(a[i]); if (b[i]) out.push(b[i]); }
+  return out;
+}
+
 // Lista de pe Acasa (index.html, sectiunea #resurse), intre <!-- zp:resurse-acasa --> si <!-- /zp:resurse-acasa -->:
 // ultimele 3 articole publicate, cu poza si titlul pe doua randuri (modelul „Latest Blog”, 28 dec 2026).
 // Din 30 dec 2026 (a treia cerere a lui Cristian): subiectul e titlul (mare), iar dedesubt, mic, eticheta „<serie>, partea N”.
+// Articolele pentru candidati: titlul = primul rand al titlului, eticheta gri = „etichetaAcasa” (doar pe Acasa) sau al doilea rand.
+// Din 30 dec 2026 (Cristian): mereu 2 articole pentru angajatori (cele mai noi) + 1 pentru candidati (cel mai nou), in aceasta ordine.
 function homeList() {
-  const ord = [...articole].sort((a, b) => b.data.localeCompare(a.data) || b.nr - a.nr).slice(0, 3);
+  const toate = toateArticolele();
+  const ord = [...toate.filter((a) => !eCand(a)).slice(0, 2), ...toate.filter(eCand).slice(0, 1)];
   return ord.map((a) => `
         <a class="zp-res-post" href="${a.url}">
           <img class="zp-res-post__img" src="${a.imagine}" alt="" width="${a.imagineLatime}" height="${a.imagineInaltime}"${poz(a)} loading="lazy" decoding="async">
-          <h3 class="zp-res-post__title">${esc(a.subiect)}</h3>
-          <p class="zp-res-post__serie">${esc(data.serie)}, partea ${a.nr}</p>
+          <h3 class="zp-res-post__title">${esc(eCand(a) ? (a.titluRand1 || a.titlu) : a.subiect)}</h3>${eCand(a) && !(a.etichetaAcasa || a.titluRand2) ? '' : `
+          <p class="zp-res-post__serie">${eCand(a) ? esc(a.etichetaAcasa || a.titluRand2) : `${esc(data.serie)}, partea ${a.nr}`}</p>`}
         </a>`).join('');
 }
 
@@ -394,14 +458,15 @@ if (PREVIEW) {
   fs.writeFileSync(path.join(ROOT, 'test-serie-articol.html'), page(articole.find((a) => a.nr === nrTest) || articole[0]));
   console.log('scris: test-serie-articol.html (previzualizare, noindex)');
 } else {
-  for (const art of articole) {
+  for (const art of [...articole, ...candidati]) {
     const out = path.join(ROOT, art.url.replace(/^\//, ''), 'index.html');
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, page(art));
     console.log(`scris: ${path.relative(ROOT, out)}`);
   }
   writeBetween('resurse-angajatori.html', 'serie-lista', hubList());
+  writeBetween('resurse-candidati.html', 'candidati-lista', hubList(toateArticolele().filter(eCand)));
   writeBetween('index.html', 'resurse-acasa', homeList());
-  // Pagina comuna (resurse.html): toate articolele publicate, cel mai nou primul, aceeasi lista ca pe resurse-angajatori.html
-  writeBetween('resurse.html', 'resurse-toate', hubList());
+  // Pagina comuna (resurse.html): toate articolele publicate; ultimul scris sus, restul cu audientele alternate (mixAudiente)
+  writeBetween('resurse.html', 'resurse-toate', hubList(mixAudiente(toateArticolele())));
 }

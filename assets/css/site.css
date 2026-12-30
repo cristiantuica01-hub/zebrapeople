@@ -2575,7 +2575,7 @@ a.zp-res-post:focus-visible { outline: var(--focus-ring); outline-offset: 4px; }
 /* Cum te putem ajuta (B1, 30 dec 2026): antet alb pe toata latimea, „Ce facem” alb, livrabilele pe gri; fara magenta */
 .zp-co-offers { display: grid; gap: var(--space-5); }
 .zp-co-offer { overflow: hidden; border: var(--hairline) solid var(--color-border-neutral); border-radius: var(--radius-lg); background: var(--color-surface); }
-.zp-co-offer__head { display: flex; gap: var(--space-4); align-items: flex-start; padding: var(--space-6) var(--space-5); border-bottom: var(--hairline) solid var(--color-border-neutral); }
+.zp-co-offer__head { display: flex; gap: var(--space-4); align-items: flex-start; padding: var(--space-6) var(--space-5); border-bottom: 1px solid var(--color-accent); } /* linie magenta subtire sub antet, aprobata 30 dec 2026 */
 .zp-co-offer__num { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--color-text); color: #fff; font: var(--fw-bold) 1.0625rem/1 var(--font-display); }
 .zp-co-offer__title { font-size: var(--fs-h3); font-weight: var(--fw-bold); line-height: 1.25; letter-spacing: var(--tracking-snug); }
 .zp-co-offer__lead { margin-top: var(--space-3); font-size: 1.125rem; line-height: 1.6; color: var(--color-text-body); }
@@ -4174,6 +4174,27 @@ html body .job-list-ul li .bullet::before {
 .zp-art__opening + * { margin-top: 1.4em; }
 .zp-art__quote p { font-family: var(--font-display); font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem); font-weight: var(--fw-semibold); line-height: 1.45; color: var(--color-text); text-wrap: pretty; }
 .zp-art__prose > .zp-art__quote, .zp-art__quote + * { margin-top: 1.4em; }
+/* Sirul de cautare din articole (ex. cautare booleana pe LinkedIn): bloc gri, monospace, cu rupere de rand, fara umbre */
+.zp-art__code { padding: var(--space-4) var(--space-5); border-radius: var(--radius-md); background: var(--color-surface-tint); white-space: pre-wrap; overflow-wrap: anywhere; }
+.zp-art__code code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.875rem; line-height: 1.6; color: var(--color-text); }
+.zp-art__prose > .zp-art__code, .zp-art__code + * { margin-top: 1.2em; }
+/* Lista numerotata in articole: aceeasi indentare ca lista cu buline, numerele magenta */
+.zp-art__prose ol { padding-left: 1.4em; }
+.zp-art__prose ol li::marker { font-weight: var(--fw-semibold); }
+/* Promptul pentru ChatGPT (30 dec 2026, cerut de Cristian): chenar gri deschis + butonul „Copiază promptul”; fara umbre */
+.zp-art__prompt { padding: var(--space-5); border-radius: var(--radius-lg); background: var(--color-surface-tint); }
+.zp-art__prompt-text { font-size: 1rem; line-height: 1.6; color: var(--color-text); }
+.zp-art__prompt-btn {
+  margin-top: var(--space-4); min-height: 44px; padding: var(--space-2) var(--space-4); font-size: var(--fs-sm);
+  background: var(--color-text); color: var(--color-on-dark); cursor: pointer;
+  transition: transform var(--duration-base) var(--ease-spring), opacity var(--duration-base) var(--ease-spring);
+}
+.zp-art__prompt-btn:hover { background: #000; transform: translateY(-1px); }
+.zp-art__prompt-btn:active { transform: translateY(0); opacity: 0.85; }
+.zp-art__prompt-btn:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.zp-art__prompt-btn.is-copied { background: var(--color-accent-press); }
+.zp-art__prose > .zp-art__prompt, .zp-art__prompt + * { margin-top: 1.4em; }
+@media (min-width: 768px) { .zp-art__prompt { padding: var(--space-6); } }
 
 /* Blocul de descarcare: previzualizarea paginii 1 + denumire, format, pagini si butonul */
 .zp-art__outro { margin-top: var(--space-6); }
@@ -4312,6 +4333,8 @@ a.zp-stl__step:focus-visible { outline: var(--focus-ring); outline-offset: 4px; 
 }
 /* Primul rand al titlului articolului ramane pe un rand de la 1024px (incape la marimea curenta a fontului) */
 @media (min-width: 1024px) { .zp-art__title .zp-title2__serie { white-space: nowrap; } }
+/* Articolele pentru candidati au titluri lungi (30 dec 2026): primul rand se poate rupe, nu iese din pagina */
+.zp-art__title.zp-art__title--lung .zp-title2__serie { white-space: normal; }
 @media (min-width: 720px) {
   .zp-art__head { padding-top: var(--space-9); }
   .zp-art__hero img { aspect-ratio: 2 / 1; }
@@ -4376,4 +4399,41 @@ a.zp-rcard:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
 @media (min-width: 900px) {
   .zp-aud { grid-template-columns: 1fr 1fr; gap: var(--space-5); }
   .zp-aud__body { padding: var(--space-7); }
+}
+
+/* ==========================================================================
+   Consultanță, „Cum lucrăm”, card-grafic (varianta A, aprobata 30 dec 2026; model: screenshot Horilla HR).
+   In stanga, sub fraza, durata pe etape inainte/dupa; pasii raman in dreapta. Prefix zp-lw-.
+   ========================================================================== */
+.zp-lw .zp-flow__intro { margin-top: 0; }
+@media (min-width: 1024px) { .zp-lw { align-items: center; } }
+.zp-lw-card { position: relative; margin: var(--space-6) 0 0; padding: 1.25rem 1.25rem 1rem; border: 1px solid var(--color-border-neutral); border-radius: 16px; background: var(--color-surface); overflow: hidden; }
+.zp-lw-card__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem 1rem; }
+.zp-lw-card__title { font-family: var(--font-display); font-size: 1.0625rem; font-weight: var(--fw-bold); color: var(--color-text); }
+.zp-lw-card__sub { margin-top: 0.125rem; font-size: 0.875rem; color: var(--color-text-muted); }
+.zp-lw-card__note { margin-top: 0.875rem; font-size: 0.75rem; color: var(--color-text-muted); }
+.zp-lw-legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.8125rem; font-weight: 500; color: var(--color-text); }
+.zp-lw-legend li { display: flex; align-items: center; gap: 0.4375rem; white-space: nowrap; }
+.zp-lw-sw { width: 10px; height: 10px; border-radius: 3px; }
+.zp-lw-sw--before, .zp-lw-bar--before { background: #D6D2CC; }
+.zp-lw-sw--after, .zp-lw-bar--after { background: var(--color-accent); }
+.zp-lw-chart { --h: 13rem; display: grid; grid-template-columns: auto 1fr; column-gap: 0.75rem; margin-top: 1.5rem; }
+.zp-lw-y { display: flex; flex-direction: column; justify-content: space-between; height: var(--h); margin-block: -0.5em; font-size: 0.75rem; line-height: 1; color: var(--color-text-muted); text-align: right; }
+.zp-lw-plot { display: grid; grid-template-columns: repeat(4, 1fr); height: var(--h); background: repeating-linear-gradient(to top, #E8E6E3 0 1px, transparent 1px calc(var(--h) / 4)); border-bottom: 1px solid #D6D2CC; }
+.zp-lw-group { display: flex; align-items: flex-end; justify-content: center; gap: 4px; }
+.zp-lw-bar { position: relative; display: block; width: min(1.75rem, 32%); height: calc(var(--v) / 16 * 100%); border-radius: 6px 6px 0 0; transform-origin: bottom; }
+.zp-lw-bar em { position: absolute; left: 50%; bottom: calc(100% + 4px); translate: -50% 0; font-style: normal; font-size: 0.75rem; font-weight: 600; line-height: 1; color: var(--color-text-muted); }
+.zp-lw-bar--after em { color: var(--color-accent-press); }
+.zp-lw-x { grid-column: 2; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 0.625rem; font-size: 0.8125rem; font-weight: 500; color: var(--color-text); text-align: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .zp-lw-anim .zp-lw-bar { transform: scaleY(0); transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+  .zp-lw-anim.is-in .zp-lw-bar { transform: none; }
+  .zp-lw-anim .zp-lw-group:nth-child(2) .zp-lw-bar { transition-delay: 0.08s; }
+  .zp-lw-anim .zp-lw-group:nth-child(3) .zp-lw-bar { transition-delay: 0.16s; }
+  .zp-lw-anim .zp-lw-group:nth-child(4) .zp-lw-bar { transition-delay: 0.24s; }
+}
+@media (max-width: 479px) {
+  .zp-lw-card { padding: 1rem 0.875rem 0.875rem; }
+  .zp-lw-chart { --h: 10.5rem; }
+  .zp-lw-x { font-size: 0.75rem; }
 }

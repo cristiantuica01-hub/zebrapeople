@@ -165,35 +165,50 @@
     </div>
   </section>
 
-  <!-- Articole (28 dec 2026), dupa modelul dat de Cristian: articolul principal sus (poza stanga, text dreapta, buton negru),
-       dedesubt 3 carduri cu eticheta, titlu si rezumat. Layout gata de populat: textele, pozele si href-urile („#”, provizoriu)
-       se inlocuiesc cu articolele publicate; data se adauga langa eticheta. Fara umbre (design system). -->
+  <!-- Articole: cel mai nou e principal, celelalte carduri cate 3 pe rand (ca pe resurse-angajatori.html).
+       Lista o scrie build-serie.mjs din data/articole-candidati.json, intre marcajele zp:candidati-lista. -->
   <section class="zp-section zp-rl" aria-label="Articole">
     <div class="zp-container">
-      <a class="zp-rl__feature" href="#">
-        <img class="zp-rl__img" src="/brand_assets/resurse-candidati.jpg" alt="Birou cu un laptop, un carnet și cărți cu etichetele CV, Interviu, Ofertă și Onboarding" width="1200" height="675" decoding="async" style="object-position: 70% 50%">
+      <!-- zp:candidati-lista -->
+      <a class="zp-rl__feature" href="/resurse/candidati/intrebari-pentru-angajator-la-interviu/">
+        <img class="zp-rl__img" src="/brand_assets/candidati-intrebari-pentru-angajator.jpg" alt="Semn de întrebare albastru pe un fundal roz" width="1600" height="1067" decoding="async">
         <div class="zp-rl__body">
-          <span class="zp-rl__tag">Pachet</span>
-          <h2 class="zp-rl__title">Pregătit pentru următorul job</h2>
-          <p class="zp-rl__text">Un pachet practic cu model de CV, ghid de aplicare, materiale pentru interviu și un tabel pentru urmărirea aplicărilor.</p>
+          <h2 class="zp-rl__title zp-title2">Ce întrebări să adresezi la un interviu de angajare?</h2>
+          <p class="zp-rl__text">Ce merită să afli despre viitorul manager, obiectivele poziției și compania în care urmează să lucrezi, înainte de a accepta o ofertă de angajare.</p>
           <span class="zp-btn zp-rl__btn">Citește articolul <span aria-hidden="true">→</span></span>
         </div>
       </a>
-      <div class="zp-rl__grid">
-        <a class="zp-rl__card" href="#">
-          <span class="zp-rl__tag">Model editabil</span>
-          <h2 class="zp-rl__title">Model de CV în Word</h2>
-          <p class="zp-rl__text">Disponibil separat și ca parte din pachet.</p>
-        </a>
-        <a class="zp-rl__card" href="#">
-          <span class="zp-rl__tag">Articol</span>
-          <h2 class="zp-rl__title">5 lucruri de eliminat din CV</h2>
-        </a>
-        <a class="zp-rl__card" href="#">
-          <span class="zp-rl__tag">Articol</span>
-          <h2 class="zp-rl__title">Cât de lung ar trebui să fie CV&#8209;ul tău?</h2>
-        </a>
-      </div>
+      <ul class="zp-rl__cards zp-rl__cards--3">
+        <li><a class="zp-rcard" href="/resurse/candidati/pregatirea-interviului-de-angajare/">
+          <div class="zp-rcard__media"><img class="zp-rcard__img" src="/brand_assets/candidati-pregatirea-interviului.jpg" alt="" width="1600" height="1067" loading="lazy" decoding="async"></div>
+          <div class="zp-rcard__body">
+            <h2 class="zp-rcard__title zp-title2"><span class="zp-title2__serie">Interviul de angajare.</span> <span class="zp-title2__parte">Ce urmăresc recrutorii?</span></h2>
+            <p class="zp-rcard__text">Ce urmăresc recrutorii atunci când îți adresează întrebări, cum îți pregătești exemplele profesionale și cum poți folosi ChatGPT pentru a simula un interviu.</p>
+          </div>
+        </a></li>
+        <li><a class="zp-rcard" href="/resurse/candidati/schimbari-frecvente-de-job/">
+          <div class="zp-rcard__media"><img class="zp-rcard__img" src="/brand_assets/candidati-schimbari-frecvente-de-job.jpg" alt="" width="1600" height="1067" loading="lazy" decoding="async"></div>
+          <div class="zp-rcard__body">
+            <h2 class="zp-rcard__title zp-title2">Ai schimbat mai multe joburi într-un timp scurt?</h2>
+            <p class="zp-rcard__text">Ce semne de întrebare ridică schimbările frecvente de job, cum îți explici parcursul profesional și ce poți face pentru a alege mai bine următoarea oportunitate.</p>
+          </div>
+        </a></li>
+        <li><a class="zp-rcard" href="/resurse/candidati/optimizare-cv-profil-linkedin/">
+          <div class="zp-rcard__media"><img class="zp-rcard__img" src="/brand_assets/resurse-cv-linkedin.jpg" alt="" width="1600" height="1067" loading="lazy" decoding="async"></div>
+          <div class="zp-rcard__body">
+            <h2 class="zp-rcard__title zp-title2">10 îmbunătățiri pe care le poți aduce chiar astăzi profilului tău de LinkedIn</h2>
+            <p class="zp-rcard__text">Cum te caută recrutorii, ce informații urmăresc în profilul tău și ce poți schimba chiar astăzi pentru a fi mai vizibil și mai relevant pentru oportunitățile pe care ți le dorești.</p>
+          </div>
+        </a></li>
+        <li><a class="zp-rcard" href="/resurse/candidati/de-ce-nu-primesti-raspuns-la-aplicari/">
+          <div class="zp-rcard__media"><img class="zp-rcard__img" src="/brand_assets/candidati-de-ce-nu-primesti-raspuns.jpg" alt="" width="1440" height="960" loading="lazy" decoding="async"></div>
+          <div class="zp-rcard__body">
+            <h2 class="zp-rcard__title zp-title2">Ai aplicat la zeci de joburi și nu primești răspuns?</h2>
+            <p class="zp-rcard__text">Ce se întâmplă cu CV-ul tău după aplicare, cum selectează recrutorii candidații și cum poți identifica ce te împiedică să ajungi la interviu.</p>
+          </div>
+        </a></li>
+      </ul>
+      <!-- /zp:candidati-lista -->
     </div>
   </section>
 

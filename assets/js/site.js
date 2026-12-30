@@ -287,6 +287,18 @@
     }, { threshold: 0.4 }).observe(scene);
   });
 
+  /* Cardul-grafic din „Cum lucrăm” (Consultanță): barele cresc o data, cand cardul ajunge pe ecran (doar transform, in CSS).
+     Fara IntersectionObserver barele raman pe loc. */
+  document.querySelectorAll('.zp-lw-card').forEach(function (card) {
+    if (!('IntersectionObserver' in window)) return;
+    card.classList.add('zp-lw-anim');
+    new IntersectionObserver(function (entries, io) {
+      if (!entries[0].isIntersecting) return;
+      card.classList.add('is-in');
+      io.disconnect();
+    }, { threshold: 0.35 }).observe(card);
+  });
+
   /* Banda cu testimoniale (Despre): se misca de la dreapta la stanga, ~40px/s, doar prin transform. Cand primul card iese
      complet din ecran, e mutat la capat, deci banda nu se termina si nu are copii duplicate. Se opreste cu mouse-ul pe ea,
      cu focus in ea, cat timp un testimonial e deschis in prim-plan si cand nu e pe ecran. Click pe un card (sau pe
@@ -836,4 +848,35 @@
     nxt.classList.remove('is-out'); void nxt.offsetWidth; nxt.classList.add('is-in');
     setTimeout(function () { cur.classList.remove('is-out'); }, 700);
   }, 2400);
+})();
+
+/* Articole (30 dec 2026): butonul „Copiază promptul” copiaza textul elementului indicat de data-zp-copy.
+   Eticheta se schimba 2 s in data-zp-copied; mesajul e anuntat si cititoarelor de ecran (role=status). */
+(function () {
+  var btns = document.querySelectorAll('[data-zp-copy]'); if (!btns.length) return;
+  btns.forEach(function (btn) {
+    var label = btn.textContent, timer;
+    var status = document.createElement('span');
+    status.className = 'zp-visually-hidden'; status.setAttribute('role', 'status');
+    btn.after(status);
+    function done(ok) {
+      var msg = ok ? (btn.getAttribute('data-zp-copied') || 'Copiat') : 'Selectează textul și copiază-l manual';
+      btn.textContent = msg; status.textContent = msg; btn.classList.toggle('is-copied', ok);
+      clearTimeout(timer);
+      timer = setTimeout(function () { btn.textContent = label; status.textContent = ''; btn.classList.remove('is-copied'); }, 2000);
+    }
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.getAttribute('data-zp-copy')); if (!el) return;
+      var text = el.innerText.trim();
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallback(text)); });
+      } else done(fallback(text));
+    });
+  });
+  function fallback(text) {
+    var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove(); return ok;
+  }
 })();

@@ -1,0 +1,89 @@
+{
+  "_info": "Articolele din Resurse pentru candidați (primul publicat 30 dec 2026). Un articol nou = o intrare in „articole” + fisierul cu textul in data/articole-candidati/. Apoi: node build-serie.mjs && node build-chrome.mjs. Titlul se afiseaza pe doua randuri (titluRand1 / titluRand2), sau doar titluRand1; „etichetaAcasa” = randul mic gri de pe Acasa (altfel titluRand2); „titlu” e varianta completa pentru og/schema. Autorul e cel din data/serie-proces-recrutare.json. CTA-ul de la final („cta”, discret, cerut de Cristian 30 dec 2026) e propriu candidatilor: trimiterea CV-ului prin mailto (fara formular: serviciile gratuite nu accepta fisiere).",
+  "categorie": "Resurse pentru candidați",
+  "categorieUrl": "/resurse-candidati.html",
+  "cta": {
+    "titlu": "Ești deschis către noi oportunități profesionale?",
+    "descriere": "Trimite-ne CV-ul tău, iar atunci când gestionăm un proiect de recrutare relevant pentru experiența și obiectivele tale profesionale, te putem contacta pentru o discuție.",
+    "buton": "Trimite CV-ul",
+    "url": "mailto:office@zebramarket.ro?subject=CV%20pentru%20proiecte%20de%20recrutare%20viitoare&body=Bun%C4%83%20ziua%2C%0A%0AV%C4%83%20trimit%20CV-ul%20meu%20pentru%20proiectele%20de%20recrutare%20viitoare.%0A%0A---%20ATA%C8%98EAZ%C4%82%20CV-UL%20%C3%8ENAINTE%20DE%20A%20TRIMITE%20---%0A%0ANume%3A%0ATelefon%3A%0A%0AMul%C8%9Bumesc%2C%0A"
+  },
+  "articole": [
+    {
+      "url": "/resurse/candidati/intrebari-pentru-angajator-la-interviu/",
+      "titlu": "Ce întrebări să adresezi la un interviu de angajare?",
+      "titluRand1": "Ce întrebări să adresezi la un interviu de angajare?",
+      "etichetaAcasa": "Ce nu îți spune anunțul de angajare",
+      "descriere": "Ce merită să afli despre viitorul manager, obiectivele poziției și compania în care urmează să lucrezi, înainte de a accepta o ofertă de angajare.",
+      "metaTitle": "Ce întrebări să pui la un interviu de angajare | Zebra People",
+      "metaDescription": "Descoperă 7 întrebări pe care să le adresezi angajatorului la interviu pentru a înțelege rolul, obiectivele, echipa și stilul de management.",
+      "data": "2026-12-30",
+      "imagine": "/brand_assets/candidati-intrebari-pentru-angajator.jpg",
+      "imagineAlt": "Semn de întrebare albastru pe un fundal roz",
+      "imagineLatime": 1600,
+      "imagineInaltime": 1067,
+      "continut": "data/articole-candidati/intrebari-pentru-angajator-la-interviu.html"
+    },
+    {
+      "url": "/resurse/candidati/pregatirea-interviului-de-angajare/",
+      "titlu": "Interviul de angajare. Ce urmăresc recrutorii?",
+      "titluRand1": "Interviul de angajare.",
+      "titluRand2": "Ce urmăresc recrutorii?",
+      "etichetaAcasa": "Ce urmărește angajatorul?",
+      "descriere": "Ce urmăresc recrutorii atunci când îți adresează întrebări, cum îți pregătești exemplele profesionale și cum poți folosi ChatGPT pentru a simula un interviu.",
+      "metaTitle": "Cum te pregătești pentru un interviu de angajare | Zebra People",
+      "metaDescription": "Află cum să te pregătești pentru interviu, ce urmăresc recrutorii, cum să răspunzi la întrebările dificile și cum să exersezi cu ChatGPT.",
+      "data": "2026-12-30",
+      "imagine": "/brand_assets/candidati-pregatirea-interviului.jpg",
+      "imagineAlt": "Candidat și intervievator își strâng mâna peste un birou, la un interviu de angajare",
+      "imagineLatime": 1600,
+      "imagineInaltime": 1067,
+      "continut": "data/articole-candidati/pregatirea-interviului-de-angajare.html"
+    },
+    {
+      "url": "/resurse/candidati/schimbari-frecvente-de-job/",
+      "titlu": "Ai schimbat mai multe joburi într-un timp scurt?",
+      "titluRand1": "Ai schimbat mai multe joburi într-un timp scurt?",
+      "etichetaAcasa": "Cum privește un recrutor CV-ul tău",
+      "descriere": "Ce semne de întrebare ridică schimbările frecvente de job, cum îți explici parcursul profesional și ce poți face pentru a alege mai bine următoarea oportunitate.",
+      "metaTitle": "Ai schimbat des joburile? Cum explici job hopping-ul | Zebra People",
+      "metaDescription": "Află cum privesc recrutorii schimbările frecvente de job, cum le explici în CV și la interviu și ce să verifici înainte de următoarea angajare.",
+      "data": "2026-12-30",
+      "imagine": "/brand_assets/candidati-schimbari-frecvente-de-job.jpg",
+      "imagineAlt": "Silueta unui indicator cu săgeți în direcții diferite, pe cerul de la apus",
+      "imagineLatime": 1600,
+      "imagineInaltime": 1067,
+      "continut": "data/articole-candidati/schimbari-frecvente-de-job.html"
+    },
+    {
+      "url": "/resurse/candidati/optimizare-cv-profil-linkedin/",
+      "titlu": "10 îmbunătățiri pe care le poți aduce chiar astăzi profilului tău de LinkedIn",
+      "titluRand1": "10 îmbunătățiri pe care le poți aduce chiar astăzi profilului tău de LinkedIn",
+      "etichetaAcasa": "Cum poți fi mai ușor de găsit",
+      "descriere": "Cum te caută recrutorii, ce informații urmăresc în profilul tău și ce poți schimba chiar astăzi pentru a fi mai vizibil și mai relevant pentru oportunitățile pe care ți le dorești.",
+      "metaTitle": "Cum îți optimizezi CV-ul și profilul LinkedIn | Zebra People",
+      "metaDescription": "10 recomandări practice de la un recrutor pentru un CV mai relevant și un profil LinkedIn mai ușor de găsit, cu exemple concrete din recrutare.",
+      "data": "2026-12-30",
+      "imagine": "/brand_assets/resurse-cv-linkedin.jpg",
+      "imagineAlt": "Cum îți îmbunătățești CV-ul și profilul de LinkedIn",
+      "imagineLatime": 1600,
+      "imagineInaltime": 1067,
+      "continut": "data/articole-candidati/optimizare-cv-profil-linkedin.html"
+    },
+    {
+      "url": "/resurse/candidati/de-ce-nu-primesti-raspuns-la-aplicari/",
+      "titlu": "Ai aplicat la zeci de joburi și nu primești răspuns?",
+      "titluRand1": "Ai aplicat la zeci de joburi și nu primești răspuns?",
+      "etichetaAcasa": "Ce se întâmplă după ce trimiți CV-ul",
+      "descriere": "Ce se întâmplă cu CV-ul tău după aplicare, cum selectează recrutorii candidații și cum poți identifica ce te împiedică să ajungi la interviu.",
+      "metaTitle": "De ce nu primești răspuns la aplicări | Zebra People",
+      "metaDescription": "Ai trimis zeci de CV-uri și nu ești contactat? Află cum analizează recrutorii aplicările, cum funcționează un ATS și ce poți îmbunătăți.",
+      "data": "2026-12-30",
+      "imagine": "/brand_assets/candidati-de-ce-nu-primesti-raspuns.jpg",
+      "imagineAlt": "Cuvântul „NO” pictat cu galben pe asfalt",
+      "imagineLatime": 1440,
+      "imagineInaltime": 960,
+      "continut": "data/articole-candidati/de-ce-nu-primesti-raspuns-la-aplicari.html"
+    }
+  ]
+}
