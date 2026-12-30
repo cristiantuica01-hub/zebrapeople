@@ -2572,19 +2572,23 @@ a.zp-res-post:focus-visible { outline: var(--focus-ring); outline-offset: 4px; }
 .zp-co-rows p { margin-top: 2px; line-height: 1.5; color: var(--color-text-body); }
 
 /* 3. Cum te putem ajuta */
+/* Cum te putem ajuta (B1, 30 dec 2026): antet alb pe toata latimea, „Ce facem” alb, livrabilele pe gri; fara magenta */
 .zp-co-offers { display: grid; gap: var(--space-5); }
-.zp-co-offer { display: grid; overflow: hidden; border: var(--hairline) solid var(--color-border-neutral); border-radius: var(--radius-lg); background: var(--color-surface); }
-.zp-co-offer__main { padding: var(--space-6) var(--space-5); }
+.zp-co-offer { overflow: hidden; border: var(--hairline) solid var(--color-border-neutral); border-radius: var(--radius-lg); background: var(--color-surface); }
+.zp-co-offer__head { display: flex; gap: var(--space-4); align-items: flex-start; padding: var(--space-6) var(--space-5); border-bottom: var(--hairline) solid var(--color-border-neutral); }
+.zp-co-offer__num { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--color-text); color: #fff; font: var(--fw-bold) 1.0625rem/1 var(--font-display); }
 .zp-co-offer__title { font-size: var(--fs-h3); font-weight: var(--fw-bold); line-height: 1.25; letter-spacing: var(--tracking-snug); }
 .zp-co-offer__lead { margin-top: var(--space-3); font-size: 1.125rem; line-height: 1.6; color: var(--color-text-body); }
-.zp-co-offer__label { margin-top: var(--space-5); font-size: var(--fs-body); font-weight: var(--fw-bold); line-height: 1.4; }
-.zp-co-offer__do { margin-top: var(--space-1); line-height: 1.65; color: var(--color-text-muted); }
-.zp-co-offer__gets { padding: var(--space-6) var(--space-5); background: #F3F2F0; }
-.zp-co-offer__label--gets { margin-top: 0; font-size: var(--fs-h4); color: var(--color-accent-press); }
-.zp-co-offer__gets ul { list-style: none; margin: var(--space-3) 0 0; padding: 0; }
+.zp-co-offer__body { display: grid; }
+.zp-co-offer__main { padding: var(--space-6) var(--space-5); }
+.zp-co-offer__label { font-size: 0.8125rem; font-weight: var(--fw-semibold); line-height: 1.4; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted); }
+.zp-co-offer__do { margin-top: var(--space-2); font-size: 1.0625rem; line-height: 1.65; color: var(--color-text); }
+.zp-co-offer__gets { padding: var(--space-6) var(--space-5); background: #F3F1EE; }
+.zp-co-offer__gets ul { list-style: none; margin: var(--space-2) 0 0; padding: 0; }
 .zp-co-offer__gets li { display: flex; align-items: center; gap: var(--space-4); padding: 0.875rem 0; font-family: var(--font-display); font-size: var(--fs-h4); font-weight: var(--fw-semibold); line-height: 1.4; letter-spacing: -0.01em; color: var(--color-text); }
-.zp-co-offer__gets li + li { border-top: var(--hairline) solid #E6E5E3; }
+.zp-co-offer__gets li + li { border-top: var(--hairline) solid var(--color-border); }
 .zp-co-offer__gets li:last-child { padding-bottom: 0; }
+.zp-co-offer .zp-co-ic { stroke: var(--color-text); }
 
 /* 4. Cum lucram (pagina reala) */
 .zp-co-step { display: flex; align-items: flex-start; gap: var(--space-4); }
@@ -2637,8 +2641,9 @@ a.zp-res-post:focus-visible { outline: var(--focus-ring); outline-offset: 4px; }
 @media (max-width: 479px) { .zp-co-cta .zp-btn { width: 100%; } }
 
 @media (min-width: 800px) {
-  .zp-co-offer { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .zp-co-offer__main, .zp-co-offer__gets { padding: var(--space-7); }
+  .zp-co-offer__head { padding: var(--space-6) var(--space-7); }
+  .zp-co-offer__body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .zp-co-offer__main, .zp-co-offer__gets { padding: var(--space-6) var(--space-7); }
   .zp-co-other { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--space-7); padding-inline: var(--space-7); align-items: start; }
   .zp-co-other ul { grid-template-columns: 1fr 1fr; gap: var(--space-5); }
 }
@@ -2837,7 +2842,6 @@ body.zp-type main .zp-sol-card__title { font-size: var(--fs-row-title); }
 body.zp-type main .zp-faq__q,
 body.zp-type main .zp-eval-checks__name,
 body.zp-type main .zp-co-rows h3,
-body.zp-type main .zp-co-offer__label,
 body.zp-type main .zp-co-other__title,
 body.zp-type main .zp-ex-fam__title { font-size: 1.1875rem; }
 /* Text de corp: 17px (erau 15 si 16) */
