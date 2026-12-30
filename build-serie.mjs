@@ -6,7 +6,7 @@
 // data/serie-proces-recrutare/*.html. Fiecare articol se scrie in <url>/index.html (ex. /resurse/angajatori/definirea-rolului-in-recrutare/).
 // Meniul, footerul si formularul se completeaza apoi de build-chrome.mjs (marcajele zp:*).
 //
-// Titlul se afiseaza pe doua randuri (decis 30 dec 2026): „Un proces de recrutare mai bun.” / „Partea N – <subiect>”.
+// Titlul se afiseaza pe doua randuri (decis 30 dec 2026): „Un proces de recrutare mai bun, partea N.” / „<subiect>”.
 // Numerele partilor se scriu fara 0 in fata (1, nu 01).
 // La final: articolele similare = pana la 3 parti publicate ale seriei, cele mai apropiate de articolul curent. Partile nepublicate apar doar ca numar in banda seriei.
 //
@@ -22,15 +22,24 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SITE = 'https://www.zebrapeople.ro';
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/serie-proces-recrutare.json'), 'utf8'));
 const articole = [...data.articole].sort((a, b) => a.nr - b.nr);
-const PREVIEW = process.argv.includes('--preview');
+const PREVIEW = process.argv.some((x) => x === '--preview' || x.startsWith('--preview='));
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const LUNI = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
 const dataRo = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${LUNI[m - 1]} ${y}`; };
 const abs = (u) => SITE + u;
-const parte = (a) => `Partea ${a.nr} – ${a.subiect}`;
-// Titlul pe doua randuri; fiecare rand e un bloc (CSS .zp-title2)
-const titlu2 = (a) => `<span class="zp-title2__serie">${esc(data.serie)}.</span> <span class="zp-title2__parte">${esc(parte(a))}</span>`;
+// Fraza de incheiere: „incheiereLink” {text, nr} leaga textul de partea anuntata, doar dupa ce aceasta e publicata
+const incheiere = (a) => {
+  const l = a.incheiereLink, t = esc(a.incheiere);
+  const tinta = l && data.articole.find((x) => x.nr === l.nr);
+  return tinta && t.includes(esc(l.text)) ? t.replace(esc(l.text), `<a href="${tinta.url}">${esc(l.text)}</a>`) : t;
+};
+// Incadrarea pozei (object-position), pentru poze verticale sau cu subiectul descentrat: camp optional „imaginePozitie”
+const poz = (a) => a.imaginePozitie ? ` style="object-position: ${esc(a.imaginePozitie)}"` : '';
+const MIME_DOC = { '.pdf': 'application/pdf', '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
+// Titlul pe doua randuri (Cristian, 30 dec 2026): „Un proces de recrutare mai bun, partea N.” / „<subiect>”; fiecare rand e un bloc (CSS .zp-title2)
+// Titlul pe doua randuri, „Partea N” primul (storyline; decis 30 dec 2026): „Partea 1. Un proces de recrutare mai bun.” / „Definirea rolului” (cu punct, ca sa se vada unde se termina randul 1)
+const titlu2 = (a) => `<span class="zp-title2__serie">Partea ${a.nr}. ${esc(data.serie)}.</span> <span class="zp-title2__parte">${esc(a.subiect)}</span>`;
 
 function seriesSteps(curent) {
   const items = [];
@@ -44,6 +53,113 @@ function seriesSteps(curent) {
   return items.join('\n            ');
 }
 
+// Ultimul articol (camp „serieCompleta”): in locul articolelor similare, lista compacta a celor 5 parti, fiecare cu resursa ei,
+// apoi un CTA discret (camp „cta”); dupa ele, jos de tot, tot cele 3 carduri ca la celelalte articole (cerut de Cristian, 30 dec 2026).
+// TEST (30 dec 2026, cerut de Cristian): in --preview, lista „Seria completă” sta imediat dupa poza, in toate articolele,
+// iar la finalul fiecarui articol de resurse vine CTA-ul comun (data.ctaArticol), inainte de articolele similare.
+// Tot in test: fara banda „Partea N din 5” de sub titlu (pasii sunt in panou) si fara randul „Resursă gratuită” (casete subtiri).
+// Aprobat de Cristian pe 30 dec 2026 si trecut pe toate articolele (nu mai e doar in --preview).
+const LAYOUT_TEST = true;
+// TEST (30 dec 2026, cerut de Cristian): sub titlu, ca inainte: „Scris de Cristian Tuica”, rolul,
+// si in loc de data, timpul de citire (≈200 de cuvinte pe minut, rotunjit in sus).
+function minuteCitire(html) {
+  const cuvinte = html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+  const n = Math.max(1, Math.ceil(cuvinte / 200));
+  return n === 1 ? '1 minut de citit' : `${n}${n % 100 >= 20 || n % 100 === 0 ? ' de' : ''} minute de citit`;
+}
+function seriaLista(art, cls = '') {
+  const sc = data.serieCompleta;
+  const rand = (a) => {
+    const inner = `
+            <span class="zp-art__seria-nr" aria-hidden="true">${a.nr}</span>
+            <span class="zp-art__seria-body">
+              <span class="zp-art__seria-title">${esc(a.subiect)}</span>
+${LAYOUT_TEST ? '' : `              <span class="zp-art__seria-res">Resursă gratuită: ${esc(a.resursa.titlu)}</span>
+`}            </span>`;
+    return a.nr === art.nr
+      ? `\n          <li><div class="zp-art__seria-item is-current" aria-current="page">${inner}\n            <span class="zp-art__seria-now">Citești acum</span>\n          </div></li>`
+      : `\n          <li><a class="zp-art__seria-item" href="${a.url}">${inner}\n            <span class="zp-art__seria-arrow" aria-hidden="true">→</span>\n          </a></li>`;
+  };
+  const ord = [...articole].sort((a, b) => a.nr - b.nr);
+  return `
+    <section class="zp-container zp-art__seria${cls}" aria-labelledby="seria-titlu">
+      <div class="zp-art__seria-inner">
+        <h2 class="zp-art__related-title" id="seria-titlu">${esc(sc.titlu)}</h2>
+        <p class="zp-art__seria-text">${esc(sc.descriere)}</p>
+        <ol class="zp-art__seria-list">${ord.map(rand).join('')}
+        </ol>
+      </div>
+    </section>
+`;
+}
+// Timeline orizontal al seriei (test, 30 dec 2026): 5 cercuri numerotate legate de o linie subtire, titlurile scurte
+// („subiectScurt”, doar pentru navigare) centrate sub cercuri, pasul curent magenta. Pe mobil, timeline vertical.
+function timeline(art) {
+  const sc = data.serieCompleta;
+  const pas = (a) => {
+    const inner = `<span class="zp-stl__dot" aria-hidden="true">${a.nr}</span><span class="zp-stl__label"><span class="zp-visually-hidden">Partea ${a.nr}: </span>${esc(a.subiectScurt || a.subiect)}</span>`;
+    return a.nr === art.nr
+      ? `\n          <li class="zp-stl__item is-current"><span class="zp-stl__step" aria-current="step">${inner}</span></li>`
+      : `\n          <li class="zp-stl__item"><a class="zp-stl__step" href="${a.url}">${inner}</a></li>`;
+  };
+  const ord = [...articole].sort((a, b) => a.nr - b.nr);
+  return `
+    <section class="zp-container zp-art__seria zp-art__seria--top" aria-labelledby="seria-titlu">
+      <div class="zp-art__seria-inner">
+        <h2 class="zp-art__related-title" id="seria-titlu">${esc(sc.titlu)}</h2>
+        <p class="zp-art__seria-text">${esc(sc.descriere)}</p>
+        <ol class="zp-stl">${ord.map(pas).join('')}
+        </ol>
+      </div>
+    </section>
+`;
+}
+// CTA comun de la finalul articolelor (test): aceeasi caseta neagra ca pe Acasa/Solutii (.zp-cta-split--center), titlu alb,
+// subtitlu, buton magenta „Programează o discuție” → /contact.html, ca pe Acasa
+const ctaBloc = (cta) => `
+    <section class="zp-container zp-art__cta-dark" aria-labelledby="cta-titlu">
+      <div class="zp-cta-split zp-cta-split--center">
+        <div class="zp-cta-split__main">
+          <h2 class="zp-cta-split__title" id="cta-titlu">${esc(cta.titlu)}</h2>
+          <p class="zp-cta-split__text">${esc(cta.descriere)}</p>
+          <a class="zp-btn zp-btn--primary zp-cta-split__btn" href="${cta.url}"><span>${esc(cta.buton)}<svg class="zp-cta-split__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
+        </div>
+      </div>
+    </section>
+`;
+
+function finalSerie(art) {
+  const sc = art.serieCompleta, cta = art.cta;
+  const rand = (a) => {
+    const inner = `
+            <span class="zp-art__seria-nr" aria-hidden="true">${a.nr}</span>
+            <span class="zp-art__seria-body">
+              <span class="zp-art__seria-title">${esc(a.subiect)}</span>
+              <span class="zp-art__seria-res">Resursă gratuită: ${esc(a.resursa.titlu)}</span>
+            </span>`;
+    return a.nr === art.nr
+      ? `\n          <li><div class="zp-art__seria-item is-current" aria-current="page">${inner}\n            <span class="zp-art__seria-now">Citești acum</span>\n          </div></li>`
+      : `\n          <li><a class="zp-art__seria-item" href="${a.url}">${inner}\n            <span class="zp-art__seria-arrow" aria-hidden="true">→</span>\n          </a></li>`;
+  };
+  const ord = [...articole].sort((a, b) => a.nr - b.nr);
+  return `
+    <section class="zp-container zp-art__seria" aria-labelledby="seria-titlu">
+      <h2 class="zp-art__related-title" id="seria-titlu">${esc(sc.titlu)}</h2>
+      <p class="zp-art__seria-text">${esc(sc.descriere)}</p>
+      <ol class="zp-art__seria-list">${ord.map(rand).join('')}
+      </ol>
+    </section>
+${cta ? `
+    <section class="zp-container zp-art__cta" aria-labelledby="cta-titlu">
+      <div class="zp-art__cta-card">
+        <h2 class="zp-art__cta-title" id="cta-titlu">${esc(cta.titlu)}</h2>
+        <p class="zp-art__cta-text">${esc(cta.descriere)}</p>
+        <a class="zp-btn zp-art__cta-btn" href="${cta.url}">${esc(cta.buton)} <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+` : ''}`;
+}
+
 function related(art) {
   const planificate = PREVIEW ? (data.planificate || []).filter((p) => !articole.some((a) => a.nr === p.nr)) : [];
   // Maximum 3 (un rand complet): partile cele mai apropiate de articolul curent, la egalitate cea urmatoare; apoi in ordinea seriei
@@ -54,7 +170,7 @@ function related(art) {
   // Acelasi card ca pe resurse-angajatori.html: miniatura, titlul pe doua randuri, rezumat; cate 3 pe rand
   const card = (a) => {
     const inner = `
-            <div class="zp-rcard__media"><img class="zp-rcard__img" src="${a.imagine}" alt="" width="1200" height="800" loading="lazy" decoding="async"></div>
+            <div class="zp-rcard__media"><img class="zp-rcard__img" src="${a.imagine}" alt="" width="1200" height="800"${poz(a)} loading="lazy" decoding="async"></div>
             <div class="zp-rcard__body">
               <h3 class="zp-rcard__title zp-title2">${titlu2(a)}</h3>
               <p class="zp-rcard__text">${esc(a.descriere)}</p>
@@ -95,7 +211,7 @@ function page(art) {
       publisher: { '@id': `${SITE}/#organization`, '@type': 'EmploymentAgency', name: 'Zebra People', url: `${SITE}/` },
       isPartOf: { '@type': 'CreativeWorkSeries', name: data.serie },
       position: art.nr,
-      associatedMedia: { '@type': 'DigitalDocument', name: r.titlu, encodingFormat: 'application/pdf', url: abs(r.fisier) },
+      associatedMedia: { '@type': 'DigitalDocument', name: r.titlu, encodingFormat: MIME_DOC[path.extname(r.fisier)] || 'application/octet-stream', url: abs(r.fisier) },
     },
     {
       '@context': 'https://schema.org',
@@ -158,26 +274,32 @@ ${JSON.stringify(ld, null, 2)}
         </ol>
       </nav>
       <h1 class="zp-art__title zp-title2">${titlu2(art)}</h1>
-      <div class="zp-art__series">
+${LAYOUT_TEST ? '' : `      <div class="zp-art__series">
         <span class="zp-art__series-label">Partea ${art.nr} din ${data.total}</span>
         <ol class="zp-art__steps" aria-label="Articolele seriei, ${art.nr} din ${data.total}">
             ${seriesSteps(art)}
         </ol>
       </div>
-      <div class="zp-art__meta">
+`}
+${LAYOUT_TEST ? `      <div class="zp-art__meta">
+        <img class="zp-art__avatar" src="${a.foto}" alt="" width="44" height="44">
+        <p class="zp-art__byline"><span>Scris de <a href="${a.url}">${esc(a.nume)}</a></span><span>${esc(a.rol)}</span></p>
+        <span class="zp-art__date">${minuteCitire(continut)}</span>
+      </div>
+` : `      <div class="zp-art__meta">
         <img class="zp-art__avatar" src="${a.foto}" alt="" width="44" height="44">
         <p class="zp-art__byline"><a href="${a.url}">${esc(a.nume)}</a><span>${esc(a.rol)}</span></p>
         <time class="zp-art__date" datetime="${art.data}">${dataRo(art.data)}</time>
       </div>
-    </header>
+`}    </header>
 
     <figure class="zp-container zp-art__hero">
-      <img src="${art.imagine}" alt="${esc(art.imagineAlt)}" width="${art.imagineLatime}" height="${art.imagineInaltime}" fetchpriority="high" decoding="async">
+      <img src="${art.imagine}" alt="${esc(art.imagineAlt)}" width="${art.imagineLatime}" height="${art.imagineInaltime}"${poz(art)} fetchpriority="high" decoding="async">
     </figure>
-
+${LAYOUT_TEST ? timeline(art) : ''}
     <div class="zp-container zp-art__body">
       <div class="zp-art__prose">
-        ${continut}
+        ${LAYOUT_TEST && art.primulTitlu ? `<h2 id="inceput">${esc(art.primulTitlu)}</h2>\n        ` : ''}${continut}
       </div>
     </div>
 
@@ -192,12 +314,17 @@ ${JSON.stringify(ld, null, 2)}
           <ul class="zp-art__res-meta" aria-label="Detalii document">
             <li>${esc(r.format)}</li>
             <li>${r.pagini} pagini</li>
+            ${r.extra ? `<li>${esc(r.extra)}</li>` : ''}
           </ul>
           <a class="zp-btn zp-btn--primary zp-art__res-btn" href="${r.fisier}" download="${esc(r.numeDescarcare)}">${esc(r.buton)} <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
-${related(art)}
+${art.incheiere ? `
+    <div class="zp-container zp-art__body zp-art__outro">
+      <div class="zp-art__prose"><p>${incheiere(art)}</p></div>
+    </div>
+` : ''}${LAYOUT_TEST ? ctaBloc(data.ctaArticol) : (art.serieCompleta ? finalSerie(art) : '')}${related(art)}
   </article>
 </main>
 
@@ -212,9 +339,59 @@ ${related(art)}
 `;
 }
 
+// Lista de pe resurse-angajatori.html, intre <!-- zp:serie-lista --> si <!-- /zp:serie-lista -->: cel mai nou articol e principal,
+// celelalte sunt carduri cu miniatura, cate 3 pe rand (decis 30 dec 2026). Doar articole publicate.
+function hubList() {
+  const ord = [...articole].sort((a, b) => b.data.localeCompare(a.data) || b.nr - a.nr);
+  const [f, ...rest] = ord;
+  const feature = `
+      <a class="zp-rl__feature" href="${f.url}">
+        <img class="zp-rl__img" src="${f.imagine}" alt="${esc(f.imagineAlt)}" width="${f.imagineLatime}" height="${f.imagineInaltime}"${poz(f)} decoding="async">
+        <div class="zp-rl__body">
+          <h2 class="zp-rl__title zp-title2">${titlu2(f)}</h2>
+          <p class="zp-rl__text">${esc(f.descriere)}</p>
+          <span class="zp-btn zp-rl__btn">Citește articolul <span aria-hidden="true">→</span></span>
+        </div>
+      </a>`;
+  const cards = rest.length ? `
+      <ul class="zp-rl__cards zp-rl__cards--3">${rest.map((a) => `
+        <li><a class="zp-rcard" href="${a.url}">
+          <div class="zp-rcard__media"><img class="zp-rcard__img" src="${a.imagine}" alt="" width="${a.imagineLatime}" height="${a.imagineInaltime}"${poz(a)} loading="lazy" decoding="async"></div>
+          <div class="zp-rcard__body">
+            <h2 class="zp-rcard__title zp-title2">${titlu2(a)}</h2>
+            <p class="zp-rcard__text">${esc(a.descriere)}</p>
+          </div>
+        </a></li>`).join('')}
+      </ul>` : '';
+  return feature + cards;
+}
+
+// Lista de pe Acasa (index.html, sectiunea #resurse), intre <!-- zp:resurse-acasa --> si <!-- /zp:resurse-acasa -->:
+// ultimele 3 articole publicate, cu poza si titlul pe doua randuri (modelul „Latest Blog”, 28 dec 2026).
+// Din 30 dec 2026 (a treia cerere a lui Cristian): subiectul e titlul (mare), iar dedesubt, mic, eticheta „<serie>, partea N”.
+function homeList() {
+  const ord = [...articole].sort((a, b) => b.data.localeCompare(a.data) || b.nr - a.nr).slice(0, 3);
+  return ord.map((a) => `
+        <a class="zp-res-post" href="${a.url}">
+          <img class="zp-res-post__img" src="${a.imagine}" alt="" width="${a.imagineLatime}" height="${a.imagineInaltime}"${poz(a)} loading="lazy" decoding="async">
+          <h3 class="zp-res-post__title">${esc(a.subiect)}</h3>
+          <p class="zp-res-post__serie">${esc(data.serie)}, partea ${a.nr}</p>
+        </a>`).join('');
+}
+
+function writeBetween(file, name, inner) {
+  const f = path.join(ROOT, file);
+  const html = fs.readFileSync(f, 'utf8');
+  const re = new RegExp(`(<!-- zp:${name} -->)[\\s\\S]*?(\\n\\s*<!-- /zp:${name} -->)`);
+  if (!re.test(html)) return console.log(`Atenție: marcajele zp:${name} lipsesc din ${file}`);
+  const next = html.replace(re, (_, open, close) => `${open}${inner}${close}`);
+  if (next !== html) { fs.writeFileSync(f, next); console.log(`actualizat: ${file} (${name})`); }
+}
+
 if (PREVIEW) {
   // O singura pagina de test, cu primul articol si articolele similare provizorii
-  fs.writeFileSync(path.join(ROOT, 'test-serie-articol.html'), page(articole[0]));
+  const nrTest = +((process.argv.find((x) => x.startsWith('--preview=')) || '').split('=')[1] || 3);
+  fs.writeFileSync(path.join(ROOT, 'test-serie-articol.html'), page(articole.find((a) => a.nr === nrTest) || articole[0]));
   console.log('scris: test-serie-articol.html (previzualizare, noindex)');
 } else {
   for (const art of articole) {
@@ -223,4 +400,6 @@ if (PREVIEW) {
     fs.writeFileSync(out, page(art));
     console.log(`scris: ${path.relative(ROOT, out)}`);
   }
+  writeBetween('resurse-angajatori.html', 'serie-lista', hubList());
+  writeBetween('index.html', 'resurse-acasa', homeList());
 }

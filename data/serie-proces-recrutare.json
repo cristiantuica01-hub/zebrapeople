@@ -1,30 +1,42 @@
 {
-  "_info": "Seria „Un proces de recrutare mai bun” (decisa 30 dec 2026). Un articol nou = o intrare in „articole” + fisierul cu textul in data/serie-proces-recrutare/. Apoi: node build-serie.mjs && node build-chrome.mjs. Navigarea intre articole leaga doar articolele din aceasta lista. „planificate” = subiecte PROVIZORII pentru previzualizare (node build-serie.mjs --preview); nu apar pe paginile reale.",
+  "_info": "Seria „Un proces de recrutare mai bun” (decisa 30 dec 2026). Un articol nou = o intrare in „articole” + fisierul cu textul in data/serie-proces-recrutare/. Apoi: node build-serie.mjs && node build-chrome.mjs. Navigarea intre articole leaga doar articolele din aceasta lista. „planificate” = subiecte PROVIZORII pentru previzualizare (node build-serie.mjs --preview); nu apar pe paginile reale. Resursele sunt documente Word precompletate cu un exemplu (decis 30 dec 2026); previzualizarea = pagina 1 exportata din Word.",
   "serie": "Un proces de recrutare mai bun",
   "total": 5,
   "categorie": "Resurse pentru angajatori",
   "categorieUrl": "/resurse-angajatori.html",
   "autor": {
     "nume": "Cristian Tuica",
-    "rol": "Fondator Zebra People",
+    "rol": "Recruitment Manager",
     "foto": "/assets/resurse/autor-cristian-tuica.jpg",
     "url": "/despre.html"
+  },
+  "serieCompleta": {
+    "titlu": "Un proces de recrutare mai bun. Seria completă",
+    "descriere": "Am reunit în această serie cinci articole și cinci instrumente practice pe care le poți folosi în fiecare etapă a procesului de recrutare, de la definirea rolului până la evaluarea primelor 90 de zile după angajare."
+  },
+  "ctaArticol": {
+    "titlu": "Vrei să îmbunătățești procesul de recrutare din compania ta?",
+    "descriere": "Află unde pierzi timp, bani și candidați valoroși în procesul de recrutare și ce poți schimba pentru a obține rezultate mai bune.",
+    "buton": "Programează o discuție",
+    "url": "/contact.html"
   },
   "articole": [
     {
       "nr": 1,
       "url": "/resurse/angajatori/definirea-rolului-in-recrutare/",
-      "titlu": "Un proces de recrutare mai bun, partea 1. Definirea rolului",
+      "titlu": "Partea 1. Un proces de recrutare mai bun. Definirea rolului",
       "subiect": "Definirea rolului",
+      "subiectScurt": "Definirea rolului",
       "descriere": "Ce trebuie să stabilească managerul și recrutorul înainte de a începe căutarea candidaților și cum pot evita schimbarea criteriilor pe parcursul recrutării.",
       "metaTitle": "Cum definești un rol înainte de recrutare | Zebra People",
       "metaDescription": "Află cum stabilești obiectivele, cerințele și criteriile de selecție înainte de recrutare. Descarcă gratuit fișa de definire a rolului.",
       "data": "2026-12-30",
-      "imagine": "/brand_assets/intro-birou-cv.jpg",
-      "imagineAlt": "CV-uri și o grilă de evaluare a candidaților pe o masă de birou",
-      "imagineLatime": 1200,
-      "imagineInaltime": 800,
+      "imagine": "/brand_assets/serie-definirea-rolului.jpg",
+      "imagineAlt": "O mână bifează o listă de pași într-un carnet",
+      "imagineLatime": 1600,
+      "imagineInaltime": 900,
       "continut": "data/serie-proces-recrutare/01-definirea-rolului.html",
+      "primulTitlu": "O descriere, două profiluri diferite",
       "resursa": {
         "titlu": "Fișa de definire a rolului",
         "paragrafe": [
@@ -32,13 +44,160 @@
           "Informațiile stabilite acum vor sta la baza anunțului de recrutare, a căutării candidaților și a întrebărilor de interviu.",
           "Iar după primele 90 de zile de la angajare, vei putea reveni la obiectivele inițiale pentru a evalua progresul noului coleg."
         ],
-        "fisier": "/assets/resurse/fisa-de-definire-a-rolului-zebra-people.pdf",
-        "numeDescarcare": "Fisa de definire a rolului - Zebra People.pdf",
-        "format": "PDF",
+        "fisier": "/assets/resurse/fisa-de-definire-a-rolului-zebra-people.docx",
+        "numeDescarcare": "Fisa de definire a rolului - Zebra People.docx",
+        "format": "Word",
         "pagini": 2,
         "previzualizare": "/assets/resurse/fisa-de-definire-a-rolului-p1.jpg",
         "buton": "Descarcă gratuit fișa de definire a rolului"
       }
+    },
+    {
+      "nr": 2,
+      "url": "/resurse/angajatori/redactarea-anuntului-de-angajare/",
+      "titlu": "Partea 2. Un proces de recrutare mai bun. Redactarea anunțului de angajare",
+      "subiect": "Redactarea anunțului de angajare",
+      "subiectScurt": "Anunțul de angajare",
+      "descriere": "Cum transformi informațiile despre un rol într-un anunț care atrage candidați relevanți și îi ajută să decidă dacă oportunitatea li se potrivește.",
+      "metaTitle": "Cum scrii un anunț de angajare eficient | Zebra People",
+      "metaDescription": "Află cum redactezi un anunț de angajare care atrage candidații potriviți. Descarcă gratuit șablonul editabil cu exemple de completare.",
+      "data": "2026-12-30",
+      "imagine": "/brand_assets/serie-anunt-angajare.jpg",
+      "imagineAlt": "Mașină de scris cu o foaie pe care scrie „Job application”",
+      "imagineLatime": 1600,
+      "imagineInaltime": 1067,
+      "continut": "data/serie-proces-recrutare/02-anuntul-de-angajare.html",
+      "primulTitlu": "A funcționat anunțul?",
+      "resursa": {
+        "titlu": "Șablon pentru redactarea unui anunț de angajare",
+        "paragrafe": [
+          "Am pregătit un șablon editabil care te ajută să transformi informațiile din Fișa de definire a rolului într-un anunț de angajare.",
+          "Documentul include exemple de completare, o structură pentru redactarea anunțului și o listă de verificare înainte de publicare.",
+          "Argumentele pe care le vei identifica în această etapă îți vor fi utile și atunci când contactezi direct potențiali candidați."
+        ],
+        "fisier": "/assets/resurse/sablon-anunt-de-angajare-zebra-people.docx",
+        "numeDescarcare": "Sablon pentru redactarea unui anunt de angajare - Zebra People.docx",
+        "format": "Word",
+        "pagini": 2,
+        "previzualizare": "/assets/resurse/sablon-anunt-de-angajare-p1.jpg",
+        "buton": "Descarcă gratuit șablonul editabil"
+      },
+      "incheiere": "În partea a treia a seriei vom discuta despre cum transformi criteriile stabilite la definirea rolului în întrebări de interviu și cum folosești răspunsurile pentru a compara candidații."
+    },
+    {
+      "nr": 3,
+      "url": "/resurse/angajatori/interviul-si-evaluarea-candidatilor/",
+      "titlu": "Partea 3. Un proces de recrutare mai bun. Interviul și evaluarea candidaților",
+      "subiect": "Interviul și evaluarea candidaților",
+      "subiectScurt": "Interviul și evaluarea",
+      "descriere": "Cum transformi criteriile unui rol în întrebări de interviu, evaluezi experiența candidaților și iei o decizie de angajare argumentată.",
+      "metaTitle": "Cum conduci un interviu și evaluezi candidații | Zebra People",
+      "metaDescription": "Află cum pregătești interviurile, evaluezi competențele și compari candidații. Descarcă gratuit ghidul editabil de interviu și evaluare.",
+      "data": "2026-12-30",
+      "imagine": "/brand_assets/serie-interviu-evaluare.jpg",
+      "imagineAlt": "Interviu de angajare: o intervievatoare, văzută din spate, discută cu un candidat",
+      "imagineLatime": 1066,
+      "imagineInaltime": 1600,
+      "imaginePozitie": "50% 45%",
+      "continut": "data/serie-proces-recrutare/03-interviul-si-evaluarea.html",
+      "primulTitlu": "Același candidat, două păreri diferite",
+      "resursa": {
+        "titlu": "Ghid de interviu și evaluare a candidaților",
+        "paragrafe": [
+          "Am pregătit un ghid editabil pe care îl poți folosi pentru pregătirea interviurilor, evaluarea individuală și compararea candidaților.",
+          "Documentul include exemple de întrebări, criterii de evaluare, o grilă de notare și o structură pentru luarea deciziei de angajare."
+        ],
+        "fisier": "/assets/resurse/ghid-interviu-evaluare-zebra-people.docx",
+        "numeDescarcare": "Ghid de interviu si evaluare a candidatilor - Zebra People.docx",
+        "format": "Word",
+        "pagini": 3,
+        "previzualizare": "/assets/resurse/ghid-interviu-evaluare-p1.jpg",
+        "buton": "Descarcă gratuit ghidul de interviu și evaluare"
+      },
+      "incheiere": "În partea a patra a seriei vom discuta despre pregătirea și prezentarea ofertei de angajare.",
+      "incheiereLink": {
+        "text": "partea a patra a seriei",
+        "nr": 4
+      }
+    },
+    {
+      "nr": 4,
+      "url": "/resurse/angajatori/pregatirea-ofertei-de-angajare/",
+      "titlu": "Partea 4. Un proces de recrutare mai bun. Pregătirea și prezentarea ofertei de angajare",
+      "subiect": "Pregătirea și prezentarea ofertei de angajare",
+      "subiectScurt": "Oferta de angajare",
+      "descriere": "Ce trebuie să clarifici înainte de a prezenta o ofertă de angajare, cum gestionezi negocierea și contraofertele și ce faci până în prima zi de lucru a noului coleg.",
+      "metaTitle": "Cum pregătești o ofertă de angajare | Zebra People",
+      "metaDescription": "Află cum pregătești și prezinți o ofertă de angajare, gestionezi contraofertele și reduci riscul unui refuz. Descarcă gratuit ghidul editabil.",
+      "data": "2026-12-30",
+      "imagine": "/brand_assets/serie-oferta-angajare.jpg",
+      "imagineAlt": "Strângere de mână între doi oameni într-un birou",
+      "imagineLatime": 1600,
+      "imagineInaltime": 1068,
+      "imaginePozitie": "50% 55%",
+      "continut": "data/serie-proces-recrutare/04-oferta-de-angajare.html",
+      "primulTitlu": "Ce s-a întâmplat în weekend?",
+      "resursa": {
+        "titlu": "Ghid de pregătire și prezentare a ofertei de angajare",
+        "paragrafe": [
+          "Am pregătit un ghid editabil care te ajută să reconfirmi interesul candidatului, să identifici eventualele obstacole în acceptarea ofertei și să stabilești condițiile de negociere.",
+          "Documentul include și o listă de verificare pentru perioada dintre acceptarea ofertei și prima zi de lucru."
+        ],
+        "fisier": "/assets/resurse/ghid-oferta-de-angajare-zebra-people.docx",
+        "numeDescarcare": "Ghid de pregatire si prezentare a ofertei de angajare - Zebra People.docx",
+        "format": "Word",
+        "pagini": 2,
+        "extra": "Include exemple de completare",
+        "previzualizare": "/assets/resurse/ghid-oferta-de-angajare-p1.jpg",
+        "buton": "Descarcă gratuit ghidul editabil"
+      },
+      "incheiere": "În ultima parte a seriei vom discuta despre integrarea noului angajat și despre primele 90 de zile de activitate.",
+      "incheiereLink": {
+        "text": "ultima parte a seriei",
+        "nr": 5
+      }
+    },
+    {
+      "nr": 5,
+      "url": "/resurse/angajatori/integrarea-noului-angajat-primele-90-de-zile/",
+      "titlu": "Partea 5. Un proces de recrutare mai bun. Integrarea noului angajat și primele 90 de zile",
+      "subiect": "Integrarea noului angajat și primele 90 de zile",
+      "subiectScurt": "Primele 90 de zile",
+      "descriere": "Cum stabilești obiectivele pentru primele 90 de zile, ce sprijin oferi noului angajat și cum evaluezi dacă recrutarea a avut rezultatul dorit.",
+      "metaTitle": "Integrarea noului angajat în primele 90 de zile | Zebra People",
+      "metaDescription": "Cum organizezi procesul de onboarding, stabilești obiective și evaluezi performanța noului angajat. Descarcă gratuit ghidul pentru primele 90 de zile.",
+      "data": "2026-12-30",
+      "imagine": "/brand_assets/serie-primele-90-de-zile.jpg",
+      "imagineAlt": "Calendar cu zile marcate cu pioneze roșii și data de 30 încercuită",
+      "imagineLatime": 1600,
+      "imagineInaltime": 1067,
+      "continut": "data/serie-proces-recrutare/05-primele-90-de-zile.html",
+      "primulTitlu": "Două perspective asupra primelor trei luni",
+      "resursa": {
+        "titlu": "Ghid pentru primele 90 de zile",
+        "paragrafe": [
+          "Am pregătit un ghid editabil care te ajută să stabilești obiectivele noului angajat, să organizezi procesul de integrare și să urmărești progresul acestuia în primele trei luni.",
+          "Documentul include un plan pentru 30, 60 și 90 de zile, exemple de obiective, întrebări pentru discuțiile de feedback și o structură pentru evaluarea rezultatelor."
+        ],
+        "fisier": "/assets/resurse/ghid-primele-90-de-zile-zebra-people.docx",
+        "numeDescarcare": "Ghid pentru primele 90 de zile - Zebra People.docx",
+        "format": "Word",
+        "pagini": 2,
+        "extra": "Include exemple de completare",
+        "previzualizare": "/assets/resurse/ghid-primele-90-de-zile-p1.jpg",
+        "buton": "Descarcă gratuit ghidul editabil"
+      },
+      "serieCompleta": {
+        "titlu": "Un proces de recrutare mai bun. Seria completă",
+        "descriere": "Am reunit în această serie cinci articole și cinci instrumente practice pe care le poți folosi în fiecare etapă a procesului de recrutare, de la definirea rolului până la evaluarea primelor 90 de zile după angajare."
+      },
+      "cta": {
+        "titlu": "Vrei să îmbunătățești procesul de recrutare din compania ta?",
+        "descriere": "Dacă întâmpini dificultăți în atragerea, evaluarea sau angajarea candidaților, te putem ajuta să identifici unde apar blocajele și ce poți schimba în procesul actual de recrutare.",
+        "buton": "Descoperă serviciile de consultanță în recrutare",
+        "url": "/consultanta-recrutare.html"
+      },
+      "imaginePozitie": "50% 85%"
     }
   ],
   "planificate": [

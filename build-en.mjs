@@ -100,6 +100,9 @@ for (const [roFile, enFile] of Object.entries(PAGES)) {
     html = html.split(from).join(to);
   }
 
+  // 1b. Blocurile doar in romana (ex. sectiunea Resurse de pe Acasa, cu articole nepublicate in engleza) nu apar in EN
+  html = html.replace(/[ \t]*<!-- zp:ro-only -->[\s\S]*?<!-- \/zp:ro-only -->\n*/g, '');
+
   // 2. Blocurile comune se scot din traducere (le inlocuim la final cu varianta EN). Blocurile generate care sunt continut
   //    de pagina (lista de joburi de pe homepage, scrisa de build-jobs.mjs) raman pe loc si se traduc ca restul paginii:
   //    texte din i18n/en/<pagina>.json, linkurile spre en-job-*.html.

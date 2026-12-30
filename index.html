@@ -623,9 +623,10 @@
     </div>
   </section>
 
+  <!-- zp:ro-only -->
   <!-- Resurse (28 dec 2026): dupa modelul „Latest Blog” dat de Cristian: titlu si subtitlu centrate, apoi ultimele 3 articole,
        fiecare cu fotografie si titlu (eticheta de audienta scoasa la cererea lui Cristian, 29 dec 2026). Impartirea pe audiente ramane doar in meniu.
-       Layout gata de populat: titlurile, pozele si href-urile (provizoriu spre resurse.html) se inlocuiesc cu articolele publicate. -->
+       Articolele le scrie build-serie.mjs (ultimele 3 publicate). Sectiunea e doar in romana: build-en.mjs scoate blocul zp:ro-only. -->
   <section class="zp-section" id="resurse" aria-labelledby="resurse-title">
     <div class="zp-container">
       <div class="zp-section__head zp-section__head--center zp-res-entries__head">
@@ -633,21 +634,27 @@
         <p class="zp-res-entries__sub">Ultimele articole despre recrutare, selecție și dezvoltarea carierei.</p>
       </div>
       <div class="zp-res-latest" aria-label="Ultimele articole">
-        <a class="zp-res-post" href="/resurse-angajatori.html">
-          <img class="zp-res-post__img" src="/brand_assets/intro-birou-cv.jpg" alt="CV-uri și o grilă de evaluare a candidaților pe o masă de birou" width="1200" height="800" loading="lazy" decoding="async">
-          <h3 class="zp-res-post__title">Definirea rolului: ce trebuie clarificat înainte să începi recrutarea</h3>
+        <!-- zp:resurse-acasa -->
+        <a class="zp-res-post" href="/resurse/angajatori/integrarea-noului-angajat-primele-90-de-zile/">
+          <img class="zp-res-post__img" src="/brand_assets/serie-primele-90-de-zile.jpg" alt="" width="1600" height="1067" style="object-position: 50% 85%" loading="lazy" decoding="async">
+          <h3 class="zp-res-post__title">Integrarea noului angajat și primele 90 de zile</h3>
+          <p class="zp-res-post__serie">Un proces de recrutare mai bun, partea 5</p>
         </a>
-        <a class="zp-res-post" href="/resurse-candidati.html">
-          <img class="zp-res-post__img" src="/brand_assets/resurse-candidati.jpg" alt="Birou cu un laptop, un carnet și cărți cu etichetele CV, Interviu, Ofertă și Onboarding" width="1200" height="675" loading="lazy" decoding="async" style="object-position: 70% 50%">
-          <h3 class="zp-res-post__title">5 lucruri de eliminat din CV</h3>
+        <a class="zp-res-post" href="/resurse/angajatori/pregatirea-ofertei-de-angajare/">
+          <img class="zp-res-post__img" src="/brand_assets/serie-oferta-angajare.jpg" alt="" width="1600" height="1068" style="object-position: 50% 55%" loading="lazy" decoding="async">
+          <h3 class="zp-res-post__title">Pregătirea și prezentarea ofertei de angajare</h3>
+          <p class="zp-res-post__serie">Un proces de recrutare mai bun, partea 4</p>
         </a>
-        <a class="zp-res-post" href="/resurse-angajatori.html">
-          <img class="zp-res-post__img" src="/brand_assets/sf-evaluare.jpg" alt="O femeie citește aplicațiile candidaților la birou" width="1200" height="896" loading="lazy" decoding="async">
-          <h3 class="zp-res-post__title">Cum simplifici procesul de aplicare</h3>
+        <a class="zp-res-post" href="/resurse/angajatori/interviul-si-evaluarea-candidatilor/">
+          <img class="zp-res-post__img" src="/brand_assets/serie-interviu-evaluare.jpg" alt="" width="1066" height="1600" style="object-position: 50% 45%" loading="lazy" decoding="async">
+          <h3 class="zp-res-post__title">Interviul și evaluarea candidaților</h3>
+          <p class="zp-res-post__serie">Un proces de recrutare mai bun, partea 3</p>
         </a>
+        <!-- /zp:resurse-acasa -->
       </div>
     </div>
   </section>
+  <!-- /zp:ro-only -->
 
   <!-- Întrebări frecvente -->
   <section class="zp-section" id="intrebari-frecvente" aria-labelledby="faq-title">
