@@ -1,3 +1,10 @@
 node_modules/
 temporary screenshots/
 .DS_Store
+
+# Previzualizari locale (nu se comit si nu ajung pe site)
+test-serie-articol.html
+test-resurse-angajatori.html
+test-resurse-angajatori-3.html
+test-serie-coperti.html
+brand_assets/serie-fix-broken-recruitment/
