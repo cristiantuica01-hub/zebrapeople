@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 
 // ID-ul formularului Formspree pentru "Vreau să angajez" si pentru formularul de pe pagina Contact. Gol = formularele nu trimit.
-const FORMSPREE_ID = '';
+const FORMSPREE_ID = 'myejvkdy';
 
 const BLOCKS = {
   head: 'partials/head-common.html',

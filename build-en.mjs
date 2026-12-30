@@ -21,7 +21,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SITE = 'https://www.zebrapeople.ro';
-const FORMSPREE_ID = ''; // acelasi ID ca in build-chrome.mjs
+// Acelasi ID ca in build-chrome.mjs, citit de acolo ca sa existe o singura sursa (30 dec 2026)
+const FORMSPREE_ID = (fs.readFileSync(path.join(ROOT, 'build-chrome.mjs'), 'utf8').match(/^const FORMSPREE_ID = '([^']*)'/m) || [])[1] || '';
 const WRITE_MISSING = process.argv.includes('--missing');
 
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
