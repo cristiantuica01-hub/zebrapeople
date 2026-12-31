@@ -1851,7 +1851,7 @@ a.zp-cmp__name:active { color: var(--color-text); }
 .zp-contact { padding-top: var(--space-8); }
 .zp-contact__grid { display: grid; gap: var(--space-7); align-items: start; }
 .zp-contact__title { font-size: var(--fs-h1-compact); }
-.zp-contact__lead { margin-top: var(--space-4); max-width: 44ch; line-height: 1.6; }
+.zp-contact__lead { margin-top: var(--space-4); max-width: 44ch; font-size: var(--fs-body); line-height: 1.6; }
 
 .zp-contact__list { margin: var(--space-6) 0 0; border-top: var(--hairline) solid var(--color-divider); }
 .zp-contact__row {
