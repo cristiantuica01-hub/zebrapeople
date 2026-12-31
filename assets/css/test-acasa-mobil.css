@@ -1,0 +1,219 @@
+/* ==========================================================================
+   TEST, 31 dec 2026: homepage-ul pe mobil. Incarcat doar pe index-test.html, dupa site.css.
+   Totul e in media query-ul de mobil: desktopul ramane identic.
+   Doar culorile, fonturile si spatiile din tokens.css. Niciun text schimbat.
+   ========================================================================== */
+
+/* ---- Toate latimile (cerut de Cristian, 31 dec 2026): in hero, „Trusted by” fix si, dedesubt, tipurile de companii
+   pe rand (urca de jos, ies in sus), cu scriptul zp-rot din site.js. Doua randuri centrate, ca eticheta sa nu sara
+   cand cuvantul e mai scurt. ---- */
+.zp-lp-trust { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); max-width: none; }
+.zp-lp-trust__fixed { color: var(--color-text-muted); }
+.zp-lp-trust__rot {
+  font-family: var(--font-display); font-size: var(--fs-h4); font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-snug); color: var(--color-text);
+}
+
+/* ---- Toate latimile (runda 4): „Joburi active” e o singura sectiune, mai jos in pagina: banda care se deruleaza, cu
+   titlul de sectiune, in locul listei cu randuri. Lista ramane in HTML, ascunsa (sursa cardurilor). Banda se opreste la
+   hover (site.css) si cat timp e atinsa pe telefon (clasa is-paused, din scriptul din pagina). ---- */
+.zp-jobstrip--home { padding: var(--space-section) 0; }
+.zp-jobstrip--home .zp-jobstrip__head { margin-bottom: var(--space-6); }
+.zp-jobstrip--home .zp-jobs[hidden] { display: none; }
+.zp-jobstrip.is-paused .zp-jobstrip__track { animation-play-state: paused; }
+/* Runda 5: linkul „Vezi toate soluțiile →” de sub cardurile de Solutii apare doar pe mobil */
+.zp-sol-more { display: none; margin-top: var(--space-5); }
+/* Runda 14: „Vezi toate joburile” are acelasi stil ca „Vezi toate soluțiile” (aceeasi clasa .zp-link-arrow in HTML) */
+.zp-sol-more .zp-link-arrow, .zp-jobstrip--home .zp-jobstrip__foot .zp-link-arrow { font-family: var(--font-display); font-weight: var(--fw-bold); }
+/* CTA: titlul scurt apare doar pe mobil */
+.zp-cta-title--short { display: none; }
+/* Runda 9: la fel, titlurile scurte de la Specializari si Solutii (ca sa incapa pe 2 randuri la 28px) */
+.zp-m-short { display: none; }
+/* Runda 12, toate latimile: titlul de la Solutii (era 52px, extra-bold, mai strans) la fel ca celelalte titluri de
+   sectiune de pe Acasa: aceeasi marime, grosime, interlinie si spatiere (.zp-h2). Pe mobil il preia regula de 28px. */
+.zp-home #solutii-title {
+  font-size: var(--h2-std); font-weight: var(--fw-bold);
+  line-height: 1.18; letter-spacing: var(--tracking-tight);
+}
+/* Pe desktop titlul ramane pe 3 randuri in banner: Cristian a zis ca arata bine, bannerul e mare */
+/* Bulinele caruselului Resurse: doar pe mobil */
+.zp-res-dots { display: none; }
+
+@media (max-width: 767px) {
+
+  /* ---- 1. Hero: titlul mai sus, elementele despartite ---- */
+  /* Runda 5 (31 dec 2026): hero-ul ocupa exact un ecran (inaltimea ecranului minus meniul, in svh, ca sa nu sara cand
+     apare bara browserului). Titlul, subtitlul, butonul si avatarele stau in zona de sus-mijloc; „Trusted by” si banda
+     cu logo-uri coboara lipite de marginea de jos. Sectiunea urmatoare nu se mai vede in primul ecran. */
+  .zp-lp-hero {
+    min-height: calc(100vh - var(--nav-height)); min-height: calc(100svh - var(--nav-height));
+    padding: var(--space-6) 0 var(--space-5);
+  }
+  .zp-lp-hero__main { flex: 1; justify-content: flex-start; padding-top: clamp(1rem, 7svh, 4rem); padding-bottom: var(--space-6); }
+  .zp-lp-hero__trust { margin-top: auto; }
+  .zp-lp-hero__actions { flex-direction: column; gap: var(--space-6); margin-top: var(--space-6); }
+  .zp-lp-proof { gap: var(--space-3); }
+  .zp-lp-proof__faces img { width: 32px; height: 32px; }
+  .zp-lp-proof__faces img + img { margin-left: -8px; }
+  .zp-lp-proof__stars svg { width: 14px; height: 14px; }
+  .zp-lp-proof__label { font-size: var(--fs-sm); }
+  .zp-lp-hero__trust .zp-marquee { margin-top: var(--space-5); }
+  /* Runda 5: logo-urile cu ~25% mai mari (zoom 0.7 -> 0.875), banda ramane in miscare */
+  .zp-lp-hero .zp-marquee__track li { height: 60px; padding: 0 var(--space-5); }
+  .zp-lp-hero .zp-logo { zoom: 0.875; }
+  /* Runda 6: o linie fina sub banda cu logo-uri desparte hero-ul de sectiunea urmatoare (aceeasi culoare ca
+     liniile dintre sectiuni de pe site) */
+  /* Runda 8: linia nu se vedea pe telefon in gri-ul neutru (#E4E4E7): conturul mai puternic din paleta (#D0CECB) */
+  .zp-lp-hero { border-bottom: var(--hairline) solid var(--color-border-strong); }
+
+  /* ---- 2. Banda „Joburi active”: carduri mici, cam un card si jumatate pe ecran ---- */
+  /* Runda 2 (feedback Cristian): sectiune mai ingusta, carduri mai inguste, fara „Vezi rolul” vizibil.
+     Linkul ramane in card (nevazut, inaltime 0): stratul lui ::after face in continuare tot cardul clicabil. */
+  /* Runda 7: sectiune mai aerisita, carduri mai late si mai mari (~72% din ecran) */
+  .zp-jobstrip--home { padding: var(--space-8) 0; }
+  .zp-jobstrip--home .zp-jobstrip__head { margin-bottom: var(--space-5); }
+  .zp-jobstrip__foot { margin-top: var(--space-3); }
+  .zp-jobstrip__track > li { width: 72vw; margin-right: var(--space-4); }
+  .zp-jobcard { padding: var(--space-5); }
+  .zp-jobcard__domain, .zp-jobcard__place { font-size: var(--fs-sm); }
+  .zp-jobcard__title { margin-top: var(--space-2); font-size: var(--fs-h4); }
+  .zp-jobcard__link { margin: 0; padding: 0; height: 0; font-size: 0; line-height: 0; }
+  .zp-jobcard__arrow { display: none; }
+  /* Runda 9: locatia coboara la baza cardului.
+     Runda 11: cardurile cu ~15% mai mici decat in runda 9 (latime 78vw -> 66vw, inaltime 196 -> 166px), mai apropiate
+     intre ele si banda cu ~25% mai rapida, ca urmatorul card sa vina mai repede. Sectiunea gri mai stransa, cu acelasi
+     spatiu sus si jos, ca titlul, cardurile si linkul sa stea la mijlocul ei. */
+  .zp-jobstrip--home { padding: var(--space-7) 0; }
+  .zp-jobstrip--home .zp-jobstrip__head { margin-bottom: var(--space-4); }
+  .zp-jobstrip__track > li { width: 66vw; margin-right: var(--space-3); }
+  .zp-jobcard { min-height: 166px; padding: var(--space-5); }
+  .zp-jobcard__title { margin-top: var(--space-2); }
+  .zp-jobcard__place { margin-top: auto; padding-top: var(--space-3); }
+  .zp-jobstrip--home.zp-jobstrip--moving .zp-jobstrip__track { animation-duration: calc(var(--zp-jobstrip-duration, 60s) * 0.75); }
+
+  /* ---- 3. Specializarile: runda 10 (31 dec 2026), la cererea lui Cristian, revin cardurile mari cu fotografie si titlul
+     alb peste imagine (stilul din site.css); randurile compacte au fost scoase ---- */
+
+  /* ---- 4. „Ce face Zebra People?”: fara fotografie, cifrele imediat sub text ---- */
+  .zp-home-proof .zp-scene { display: none; }
+  /* Runda 5: cifrele (6+, 200+) revin jos, dupa ultimul paragraf, pe un rand cu doua coloane, fiecare centrata in coloana ei;
+     titlul si paragrafele raman aliniate la stanga */
+  .zp-proof-split { display: flex; flex-direction: column; gap: var(--space-7); }
+  .zp-home-proof .zp-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); margin-top: 0; }
+  .zp-home-proof .zp-stats__item { align-items: center; text-align: center; }
+
+
+  /* ---- 5. Solutii: fara imaginea mare ---- */
+  .zp-home-sol .zp-sol-hero__img { display: none; }
+  .zp-home-sol .zp-sol-hero__panel { background: none; border-radius: 0; overflow: visible; }
+  .zp-home-sol .zp-sol-hero__content { padding: 0; }
+  /* Runda 5: fara carusel. Cele trei carduri una sub alta, in stilul compact al randurilor cu specializari (card alb, titlul
+     si, sub el, descrierea, sageata in dreapta; tot randul e link). Citatul magenta nu apare pe mobil.
+     Butonul „Află mai multe” de sub titlu e inlocuit, pe mobil, de linkul text „Vezi toate soluțiile →” de sub carduri. */
+  .zp-home-sol .zp-sol-hero__content .zp-btn { display: none; }
+  .zp-home-sol .zp-sol-cards__list { display: grid; gap: var(--space-3); }
+  .zp-home-sol .zp-sol-card {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: var(--space-4); align-items: center;
+    padding: var(--space-4); border-radius: var(--radius-card);
+  }
+  .zp-home-sol .zp-sol-card__title { grid-column: 1; grid-row: 1; font-size: var(--fs-h4); line-height: 1.3; }
+  .zp-home-sol .zp-sol-card__quote { display: none; }
+  .zp-home-sol .zp-sol-card__text { grid-column: 1; grid-row: 2; margin: var(--space-1) 0 0; font-size: var(--fs-sm); line-height: 1.5; }
+  .zp-home-sol .zp-sol-card__go { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 36px; height: 36px; }
+  .zp-home-sol .zp-sol-card__go::after { border-radius: var(--radius-card); }
+  .zp-sol-more { display: block; }
+  /* Runda 13: „Vezi toate soluțiile” in dreapta, ca „Vezi toate joburile”; ambele linkuri la jumatatea spatiului dintre
+     carduri si sfarsitul sectiunii (40px sus, 40px jos = padding-ul de jos al sectiunii) */
+  .zp-home-sol .zp-sol-more { margin-top: var(--space-7); text-align: right; }
+  .zp-home-sol { padding-bottom: var(--space-7); }
+  .zp-jobstrip--home .zp-jobstrip__foot { margin-top: calc(var(--space-7) - var(--space-1)); }
+  /* Runda 14: titlul „Joburi active” la jumatatea distantei dintre inceputul sectiunii gri si carduri (40px sus, 40px jos;
+     banda are 4px padding, scazuti aici) */
+  .zp-jobstrip--home .zp-jobstrip__head { margin-bottom: calc(var(--space-7) - var(--space-1)); }
+
+  /* ---- 6. Toate paragrafele de text la 16px (fara etichete, nume si roluri) ---- */
+  .zp-home p:not(.zp-founder__title):not(.zp-about__name):not(.zp-about__role):not(.zp-lp-hero__trust-label):not(.zp-res-post__serie):not(.zp-jobcard__domain):not(.zp-jobcard__place):not(.zp-sol-card__text) {
+    font-size: var(--fs-body);
+  }
+
+  /* ---- 7. Despre: card de autor (fotografie rotunda 72px + nume si rol), apoi textul ---- */
+  /* Runda 7: randul cu fotografia, numele si LinkedIn sta sub text (dupa „Despre noi →”), nu deasupra */
+  .zp-about { display: flex; flex-direction: column; gap: var(--space-6); }
+  .zp-about__aside { display: flex; align-items: center; gap: var(--space-4); }
+  .zp-about__photo { flex: none; width: 72px; height: 72px; max-width: none; aspect-ratio: 1; border-radius: var(--radius-pill); }
+  .zp-about__photo img { object-position: 50% 15%; }
+  .zp-about__signature {
+    flex: 1; flex-direction: row; align-items: center; justify-content: space-between;
+    gap: var(--space-3); margin: 0; max-width: none;
+  }
+  /* Runda 9: iconita LinkedIn imediat langa nume, nu impinsa in capatul randului */
+  .zp-about__signature { flex: none; justify-content: flex-start; gap: var(--space-4); }
+
+  /* ---- Runda 2: Resurse: fara subtitlu pe mobil, ramane doar titlul ---- */
+  .zp-home #resurse .zp-res-entries__sub { display: none; }
+  /* Runda 4: cele trei articole intr-un carusel cu scroll-snap, ca la Solutii */
+  .zp-home #resurse .zp-res-latest {
+    display: flex; gap: var(--space-4);
+    margin-inline: calc(-1 * var(--gutter)); padding: var(--space-1) var(--gutter) var(--space-2);
+    overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .zp-home #resurse .zp-res-latest::-webkit-scrollbar { display: none; }
+  /* Runda 9: carduri mai mici (se vede un card si mai mult de jumatate din urmatorul, deci se intelege ca se gliseaza),
+     plus buline sub carusel care arata articolul curent */
+  .zp-home #resurse .zp-res-post { flex: 0 0 62%; scroll-snap-align: start; }
+  .zp-home #resurse .zp-res-post__title { margin-top: var(--space-3); font-size: var(--fs-body); }
+  .zp-res-dots { display: flex; gap: var(--space-2); margin-top: var(--space-4); }
+  .zp-res-dots span {
+    width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-border-strong);
+    transition: transform var(--duration-base) var(--ease-spring);
+  }
+  .zp-res-dots span.is-on { background: var(--color-accent); transform: scale(1.25); }
+  .zp-home #resurse .zp-res-all { margin-top: var(--space-5); }
+
+  /* Runda 9: fara linia de deasupra CTA-ului final: ultima intrebare din FAQ are deja linia ei */
+  .zp-home .zp-section.zp-home-cta:not([class*="zp-section--"]) { border-top: 0; }
+
+  /* ---- Runda 7: toate titlurile de sectiune la fel: centrate, 28px, bold, randuri echilibrate.
+     CTA-ul final ramane aliniat la stanga in caseta lui (cerut in runda 1). ---- */
+  /* Runda 9: aliniate la stanga, ca textul de sub ele (titlul centrat peste text aliniat la stanga nu avea sens);
+     maximum 2 randuri: Specializari si Solutii primesc pe mobil titlul scurt. Doar titlul din hero ramane centrat. */
+  .zp-home #specializari-title, .zp-home #proof-title, .zp-home #solutii-title, .zp-home #despre-title,
+  .zp-home #joburi-title, .zp-home #resurse-title, .zp-home #faq-title {
+    margin-inline: 0; max-width: none; text-align: left; text-wrap: pretty;
+    font-family: var(--font-display); font-size: var(--h2-std); font-weight: var(--fw-bold);
+    line-height: 1.18; letter-spacing: var(--tracking-tight);
+  }
+  .zp-home-sol .zp-sol-hero__content { align-items: stretch; }
+  .zp-m-full { display: none; }
+  .zp-m-short { display: inline; }
+
+  /* ---- 8. CTA final: titlu, text, bife, apoi butonul; totul aliniat la stanga ---- */
+  .zp-cta-split { gap: 0; }
+  .zp-cta-split__main { display: contents; }
+  .zp-cta-split__title { order: 1; white-space: nowrap; }
+  .zp-cta-title--full { display: none; }
+  .zp-cta-title--short { display: inline; }
+  .zp-cta-split__text { order: 2; }
+  .zp-cta-split__list { order: 3; margin-top: var(--space-6); }
+  .zp-cta-split__btn { order: 4; width: auto; margin-top: var(--space-6); }
+
+  /* ---- Runda 14: un singur sistem de spatii pe mobil (cerut de Cristian: „totul centrat, profi aranjat”) ----
+     40px: marginea de sus si de jos a fiecarei sectiuni; titlu -> carduri/banda/lista; continut -> link „Vezi toate …”;
+           link -> sfarsitul sectiunii (linkul sta la mijloc); text -> cifre / card de autor.
+     24px: titlu -> primul paragraf; ultimul paragraf -> link text („Despre noi”).
+     16px: paragraf -> paragraf; carusel -> buline. */
+  .zp-home .zp-home-proof__inner { padding-top: var(--space-7); }
+  .zp-home-sol .zp-sol-hero__panel + .zp-sol-cards__list { margin-top: var(--space-7); }
+  .zp-about { gap: var(--space-7); }
+  .zp-about__intro { gap: var(--space-4); }
+  .zp-home .zp-about__intro .zp-h2 { margin-bottom: var(--space-2); }
+  .zp-about__more { margin-top: var(--space-2); }
+  .zp-home #resurse .zp-res-entries__head { margin-bottom: calc(var(--space-7) - var(--space-1)); }
+  .zp-home #resurse .zp-res-latest { margin-top: 0; }
+  .zp-home #resurse .zp-res-all { justify-content: flex-end; margin-top: var(--space-7); }
+  .zp-home #intrebari-frecvente .zp-section__head { margin-bottom: var(--space-7); }
+  /* FAQ si CTA-ul final sunt pe acelasi fundal, fara linie intre ele: 40px de la ultima intrebare la caseta neagra (nu 80) */
+  .zp-home .zp-section.zp-home-cta:not([class*="zp-section--"]) { padding-top: 0; }
+}
