@@ -1,2 +1,20 @@
-# Fisiere de lucru care nu trebuie publicate pe site
+# Fisiere de lucru care nu trebuie publicate pe site (actualizat 31 dec 2026, la lansarea revamp-2026).
+# Pe site raman doar paginile, assets/, brand_assets/, resurse/, en/, plus robots.txt, sitemap.xml, llms.txt,
+# fisierul de verificare Google si vercel.json. package.json ramane, ca deploy-ul sa se comporte ca inainte.
 _originale/
+
+# Pagini de test si previzualizari (au noindex; nu se publica)
+index-test.html
+test-*.html
+
+# Notite interne, surse de continut si traduceri (se compileaza in pagini, nu se servesc)
+BRIEF-REPOZITIONARE.md
+CLAUDE.md
+docs/
+data/
+i18n/
+partials/
+
+# Scripturile de build si de captura (ruleaza local)
+*.mjs
+temporary screenshots/

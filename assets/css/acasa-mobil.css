@@ -1,6 +1,6 @@
 /* ==========================================================================
-   TEST, 31 dec 2026: homepage-ul pe mobil. Incarcat doar pe index-test.html, dupa site.css.
-   Totul e in media query-ul de mobil: desktopul ramane identic.
+   Homepage-ul pe mobil (31 dec 2026, aprobat si mutat pe index.html; il incarca si index-test.html), dupa site.css.
+   Majoritatea regulilor sunt in media query-ul de mobil; cele marcate „Toate latimile” se aplica si pe desktop.
    Doar culorile, fonturile si spatiile din tokens.css. Niciun text schimbat.
    ========================================================================== */
 
@@ -15,12 +15,11 @@
 }
 
 /* ---- Toate latimile (runda 4): „Joburi active” e o singura sectiune, mai jos in pagina: banda care se deruleaza, cu
-   titlul de sectiune, in locul listei cu randuri. Lista ramane in HTML, ascunsa (sursa cardurilor). Banda se opreste la
-   hover (site.css) si cat timp e atinsa pe telefon (clasa is-paused, din scriptul din pagina). ---- */
+   titlul de sectiune, in locul listei cu randuri. Lista ramane in HTML, ascunsa (sursa cardurilor). Banda se poate trage
+   cu degetul si se opreste la atingere si la hover (zpStripSwipe in site.js). ---- */
 .zp-jobstrip--home { padding: var(--space-section) 0; }
 .zp-jobstrip--home .zp-jobstrip__head { margin-bottom: var(--space-6); }
 .zp-jobstrip--home .zp-jobs[hidden] { display: none; }
-.zp-jobstrip.is-paused .zp-jobstrip__track { animation-play-state: paused; }
 /* Runda 5: linkul „Vezi toate soluțiile →” de sub cardurile de Solutii apare doar pe mobil */
 .zp-sol-more { display: none; margin-top: var(--space-5); }
 /* Runda 14: „Vezi toate joburile” are acelasi stil ca „Vezi toate soluțiile” (aceeasi clasa .zp-link-arrow in HTML) */

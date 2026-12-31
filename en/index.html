@@ -36,6 +36,8 @@
 <!-- /zp:head -->
   <!-- Serif italic doar pentru „România” din titlul hero-ului (29 dec 2026) -->
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
+  <!-- Homepage-ul (mobil si cateva ajustari pe toate latimile), aprobat 31 dec 2026. In afara blocului zp:head, ca build-chrome sa nu-l stearga -->
+  <link rel="stylesheet" href="/assets/css/acasa-mobil.css">
 
   <script type="application/ld+json">
     {
@@ -300,7 +302,8 @@
       </div>
     </div>
     <div class="zp-lp-hero__trust">
-      <p class="zp-lp-hero__trust-label" lang="en"><span>Trusted by entrepreneurial companies, start&#8209;ups, investment funds and Fortune 500 companies</span></p>
+      <!-- „Trusted by” fix, tipurile de companii se schimba pe rand (acelasi script zp-rot ca pe Despre). Fraza intreaga ramane pentru Google si cititoarele de ecran. -->
+      <p class="zp-lp-hero__trust-label" lang="en"><span class="zp-visually-hidden">Trusted by entrepreneurial companies, start&#8209;ups, investment funds and Fortune 500 companies</span><span class="zp-lp-trust" aria-hidden="true"><span class="zp-lp-trust__fixed">Trusted by</span><span class="zp-rot zp-lp-trust__rot" data-zp-rot><span class="zp-rot__word is-in">entrepreneurial companies</span><span class="zp-rot__word">start&#8209;ups</span><span class="zp-rot__word">investment funds</span><span class="zp-rot__word">Fortune 500 companies</span></span></span></p>
       <div class="zp-marquee">
         <ul class="zp-marquee__track" aria-label="Clients we have worked with">
           <li><span class="zp-logo" role="img" aria-label="Avon" style="--logo:url('/brand_assets/clienti/avon.png');width:116px;height:26px"></span></li>
@@ -336,25 +339,13 @@
     </div>
   </section>
 
-  <!-- Banda „Joburi active”: cardurile sunt construite de site.js din lista #joburi-active (aceeasi sursa); ascunsa fara JavaScript sau fara joburi -->
-  <section class="zp-jobstrip" aria-labelledby="jobstrip-title" hidden data-zp-jobstrip>
-    <div class="zp-container zp-jobstrip__head">
-      <h2 class="zp-jobstrip__title" id="jobstrip-title">Current vacancies</h2>
-    </div>
-    <div class="zp-jobstrip__viewport" data-zp-jobstrip-viewport>
-      <ul class="zp-jobstrip__track" data-zp-jobstrip-track></ul>
-    </div>
-    <div class="zp-container zp-jobstrip__foot">
-      <a class="zp-jobstrip__all" href="/en/jobs.html">See all vacancies <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
 
   <!-- Specializarile (imediat dupa „Joburi active”): titlul de brand si trei carduri (fotografie 4:3, titlu cu sageata;
        tot cardul e link). -->
   <section class="zp-section zp-home-specs" id="specializari" aria-labelledby="specializari-title">
     <div class="zp-container">
       <div class="zp-home-specs__head">
-        <h2 class="zp-h2" id="specializari-title">Specialist recruitment for <span class="zp-home-specs__accent">sales and finance</span> roles in Romania.</h2>
+        <h2 class="zp-h2" id="specializari-title"><span class="zp-m-full">Specialist recruitment for <span class="zp-home-specs__accent">sales and finance</span> roles in Romania.</span><span class="zp-m-short">Your specialist for <span class="zp-home-specs__accent">sales and finance</span>.</span></h2>
       </div>
       <!-- Specializarile: fotografii cu titlul mare, alb, centrat peste imagine -->
       <ul class="zp-home-specs__list">
@@ -406,20 +397,6 @@
       </dl>
         </div>
       </div>
-      <!-- Perspectiva fondatorului si CTA-ul (mutate aici din banda magenta „Înțelegem businessul…”, scoasa pe 31 dec 2026) -->
-      <figure class="zp-founder">
-        <img src="/brand_assets/founder-cristian-tuica-6-web.jpg" alt="" width="64" height="64" loading="lazy">
-        <div class="zp-founder__body">
-          <p class="zp-founder__title">Business experience, applied to recruitment.</p>
-          <blockquote class="zp-founder__quote">
-            <p>“My experience in corporate banking and management consulting brought me close to entrepreneurs and leadership teams, in environments with high expectations and pressure on results. Today I use that perspective to understand what results the person we recruit has to deliver and in what context they can perform.”</p>
-          </blockquote>
-          <figcaption class="zp-founder__author"><span class="zp-founder__name">Cristian Tuica</span> · Talent Partner, Zebra People</figcaption>
-        </div>
-      </figure>
-      <div class="zp-home-proof__action">
-        <button class="zp-btn zp-btn--primary" type="button" data-zp-open-form>I want to hire</button>
-      </div>
     </div>
   </section>
 
@@ -431,30 +408,35 @@
       <div class="zp-sol-hero__panel">
         <img class="zp-sol-hero__img" src="/brand_assets/solutii-hero-rece.jpg" srcset="/brand_assets/solutii-hero-900-rece.jpg 900w, /brand_assets/solutii-hero-rece.jpg 1774w" sizes="(min-width: 1200px) 1120px, 100vw" alt="" width="1774" height="887" loading="lazy">
         <div class="zp-sol-hero__content">
-          <h2 class="zp-sol-hero__title" id="solutii-title">Recruitment and consulting solutions for your company</h2>
+          <h2 class="zp-sol-hero__title" id="solutii-title"><span class="zp-m-full">Recruitment and consulting solutions for your company</span><span class="zp-m-short">Recruitment and consulting for your company</span></h2>
           <a class="zp-btn zp-btn--primary" href="/en/solutions.html">Learn more</a>
         </div>
       </div>
       <ul class="zp-sol-cards__list">
         <li class="zp-sol-card">
+          <p class="zp-sol-card__label">For one-off hires</p>
           <h3 class="zp-sol-card__title">Contingency recruitment</h3>
           <p class="zp-sol-card__quote">“We need outside expertise for this role.”</p>
-          <p class="zp-sol-card__text">We take on the search and selection for roles you don’t have the time or expertise to cover.</p>
+          <p class="zp-sol-card__text"><span class="zp-m-full">We take on the search and selection for roles you don’t have the time or expertise to cover.</span><span class="zp-m-short">We take on the search and candidate assessment for one specific position.</span></p>
           <a class="zp-sol-card__go" href="/en/contingency-recruitment.html"><span class="zp-visually-hidden">About contingency recruitment</span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
         </li>
         <li class="zp-sol-card">
+          <p class="zp-sol-card__label">For recurring hires</p>
           <h3 class="zp-sol-card__title">Fractional recruiting</h3>
           <p class="zp-sol-card__quote">“We have more hiring than we can handle in-house.”</p>
-          <p class="zp-sol-card__text">We work as an extension of your team and take on your priority hires, without an in-house recruiter.</p>
+          <p class="zp-sol-card__text"><span class="zp-m-full">We work as an extension of your team and take on your priority hires, without an in-house recruiter.</span><span class="zp-m-short">We extend your team’s recruiting capacity, without you hiring an additional recruiter.</span></p>
           <a class="zp-sol-card__go" href="/en/fractional-recruiting.html"><span class="zp-visually-hidden">About fractional recruiting</span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
         </li>
         <li class="zp-sol-card">
+          <p class="zp-sol-card__label">For in-house teams</p>
           <h3 class="zp-sol-card__title">Recruitment consulting</h3>
           <p class="zp-sol-card__quote">“We lose too much time on repetitive tasks.”</p>
-          <p class="zp-sol-card__text">We organise your selection process and cut manual work with tools and automation.</p>
+          <p class="zp-sol-card__text"><span class="zp-m-full">We organise your selection process and cut manual work with tools and automation.</span><span class="zp-m-short">We improve candidate assessment and reduce manual work through tools and automation.</span></p>
           <a class="zp-sol-card__go" href="/en/recruitment-consulting.html"><span class="zp-visually-hidden">About recruitment consulting</span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
         </li>
       </ul>
+      <!-- Runda 5 (31 dec 2026): pe mobil, linkul text inlocuieste butonul „Află mai multe” de sub titlu; runda 15: „Compară serviciile de recrutare”, duce la tabelul de comparatie de pe Solutii -->
+      <p class="zp-sol-more"><a class="zp-link-arrow" href="/en/solutions.html#compare-title">Compare recruitment services <span class="zp-link-arrow__icon" aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
@@ -463,9 +445,9 @@
     <div class="zp-container zp-about">
       <div class="zp-about__intro">
         <h2 class="zp-h2" id="despre-title">Recruitment from a business perspective.</h2>
-        <p>I’m Cristian Tuica, Talent Partner at Zebra People. Since 2021 I have been recruiting specialists, managers and directors for companies in Romania and Europe.</p>
-        <p>My background in corporate banking and management consulting allows me to discuss with leadership teams the objectives of a position, the responsibilities it involves and the experience needed to take them on.</p>
-        <p class="zp-about__more"><a href="/en/about.html">About us <span aria-hidden="true">→</span></a></p>
+        <p>I’m Cristian Tuica, founder of Zebra People. Since 2021 I have been recruiting specialists, managers and directors for companies in Romania and across Europe.</p>
+        <p>Before recruitment, I worked in corporate banking and management consulting, alongside entrepreneurs and leadership teams. That experience shaped how I see recruitment. Before starting a search, I want to understand how the company works, what its goals are and what contribution it expects from the new hire.</p>
+        <p class="zp-about__more"><a href="/en/about.html">About Zebra People <span aria-hidden="true">→</span></a></p>
       </div>
 
       <div class="zp-about__aside">
@@ -487,15 +469,20 @@
 
   <!-- Studii de caz: ascunse la lansare (brief, sectiunea 4). Nu exista text aprobat. -->
 
-  <!-- Joburi active -->
-  <section class="zp-section" id="joburi-active" aria-labelledby="joburi-title">
+  <!-- Joburi active (31 dec 2026): banda care se deruleaza, in locul listei cu randuri; se poate trage cu degetul (zpStripSwipe in site.js).
+       Cardurile le construieste site.js din lista ascunsa de mai jos (aceeasi sursa, actualizata de build-jobs.mjs). -->
+  <section class="zp-jobstrip zp-jobstrip--home" id="joburi-active" aria-labelledby="joburi-title" hidden data-zp-jobstrip>
+    <div class="zp-container zp-jobstrip__head">
+      <h2 class="zp-h2" id="joburi-title">Current vacancies</h2>
+    </div>
+    <div class="zp-jobstrip__viewport" data-zp-jobstrip-viewport>
+      <ul class="zp-jobstrip__track" data-zp-jobstrip-track></ul>
+    </div>
+    <div class="zp-container zp-jobstrip__foot">
+      <a class="zp-link-arrow" href="/en/jobs.html">See all vacancies <span class="zp-link-arrow__icon" aria-hidden="true">→</span></a>
+    </div>
     <div class="zp-container">
-      <div class="zp-section__head zp-section__head--center">
-        <h2 class="zp-h2" id="joburi-title">Current vacancies</h2>
-      </div>
-      <!-- Lista e generata de build-jobs.mjs: joburile din data/joburi-homepage.json, in ordinea de acolo (maximum 6).
-           Titlul, modul de lucru si locatia vin din blocul zp-job al fiecarei pagini de job. Banda de sub hero citeste aceasta lista. -->
-      <ul class="zp-jobs">
+      <ul class="zp-jobs" hidden>
 <!-- zp:jobs-home -->
         <li data-category="sales"><a class="zp-job" href="/en-job-area-sales-manager-b2b-sud-est.html"><span class="zp-job__body"><span class="zp-job__title">Area Sales Manager B2B — South-East Region</span><span class="zp-job__meta">Field-based · East &amp; South-East</span></span><span class="zp-job__arrow" aria-hidden="true">↗</span></a></li>
         <li data-category="finance"><a class="zp-job" href="/en-job-senior-financial-controller.html"><span class="zp-job__body"><span class="zp-job__title">Senior Financial Controller</span><span class="zp-job__meta">On-site · Piața Victoriei, Bucharest</span></span><span class="zp-job__arrow" aria-hidden="true">↗</span></a></li>
@@ -505,9 +492,6 @@
         <li data-category="sales"><a class="zp-job" href="/en-job-business-development-manager-saas.html"><span class="zp-job__body"><span class="zp-job__title">Business Development Manager (SaaS)</span><span class="zp-job__meta">Remote · Romania</span></span><span class="zp-job__arrow" aria-hidden="true">↗</span></a></li>
 <!-- /zp:jobs-home -->
       </ul>
-      <div class="zp-jobs__more">
-        <a class="zp-btn zp-btn--secondary" href="/en/jobs.html">See all vacancies</a>
-      </div>
     </div>
   </section>
 
@@ -571,7 +555,7 @@
     <div class="zp-container">
       <div class="zp-cta-split">
         <div class="zp-cta-split__main">
-          <h2 class="zp-cta-split__title" id="cta-title">Have an important role to fill?</h2>
+          <h2 class="zp-cta-split__title" id="cta-title"><span class="zp-cta-title--full">Have an important role to fill?</span><span class="zp-cta-title--short">Have a role to fill?</span></h2>
           <p class="zp-cta-split__text">From recruiting a key position to developing your team and improving internal processes, we find the right way to work together.</p>
           <a class="zp-btn zp-btn--primary zp-cta-split__btn" href="https://calendly.com/cristian-tuica-zebramarket/introduction-call-meet-zebra-people" target="_blank" rel="noopener"><span>Schedule a call<svg class="zp-cta-split__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span class="zp-visually-hidden"> (opens in a new tab)</span></a>
         </div>
@@ -692,5 +676,20 @@
 </dialog>
 <!-- /zp:form -->
 
+<!-- Bulinele caruselului Resurse (mobil, 31 dec 2026) -->
+<script>
+(function () {
+  var list = document.querySelector('#resurse .zp-res-latest'), dots = document.querySelector('[data-zp-res-dots]');
+  if (!list || !dots) return;
+  var posts = list.querySelectorAll('.zp-res-post');
+  posts.forEach(function () { dots.appendChild(document.createElement('span')); });
+  function mark() {
+    var max = list.scrollWidth - list.clientWidth, i = 0;
+    if (max > 0) i = Math.round((list.scrollLeft / max) * (posts.length - 1));
+    dots.querySelectorAll('span').forEach(function (d, k) { d.classList.toggle('is-on', k === i); });
+  }
+  list.addEventListener('scroll', mark, { passive: true }); mark();
+})();
+</script>
 </body>
 </html>
