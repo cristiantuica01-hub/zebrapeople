@@ -4458,3 +4458,6 @@ a.zp-rcard:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
 /* Bifele din hero (Soluții + Expertiză), 30–31 dec 2026, cerut de Cristian: fara cuvinte ingrosate, tot textul la grosime normala,
    ca pe Fracțional și Consultanță. Etichetele <strong> raman in HTML; aici doar nu se mai ingroasa. */
 main .zp-co-hero__list.zp-co-hero__list strong { font-weight: inherit; }
+
+/* 31 dec 2026: randul gri sub titlul cardurilor din seria pentru angajatori („Un proces de recrutare mai bun, partea 3”), ca pe Acasa */
+.zp-rcard__serie { margin-top: var(--space-2); font-size: var(--fs-sm); font-weight: var(--fw-regular); line-height: 1.45; color: var(--color-text-muted); }

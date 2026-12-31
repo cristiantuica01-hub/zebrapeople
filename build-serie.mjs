@@ -61,6 +61,13 @@ const titluHtml = (a) => eCand(a)
   ? (a.titluRand2 ? `<span class="zp-title2__serie">${esc(a.titluRand1)}</span> <span class="zp-title2__parte">${esc(a.titluRand2)}</span>` : esc(a.titluRand1 || a.titlu))
   : titlu2(a);
 
+// Cardurile mici (Cristian, 31 dec 2026): la articolele seriei titlul e doar subiectul, iar seria si partea merg intr-un rand
+// gri sub titlu, ca pe Acasa; altfel titlul pe trei bucati se intindea pe 4 randuri. scurt = doar „Partea N” (sub titlul seriei).
+const cardCap = (a, tag, scurt) => eCand(a)
+  ? `<${tag} class="zp-rcard__title zp-title2">${titluHtml(a)}</${tag}>`
+  : `<${tag} class="zp-rcard__title">${esc(a.subiect)}</${tag}>
+              <p class="zp-rcard__serie">${scurt ? `Partea ${a.nr}` : `${esc(data.serie)}, partea ${a.nr}`}</p>`;
+
 function seriesSteps(curent) {
   const items = [];
   for (let n = 1; n <= data.total; n++) {
@@ -204,7 +211,7 @@ function related(art) {
     const inner = `
             <div class="zp-rcard__media"><img class="zp-rcard__img" src="${a.imagine}" alt="" width="1200" height="800"${poz(a)} loading="lazy" decoding="async"></div>
             <div class="zp-rcard__body">
-              <h3 class="zp-rcard__title zp-title2">${titlu2(a)}</h3>
+              ${cardCap(a, 'h3', true)}
               <p class="zp-rcard__text">${esc(a.descriere)}</p>
             </div>`;
     return a.url
@@ -412,7 +419,7 @@ function hubList(lista = articole) {
         <li><a class="zp-rcard" href="${a.url}">
           <div class="zp-rcard__media"><img class="zp-rcard__img" src="${a.imagine}" alt="" width="${a.imagineLatime}" height="${a.imagineInaltime}"${poz(a)} loading="lazy" decoding="async"></div>
           <div class="zp-rcard__body">
-            <h2 class="zp-rcard__title zp-title2">${titluHtml(a)}</h2>
+            ${cardCap(a, 'h2')}
             <p class="zp-rcard__text">${esc(a.descriere)}</p>
           </div>
         </a></li>`).join('')}
