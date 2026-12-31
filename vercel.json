@@ -10,6 +10,26 @@
       "source": "/en.html",
       "destination": "/en/",
       "permanent": true
+    },
+    {
+      "source": "/blog.html",
+      "destination": "/resurse.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/resurse.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog-ce-cauta-recrutorii-intr-un-cv.html",
+      "destination": "/resurse-candidati.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog-cum-scurtezi-procesul-de-recrutare.html",
+      "destination": "/resurse-angajatori.html",
+      "permanent": true
     }
   ]
 }
