@@ -4512,7 +4512,8 @@ main .zp-co-hero__list.zp-co-hero__list strong { font-weight: inherit; }
 
 /* „Ce face Zebra People?”: cartonasul fondatorului si butonul, mutate aici din banda magenta (scoasa 31 dec 2026) */
 .zp-home-proof .zp-founder { margin-top: var(--space-8); border: var(--hairline) solid var(--color-border-neutral); }
-.zp-home-proof__action { display: flex; justify-content: center; margin-top: var(--space-6); }
+/* Butonul fix la jumatate intre cartonas si sfarsitul sectiunii: acelasi spatiu deasupra si dedesubt (cerut 31 dec 2026) */
+.zp-home-proof__action { display: flex; justify-content: center; margin-top: var(--space-section-tight); }
 @media (max-width: 599px) { .zp-home-proof__action .zp-btn { width: 100%; } }
 
 /* Acasa: distante mai mici intre sectiuni (31 dec 2026, cerut de Cristian) — toate sectiunile folosesc spatiul „tight”
