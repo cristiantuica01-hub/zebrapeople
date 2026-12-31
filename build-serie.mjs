@@ -19,6 +19,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
+// Iconita LinkedIn langa numele autorului (31 dec 2026), daca autorul are „linkedin” in date
+const liIcon = (a) => (a.linkedin ? `<a class="zp-art__li" href="${a.linkedin}" target="_blank" rel="noopener" aria-label="${a.nume} pe LinkedIn (se deschide într-o filă nouă)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>` : '');
+// Linkurile externe din CTA (ex. Calendly, din 31 dec 2026) se deschid intr-o fila noua
+const ext = (u) => (/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '');
 const SITE = 'https://www.zebrapeople.ro';
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/serie-proces-recrutare.json'), 'utf8'));
 const articole = [...data.articole].sort((a, b) => a.nr - b.nr);
@@ -138,7 +142,7 @@ const ctaBloc = (cta) => `
         <div class="zp-cta-split__main">
           <h2 class="zp-cta-split__title" id="cta-titlu">${esc(cta.titlu)}</h2>
           <p class="zp-cta-split__text">${esc(cta.descriere)}</p>
-          <a class="zp-btn zp-btn--primary zp-cta-split__btn" href="${cta.url}"><span>${esc(cta.buton)}<svg class="zp-cta-split__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
+          <a class="zp-btn zp-btn--primary zp-cta-split__btn" href="${cta.url}"${ext(cta.url)}><span>${esc(cta.buton)}<svg class="zp-cta-split__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
         </div>
       </div>
     </section>
@@ -151,7 +155,7 @@ const ctaDiscret = (cta) => !cta ? '' : `
       <div class="zp-art__cta-card">
         <h2 class="zp-art__cta-title" id="cta-titlu">${esc(cta.titlu)}</h2>
         <p class="zp-art__cta-text">${esc(cta.descriere)}</p>
-        <a class="zp-btn zp-art__cta-btn" href="${esc(cta.url)}">${esc(cta.buton)} <span aria-hidden="true">→</span></a>
+        <a class="zp-btn zp-art__cta-btn" href="${esc(cta.url)}"${ext(cta.url)}>${esc(cta.buton)} <span aria-hidden="true">→</span></a>
       </div>
     </section>
 `;
@@ -182,7 +186,7 @@ ${cta ? `
       <div class="zp-art__cta-card">
         <h2 class="zp-art__cta-title" id="cta-titlu">${esc(cta.titlu)}</h2>
         <p class="zp-art__cta-text">${esc(cta.descriere)}</p>
-        <a class="zp-btn zp-art__cta-btn" href="${cta.url}">${esc(cta.buton)} <span aria-hidden="true">→</span></a>
+        <a class="zp-btn zp-art__cta-btn" href="${cta.url}"${ext(cta.url)}>${esc(cta.buton)} <span aria-hidden="true">→</span></a>
       </div>
     </section>
 ` : ''}`;
@@ -256,7 +260,7 @@ function page(art) {
       inLanguage: 'ro',
       url,
       mainEntityOfPage: url,
-      author: { '@type': 'Person', name: a.nume, jobTitle: a.rol, url: abs(a.url) },
+      author: { '@type': 'Person', name: a.nume, jobTitle: a.rol, url: abs(a.url), ...(a.linkedin ? { sameAs: [a.linkedin] } : {}) },
       publisher: { '@id': `${SITE}/#organization`, '@type': 'EmploymentAgency', name: 'Zebra People', url: `${SITE}/` },
       ...(serie ? { isPartOf: { '@type': 'CreativeWorkSeries', name: data.serie }, position: art.nr } : {}),
       ...(r ? { associatedMedia: { '@type': 'DigitalDocument', name: r.titlu, encodingFormat: MIME_DOC[path.extname(r.fisier)] || 'application/octet-stream', url: abs(r.fisier) } } : {}),
@@ -329,12 +333,7 @@ ${LAYOUT_TEST ? '' : `      <div class="zp-art__series">
         </ol>
       </div>
 `}
-${LAYOUT_TEST ? `      <div class="zp-art__meta">
-        <img class="zp-art__avatar" src="${a.foto}" alt="" width="44" height="44">
-        <p class="zp-art__byline"><span>Scris de <a href="${a.url}">${esc(a.nume)}</a></span><span>${esc(a.rol)}</span></p>
-        <span class="zp-art__date">${minuteCitire(continut)}</span>
-      </div>
-` : `      <div class="zp-art__meta">
+${LAYOUT_TEST ? '' : `      <div class="zp-art__meta">
         <img class="zp-art__avatar" src="${a.foto}" alt="" width="44" height="44">
         <p class="zp-art__byline"><a href="${a.url}">${esc(a.nume)}</a><span>${esc(a.rol)}</span></p>
         <time class="zp-art__date" datetime="${art.data}">${dataRo(art.data)}</time>
@@ -342,7 +341,13 @@ ${LAYOUT_TEST ? `      <div class="zp-art__meta">
 `}    </header>
 
     <figure class="zp-container zp-art__hero">
-      <img src="${art.imagine}" alt="${esc(art.imagineAlt)}" width="${art.imagineLatime}" height="${art.imagineInaltime}"${poz(art)} fetchpriority="high" decoding="async">
+${LAYOUT_TEST ? `      <div class="zp-art__meta zp-art__meta--sus">
+        <img class="zp-art__avatar" src="${a.foto}" alt="" width="28" height="28">
+        <p class="zp-art__byline">Scris de&nbsp;<a href="${a.url}">${esc(a.nume)}</a>${liIcon(a)}<span class="zp-art__rol" aria-hidden="true">–</span>${esc(a.rol)}</p>
+        <span class="zp-art__sep" aria-hidden="true"></span>
+        <span class="zp-art__date"><time datetime="${art.data}">${dataRo(art.data)}</time>${art.dataModificare && art.dataModificare !== art.data ? ` · actualizat pe <time datetime="${art.dataModificare}">${dataRo(art.dataModificare)}</time>` : ''} · ${minuteCitire(continut)}</span>
+      </div>
+` : ''}      <img src="${art.imagine}" alt="${esc(art.imagineAlt)}" width="${art.imagineLatime}" height="${art.imagineInaltime}"${poz(art)} fetchpriority="high" decoding="async">
     </figure>
 ${LAYOUT_TEST && serie ? timeline(art) : ''}
     <div class="zp-container zp-art__body">

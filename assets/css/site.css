@@ -727,38 +727,37 @@ body.zp {
 .zp-sol-cards { padding: 0 0 var(--space-section-tight); }
 /* Pe Solutii, cardurile vin dupa banda cu clienti: acelasi spatiu deasupra ca dedesubt */
 .zp-logos-band + .zp-sol-cards { padding-top: var(--space-section-tight); }
+/* Cardurile Solutii (Acasa + Solutii), decise 31 dec 2026: titlu 22 semibold antracit, situatia clientului 17 medium magenta
+   (max 2 randuri), descriere 16 regular gri (max 3 randuri), link discret = cerc cu sageata, fara text vizibil.
+   De la 1024px randurile sunt aliniate intre carduri (subgrid). Tot cardul e clicabil. */
 .zp-sol-cards__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); }
-@media (min-width: 900px) { .zp-sol-cards__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .zp-sol-cards__list { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); row-gap: 0; } }
 .zp-sol-card {
-  position: relative; display: flex; flex-direction: column;
-  padding: 2rem; border: var(--hairline) solid var(--color-border-neutral); border-radius: var(--radius-lg);
+  position: relative; display: grid; grid-template-rows: auto auto auto 1fr;
+  padding: 32px; border: var(--hairline) solid var(--color-border-neutral); border-radius: var(--radius-lg);
   background: var(--color-bg); transition: border-color var(--duration-base) var(--ease-out);
 }
-.zp-sol-card__label {
-  font-family: var(--font-display); font-size: var(--fs-xs); font-weight: var(--fw-bold);
-  letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--color-accent-press);
-}
+@media (min-width: 1024px) { .zp-sol-card { grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; } }
+@media (max-width: 599px) { .zp-sol-card { padding: 28px; } }
 .zp-sol-card__title {
-  margin-top: var(--space-3);
-  font-family: var(--font-display); font-size: 1.5rem; font-weight: var(--fw-bold);
+  margin: 0; font-family: var(--font-display); font-size: 1.375rem; font-weight: var(--fw-semibold);
   line-height: 1.25; letter-spacing: var(--tracking-snug); color: var(--color-text);
 }
-.zp-sol-card__text { margin: var(--space-3) 0 var(--space-5); font-size: var(--fs-body); line-height: 1.6; color: var(--color-text-muted); }
-/* Link inline: daca se rupe pe doua randuri, sageata ramane lipita de ultimul cuvant */
-.zp-sol-card__link {
-  margin-top: auto; display: block;
-  font-family: var(--font-display); font-size: var(--fs-body); font-weight: var(--fw-semibold);
-  color: var(--color-accent-press); text-decoration: none;
+.zp-sol-card__quote { margin: 12px 0 0; font-family: var(--font-body); font-size: 1.0625rem; font-weight: var(--fw-medium); line-height: 1.45; color: var(--color-accent-press); }
+.zp-sol-card__text { margin: 12px 0 20px; font-family: var(--font-body); font-size: 1rem; font-weight: var(--fw-regular); line-height: 1.6; color: var(--color-text-muted); }
+.zp-sol-card__go {
+  align-self: end; justify-self: end; display: inline-grid; place-items: center; width: 40px; height: 40px;
+  border-radius: 999px; border: var(--hairline) solid var(--color-border-neutral); color: var(--color-text); text-decoration: none;
 }
-/* Tot cardul e clicabil prin link */
-.zp-sol-card__link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-lg); }
-.zp-sol-card__arrow { display: inline-block; margin-left: 0.25em; transition: transform var(--duration-base) var(--ease-spring); }
+.zp-sol-card__go::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-lg); }
+.zp-sol-card__go svg { transition: transform var(--duration-base) var(--ease-spring); }
 .zp-sol-card:hover { border-color: var(--color-accent); }
-.zp-sol-card:hover .zp-sol-card__arrow { transform: translateX(4px); }
+.zp-sol-card:hover .zp-sol-card__go { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+.zp-sol-card:hover .zp-sol-card__go svg { transform: translate(1px, -1px); }
 .zp-sol-card:active { background: var(--color-surface-tint); }
-.zp-sol-card__link:focus-visible { outline: none; }
-.zp-sol-card:has(.zp-sol-card__link:focus-visible) { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
-@media (max-width: 599px) { .zp-sol-card { padding: var(--space-5); } }
+.zp-sol-card:active .zp-sol-card__go { background: var(--color-accent-press); border-color: var(--color-accent-press); }
+.zp-sol-card__go:focus-visible { outline: none; }
+.zp-sol-card:has(.zp-sol-card__go:focus-visible) { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
 
 /* Sectiunea cu tabelul comparativ: fundal gri foarte pal, uniform (15 dec 2026) */
 .zp-sol-compare { padding: var(--space-section-tight) 0; background: #F5F6F8; }
@@ -998,6 +997,8 @@ a.zp-cmp__name:active { color: var(--color-text); }
 @keyframes zp-dialog-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
 .zp-dialog__inner { padding: var(--space-6); }
 .zp-dialog__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-5); }
+/* Alternativa la formular: programarea directa in Calendly (31 dec 2026) */
+.zp-form__alt { margin: calc(var(--space-5) * -0.5) 0 var(--space-5); font-size: var(--fs-sm); line-height: 1.5; color: var(--color-text-muted); }
 .zp-dialog__close {
   width: 40px; height: 40px; flex-shrink: 0;
   display: inline-flex; align-items: center; justify-content: center;
@@ -2536,6 +2537,8 @@ a.zp-res-post:focus-visible { outline: var(--focus-ring); outline-offset: 4px; }
 /* Hero: compozitia de pe Recrutare fracțională. Stetoscopul sta intreg pe un gri-albastru din tonul fotografiilor „-rece”;
    fundalul alb al imaginii dispare prin multiply. Coloana de text e mai lata, ca bifele sa stea pe un singur rand. */
 .zp-co-hero__list.zp-co-hero__list { margin-top: 1.75rem; }
+/* Bifele din hero (Soluții + Expertiză), 30 dec 2026, test cerut de Cristian: textul la grosime normală (400), doar cuvintele-cheie <strong> raman ingrosate */
+.zp-co-hero__list.zp-co-hero__list { font-weight: var(--fw-regular, 400); }
 .zp-co-hero .zp-sf-hero__media { background: #C7D3D9; }
 .zp-co-hero .zp-sf-hero__media img { object-fit: contain; object-position: 50% 50%; mix-blend-mode: multiply; }
 @media (max-width: 899px) { .zp-co-hero .zp-sf-hero__media { aspect-ratio: 4 / 3; } }
@@ -2847,7 +2850,6 @@ body.zp-type main .zp-ex-fam__title { font-size: 1.1875rem; }
 /* Text de corp: 17px (erau 15 si 16) */
 body.zp-type main .zp-faq__a,
 body.zp-type main .zp-eval-checks__q,
-body.zp-type main .zp-sol-card__text,
 body.zp-type main .zp-cmp__table td,
 body.zp-type main .zp-fr-table thead th,
 body.zp-type main .zp-inline-cta__text { font-size: 1.0625rem; }
@@ -4149,9 +4151,22 @@ html body .job-list-ul li .bullet::before {
 .zp-art__byline a:hover { color: var(--color-accent-press); text-decoration: underline; text-underline-offset: 3px; }
 .zp-art__byline a:active { color: var(--color-accent); }
 .zp-art__byline a:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+/* Iconita LinkedIn langa numele autorului: gri, magenta la hover (31 dec 2026) */
+.zp-art__byline a.zp-art__li { display: inline-flex; vertical-align: -2px; margin-left: 8px; color: var(--color-text-muted); transition: transform var(--duration-base) var(--ease-spring); }
+.zp-art__byline a.zp-art__li:hover { color: var(--color-accent-press); text-decoration: none; transform: translateY(-1px); }
+.zp-art__byline a.zp-art__li:active { color: var(--color-accent); transform: none; }
 .zp-art__date { padding-left: var(--space-3); border-left: var(--hairline) solid var(--color-border-strong); font-size: var(--fs-sm); line-height: 1.4; color: var(--color-text-muted); }
 
-.zp-art__hero { margin-top: var(--space-7); }
+.zp-art__hero { margin-top: var(--space-6); }
+/* Autor si data pe un rand centrat, deasupra pozei, cu bara verticala intre ele (31 dec 2026) */
+.zp-art__meta--sus { gap: 6px 10px; margin: 0 0 14px; }
+.zp-art__meta--sus .zp-art__avatar { width: 28px; height: 28px; }
+.zp-art__meta--sus .zp-art__byline { flex-direction: row; align-items: center; font-size: 0.8125rem; line-height: 1.4; }
+.zp-art__meta--sus .zp-art__byline a.zp-art__li { margin-left: 6px; vertical-align: 0; }
+.zp-art__meta--sus .zp-art__byline a.zp-art__li svg { width: 14px; height: 14px; }
+.zp-art__meta--sus .zp-art__rol { margin: 0 8px; color: var(--color-text-muted); }
+.zp-art__meta--sus .zp-art__sep { display: block; width: 1px; height: 14px; margin: 0 2px; background: var(--color-border-strong); }
+.zp-art__meta--sus .zp-art__date { padding-left: 0; border-left: 0; font-size: 0.8125rem; }
 .zp-art__hero img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-lg); }
 
 /* Textul articolului */
@@ -4329,6 +4344,8 @@ a.zp-stl__step:focus-visible { outline: var(--focus-ring); outline-offset: 4px; 
   /* Pe mobil breadcrumbul pastreaza doar categoria (titlul urmeaza imediat), iar data trece sub autor */
   .zp-art__crumbs li:last-child { display: none; }
   .zp-art__date { flex-basis: 100%; padding-left: 0; border-left: 0; }
+  .zp-art__meta--sus .zp-art__sep { display: none; }
+  .zp-art__meta--sus .zp-art__date { text-align: center; }
   .zp-art__res-preview { width: 7.5rem; }
 }
 /* Primul rand al titlului articolului ramane pe un rand de la 1024px (incape la marimea curenta a fontului) */
@@ -4437,3 +4454,7 @@ a.zp-rcard:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
   .zp-lw-chart { --h: 10.5rem; }
   .zp-lw-x { font-size: 0.75rem; }
 }
+
+/* Bifele din hero (Soluții + Expertiză), 30–31 dec 2026, cerut de Cristian: fara cuvinte ingrosate, tot textul la grosime normala,
+   ca pe Fracțional și Consultanță. Etichetele <strong> raman in HTML; aici doar nu se mai ingroasa. */
+main .zp-co-hero__list.zp-co-hero__list strong { font-weight: inherit; }

@@ -788,6 +788,14 @@ Ramas din starea veche:
 - Nu se sterge niciun fisier existent fara confirmare (inclusiv blog-*.html si build-blog.mjs).
 - Joburile existente raman; se adapteaza doar meniul si footer-ul lor.
 
+## Decizii 31 decembrie 2026 (alinierea cu alachrsolutions.com)
+
+- **Garantia se publica cu durate** (inlocuieste regula din 31 octombrie ca garantiile stau doar in oferta privata). Textul unic, in toate FAQ-urile despre garantie (Acasa, Success fee, Executive Search, Sales, Finance): 90 de zile pentru rolurile executive si de specialist, pana la 120 de zile pentru management; o singura reluare a cautarii, fara onorariu suplimentar; conditiile exacte in propunerea de colaborare.
+- **Titlul lui Cristian este „Talent Partner” peste tot** (site, schema, articole, Fisa de rol). Nu „Fondator”, nu „Recruitment Partner”, nu „Recruitment Manager”. In schema, legatura cu organizatia e `employee`, nu `founder`.
+- **Trei intrebari noi in FAQ-ul de pe Acasa**, cu textul dat de Cristian: „Prin ce diferă Zebra People de o agenție de recrutare generalistă?”, „Cum evaluați candidații înainte să ni-i prezentați?”, „Cine se ocupă concret de proiectul nostru?” (peste 6 ani de experienta, peste 200 de proiecte finalizate).
+- **Calendly** (https://calendly.com/cristian-tuica-zebramarket/introduction-call-meet-zebra-people), in fila noua: toate butoanele „Programează o discuție” (Acasa, Solutii x2, Despre, Fracțională, Consultanță, CTA-ul articolelor din seria pentru angajatori), o linie in formularul „Vreau să angajez” („Preferi să vorbim direct? …”) si randul „Discuție” pe Contact. „Vreau să angajez” ramane formularul.
+- **Cardurile Solutii** (Acasa + Solutii): titlu, situatia clientului in magenta (expertiză / capacitate / eficiență: „Avem nevoie de expertiză externă pentru acest rol.”, „Avem mai multe recrutări decât putem gestiona intern.”, „Pierdem prea mult timp cu sarcini repetitive.”), descriere scurta de max. 3 randuri, link discret = cerc cu sageata. Aceleasi descrieri scurte pe ambele pagini.
+
 ## 9. DESCHIS (nu se completeaza fara decizia lui Cristian)
 
 - Preturile interne (fee recrutare, executive search, audit, module de implementare) - nu se publica; se stabilesc separat, nu blocheaza site-ul

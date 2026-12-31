@@ -2,7 +2,7 @@
   "raw": [],
   "t": {
     "Contact | Zebra People": "Contact | Zebra People",
-    "Ai nevoie să recrutezi, să extinzi capacitatea echipei sau să îmbunătățești procesul intern? Scrie-ne pe email, la telefon sau prin formularul de contact.": "Need to recruit, add capacity to your team or improve your internal process? Write to us by email, call us or use the contact form.",
+    "Ai nevoie să recrutezi, să extinzi capacitatea echipei sau să îmbunătățești procesul intern? Scrie-ne pe email sau prin formularul de contact.": "Need to recruit, add capacity to your team or improve your internal process? Email us or use the contact form.",
     "Ai nevoie să recrutezi, să extinzi capacitatea echipei sau să îmbunătățești procesul intern? Spune-ne ce ai în vedere.": "Need to recruit, add capacity to your team or improve your internal process? Tell us what you have in mind.",
     "Contact Zebra People": "Contact Zebra People",
     "Contact": "Contact",
@@ -11,6 +11,8 @@
     "Telefon": "Phone",
     "LinkedIn": "LinkedIn",
     "(se deschide într-o filă nouă)": "(opens in a new tab)",
-    "Trimite-ne un mesaj": "Send us a message"
+    "Trimite-ne un mesaj": "Send us a message",
+    "Discuție": "Call",
+    "Programează o discuție": "Book a call"
   }
 }
