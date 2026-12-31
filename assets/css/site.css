@@ -117,7 +117,8 @@ body.zp {
   font-family: var(--font-display);
   font-size: var(--fs-body);
   font-weight: var(--fw-bold);
-  line-height: 1;
+  line-height: 1.25; /* 1.25, nu 1: pe mobil textele lungi trec pe doua randuri si nu trebuie sa se lipeasca (31 dec 2026) */
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition: transform var(--duration-base) var(--ease-spring);
@@ -4162,7 +4163,8 @@ html body .job-list-ul li .bullet::before {
 .zp-art__meta--sus { gap: 6px 10px; margin: 0 0 14px; }
 .zp-art__meta--sus .zp-art__avatar { width: 28px; height: 28px; }
 .zp-art__meta--sus .zp-art__byline { flex-direction: row; align-items: center; font-size: 0.8125rem; line-height: 1.4; }
-.zp-art__meta--sus .zp-art__byline a.zp-art__li { margin-left: 6px; vertical-align: 0; }
+/* Zona de atingere 26 px pe mobil (iconita ramane 14 px): padding 6 px, compensat cu margini negative ca randul sa nu se miste */
+.zp-art__meta--sus .zp-art__byline a.zp-art__li { padding: 6px; margin: -6px -6px -6px 0; vertical-align: 0; }
 .zp-art__meta--sus .zp-art__byline a.zp-art__li svg { width: 14px; height: 14px; }
 .zp-art__meta--sus .zp-art__rol { margin: 0 8px; color: var(--color-text-muted); }
 .zp-art__meta--sus .zp-art__sep { display: block; width: 1px; height: 14px; margin: 0 2px; background: var(--color-border-strong); }
@@ -4480,3 +4482,40 @@ main .zp-co-hero__list.zp-co-hero__list strong { font-weight: inherit; }
 .zp-rcard__title.zp-title2:has(.zp-title2__serie + .zp-title2__parte) { font-size: 1.0625rem; line-height: 1.35; }
 .zp-rcard__title.zp-title2:has(.zp-title2__serie + .zp-title2__parte) { text-wrap: pretty; }
 .zp-rcard__title.zp-title2:has(.zp-title2__serie + .zp-title2__parte) > span { display: inline; }
+
+/* ==========================================================================
+   Evaluarea din 31 dec 2026: roata pe Success fee, subtitlurile din hero-urile de solutii
+   ========================================================================== */
+/* Success fee: roata completa pe un panou magenta (pe Acasa statea pe banda magenta, culorile ei depind de fond) */
+.zp-zfp--panel { margin-top: var(--space-6); background: var(--color-surface-accent); border-color: transparent; color: var(--color-on-dark); }
+
+/* Hero-urile de solutii: H1 cu termenul cautat, fostul H1 ca subtitlu */
+.zp-sf-hero__subtitle {
+  margin-top: var(--space-4); max-width: 40ch;
+  font-family: var(--font-display); font-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem); font-weight: var(--fw-semibold);
+  line-height: 1.35; letter-spacing: var(--tracking-snug); color: var(--color-text); text-wrap: balance;
+}
+.zp-sf-hero__subtitle + .zp-co-hero__list { margin-top: var(--space-5); }
+
+/* Acasa, Despre scurt: link spre pagina Despre */
+.zp-about__more { margin-top: var(--space-2); }
+.zp-about__more a {
+  display: inline-flex; align-items: center; gap: 0.375rem;
+  font-family: var(--font-display); font-weight: var(--fw-bold); color: var(--color-accent-press);
+  text-decoration: none; border-radius: var(--radius-sm);
+}
+.zp-about__more a span { display: inline-block; transition: transform var(--duration-base) var(--ease-spring); }
+.zp-about__more a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.zp-about__more a:hover span { transform: translateX(3px); }
+.zp-about__more a:active { color: var(--color-accent); }
+.zp-about__more a:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+
+/* „Ce face Zebra People?”: cartonasul fondatorului si butonul, mutate aici din banda magenta (scoasa 31 dec 2026) */
+.zp-home-proof .zp-founder { margin-top: var(--space-8); border: var(--hairline) solid var(--color-border-neutral); }
+.zp-home-proof__action { display: flex; justify-content: center; margin-top: var(--space-6); }
+@media (max-width: 599px) { .zp-home-proof__action .zp-btn { width: 100%; } }
+
+/* Acasa: distante mai mici intre sectiuni (31 dec 2026, cerut de Cristian) — toate sectiunile folosesc spatiul „tight”
+   (40 -> 72 px in loc de 56 -> 104 px), iar „Ce face Zebra People?” se termina la aceeasi distanta sub buton */
+.zp-home { --space-section: var(--space-section-tight); }
+.zp-home .zp-home-proof__inner { padding-bottom: var(--space-section-tight); }
