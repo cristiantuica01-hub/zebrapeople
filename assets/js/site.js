@@ -78,8 +78,8 @@
 
   /* ---- Banda „Joburi active” de sub hero ----
      Sursa e lista #joburi-active de pe aceeasi pagina: intra doar joburile din nisa
-     (data-category sales / finance / executive). Banda se misca lent, in bucla, si se opreste
-     la hover (din CSS) si la focus de la tastatura; cu reduced motion e un rand derulabil manual. */
+     (data-category sales / finance / executive). Banda se misca lent, in bucla, si se poate trage cu degetul
+     (zpStripSwipe, mai jos). */
   var strip = document.querySelector('[data-zp-jobstrip]');
   var track = strip && strip.querySelector('[data-zp-jobstrip-track]');
   if (track) {
@@ -122,26 +122,26 @@
 
     if (track.children.length) {
       strip.hidden = false;
-      zpStripMotion(strip);
+      zpStripSwipe(strip);
     }
   }
 
   /* Benzile statice (generate la build, cu cardurile deja in pagina): „Articole recomandate” la finalul articolelor
      si „Joburi recomandate” pe paginile de job (doar pe mobil). Aceeasi miscare ca banda de pe Acasa. */
   Array.prototype.forEach.call(document.querySelectorAll('[data-zp-strip]'), function (s) {
-    if (s.querySelector('[data-zp-jobstrip-track]').children.length) zpStripMotion(s);
+    if (s.querySelector('[data-zp-jobstrip-track]').children.length) zpStripSwipe(s);
   });
 
-  /* Miscarea unei benzi: lenta, in bucla, oprita la hover (din CSS) si la focus de la tastatura;
-     cu reduced motion e un rand derulabil manual. */
-  function zpStripMotion(strip) {
+  /* Miscarea tuturor benzilor (31 dec 2026, cerut de Cristian: „Joburi active” pe Acasa, „Joburi recomandate”,
+     „Articole recomandate”): banda se misca lent, dar se poate trage cu degetul si alege un card. Miscarea e chiar
+     derularea benzii (scrollLeft), nu o animatie CSS, ca degetul sa poata prelua banda. La atingere, la mouse deasupra
+     sau la focus se opreste; porneste iar la 3 secunde dupa ultima derulare. Viteza ~50px/s; o pagina o poate schimba
+     cu --zp-strip-speed (multiplicator, pe banda). Cu reduced motion banda sta pe loc si se deruleaza doar manual. */
+  function zpStripSwipe(strip) {
     var track = strip.querySelector('[data-zp-jobstrip-track]');
     var viewport = strip.querySelector('[data-zp-jobstrip-viewport]');
-    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (still) {
-      strip.classList.add('zp-jobstrip--manual');
-      return;
-    }
+    strip.classList.add('zp-jobstrip--swipe');
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     /* A doua copie face bucla continua; e doar decorativa pentru cititoarele de ecran si tastatura */
     Array.prototype.forEach.call(track.querySelectorAll(':scope > li'), function (li) {
       var copy = li.cloneNode(true);
@@ -149,19 +149,35 @@
       Array.prototype.forEach.call(copy.querySelectorAll('a'), function (a) { a.setAttribute('tabindex', '-1'); });
       track.appendChild(copy);
     });
-    /* Viteza constanta (~50px/s), indiferent cate carduri sunt */
-    track.style.setProperty('--zp-jobstrip-duration', Math.max(20, Math.round(track.scrollWidth / 2 / 50)) + 's');
-    strip.classList.add('zp-jobstrip--moving');
-    /* Focus de la tastatura: banda se opreste si revine la inceput, ca elementul focalizat sa fie vizibil;
-       cand focusul iese din banda, miscarea reporneste */
-    viewport.addEventListener('focusin', function (e) {
-      if (e.target.matches(':focus-visible')) strip.classList.add('zp-jobstrip--manual');
-    });
-    viewport.addEventListener('focusout', function (e) {
-      if (viewport.contains(e.relatedTarget)) return;
-      strip.classList.remove('zp-jobstrip--manual');
-      viewport.scrollLeft = 0;
-    });
+    var PAUSE = 3000; /* pauza dupa ultima atingere sau derulare */
+    var factor = parseFloat(getComputedStyle(strip).getPropertyValue('--zp-strip-speed')) || 1;
+    var SPEED = Math.min(50, track.scrollWidth / 2 / 20) * factor; /* px pe secunda; o tura in cel putin 20s */
+    var pos = 0, last = 0, holdUntil = 0, ours = -1, touching = false, hover = false, focused = false;
+    var hold = function () { holdUntil = performance.now() + PAUSE; };
+    viewport.addEventListener('touchstart', function () { touching = true; }, { passive: true });
+    viewport.addEventListener('touchend', function () { touching = false; hold(); }, { passive: true });
+    viewport.addEventListener('touchcancel', function () { touching = false; hold(); }, { passive: true });
+    viewport.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+    viewport.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hover = false; });
+    viewport.addEventListener('focusin', function () { focused = true; });
+    viewport.addEventListener('focusout', function (e) { if (!viewport.contains(e.relatedTarget)) focused = false; });
+    /* Derularea facuta de om (deget, inertie, trackpad): banda ramane unde a lasat-o si asteapta */
+    viewport.addEventListener('scroll', function () {
+      if (Math.abs(viewport.scrollLeft - ours) > 1) { pos = viewport.scrollLeft; hold(); }
+    }, { passive: true });
+    function frame(t) {
+      var dt = last ? Math.min(t - last, 100) : 0;
+      last = t;
+      if (!touching && !hover && !focused && t > holdUntil && !strip.classList.contains('zp-offscreen')) {
+        var half = track.scrollWidth / 2;
+        pos += SPEED * dt / 1000;
+        if (pos >= half) pos -= half; /* a doua jumatate e identica: saltul nu se vede */
+        viewport.scrollLeft = pos;
+        ours = viewport.scrollLeft;
+      }
+      window.requestAnimationFrame(frame);
+    }
+    window.requestAnimationFrame(frame);
   }
 
   /* ---- Hero homepage: grila „sonar” din fundal ----
@@ -355,12 +371,77 @@
 
     if (reduce || !window.requestAnimationFrame) return;
     var offset = 0, last = 0, hover = false, focus = false, visible = true, SPEED = 40;
-    box.classList.add('is-running');
+    /* Pe telefon (sub 768px, 31 dec 2026): banda e un rand derulabil nativ (scroll orizontal cu scroll-snap). Se misca
+       singura ~55px/s prin scrollLeft (snap oprit cat se misca: clasa is-auto); cand e atinsa sau derulata se opreste,
+       poate fi glisata cu degetul si porneste din nou dupa 3 s fara atingere. Cardurile se rotesc la capete, deci bucla
+       nu se termina. Desktopul ramane pe varianta cu transform de mai jos. */
+    var mq = window.matchMedia('(max-width: 767px)');
+    var mobile = mq.matches, pos = 0, touching = false, lastUser = -Infinity, IDLE = 3000, MSPEED = 55;
+    function itemW() { var f = track.firstElementChild; return f.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0); }
+    // Tine pozitia intre primul si al treilea card, ca sa existe mereu carduri in ambele parti
+    // Intoarce false daca banda nu poate fi derulata din script (atunci se trece pe varianta cu transform). Buclele au o
+    // limita: fara ea, un browser care ignora scrollLeft ar bloca pagina (ecran negru pe iPhone, 31 dec).
+    var noScroll = false;
+    function balance() {
+      var w = itemW(); if (!w) return true;
+      var guard = track.children.length, before;
+      while (box.scrollLeft > 3 * w && guard-- > 0) {
+        before = box.scrollLeft;
+        track.appendChild(track.firstElementChild); box.scrollLeft = before - w;
+        if (box.scrollLeft >= before) { track.insertBefore(track.lastElementChild, track.firstElementChild); return false; }
+        pos -= w;
+      }
+      while (box.scrollLeft < w - 1 && guard-- > 0) {
+        before = box.scrollLeft;
+        track.insertBefore(track.lastElementChild, track.firstElementChild); box.scrollLeft = before + w;
+        if (box.scrollLeft <= before) { track.appendChild(track.firstElementChild); return false; }
+        pos += w;
+      }
+      return true;
+    }
+    function setMode() {
+      mobile = mq.matches && !noScroll;
+      offset = 0; track.style.transform = '';
+      box.classList.toggle('is-running', !mobile);
+      box.classList.toggle('is-auto', mobile);
+      if (mobile) {
+        box.scrollLeft = 0;
+        if (!balance()) { noScroll = true; setMode(); return; }
+        pos = box.scrollLeft;
+      }
+    }
+    function userActive() { return touching || (performance.now() - lastUser < IDLE); }
+    function markUser() {
+      lastUser = performance.now();
+      if (box.classList.contains('is-auto')) box.classList.remove('is-auto');
+    }
+    setMode();
+    if (mq.addEventListener) mq.addEventListener('change', setMode); else if (mq.addListener) mq.addListener(setMode);
+    box.addEventListener('touchstart', function () { touching = true; markUser(); }, { passive: true });
+    box.addEventListener('touchend', function () { touching = false; markUser(); }, { passive: true });
+    box.addEventListener('touchcancel', function () { touching = false; markUser(); }, { passive: true });
+    box.addEventListener('wheel', function () { if (mobile) markUser(); }, { passive: true });
+    var lastScroll = 0;
+    box.addEventListener('scroll', function () {
+      if (!mobile) return;
+      // Derulare facuta de utilizator (sau snap-ul de dupa ea), nu de animatie: pozitia s-a departat de cea setata de script
+      if (Math.abs(box.scrollLeft - pos) > 2) { pos = box.scrollLeft; lastScroll = performance.now(); markUser(); }
+    }, { passive: true });
     function anyOpen() { return modal || !!track.querySelector('.zp-tm__more[open]'); }
     function frame(t) {
       var dt = last ? Math.min(t - last, 64) / 1000 : 0;
       last = t;
-      if (!hover && !focus && visible && !anyOpen()) {
+      if (mobile) {
+        if (visible && !anyOpen() && !userActive()) {
+          if (!box.classList.contains('is-auto')) { box.classList.add('is-auto'); balance(); pos = box.scrollLeft; }
+          pos += MSPEED * dt;
+          box.scrollLeft = pos;
+          if (!balance()) { noScroll = true; setMode(); }
+        } else if (!touching && performance.now() - lastScroll > 250) {
+          // Oprita, dupa ce degetul s-a ridicat si snap-ul s-a asezat: cardurile se rotesc, ca glisarea sa nu dea de capat
+          balance(); pos = box.scrollLeft;
+        }
+      } else if (!hover && !focus && visible && !anyOpen()) {
         offset -= SPEED * dt;
         var first = track.firstElementChild;
         var w = first.getBoundingClientRect().width + parseFloat(getComputedStyle(first).marginRight);
@@ -411,12 +492,73 @@
     var steps = wheel.querySelectorAll('[data-zp-step]');
     if (segs.length && segs.length === steps.length) {
       wheel.classList.add('is-enhanced');
-      var showStep = function (i) {
+      /* Pe telefon (clasa zp-mob-wheel, CSS sub 768px): in locul rotii, pasii 1–6 pe orizontala cu linie de progres,
+         plus sagetile anterior/urmator sub card. Construite din segmentele rotii, deci merg si pe paginile EN. */
+      var current = 0, navBtns = [], navFill = null, prevBtn = null, nextBtn = null;
+      var showStep;
+      if (wheel.classList.contains('zp-mob-wheel')) {
+        var nav = document.createElement('div');
+        nav.className = 'zp-stepnav';
+        nav.setAttribute('role', 'group');
+        nav.setAttribute('aria-label', wheel.getAttribute('aria-label') || '');
+        nav.innerHTML = '<span class="zp-stepnav__track" aria-hidden="true"><span class="zp-stepnav__fill"></span></span>';
+        navFill = nav.querySelector('.zp-stepnav__fill');
+        Array.prototype.forEach.call(segs, function (sg, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'zp-stepnav__btn';
+          b.textContent = String(i + 1);
+          b.setAttribute('aria-label', sg.getAttribute('aria-label') || String(i + 1));
+          b.setAttribute('aria-controls', sg.getAttribute('aria-controls') || '');
+          b.addEventListener('click', function () { showStep(i); });
+          nav.appendChild(b);
+          navBtns.push(b);
+        });
+        var visual = wheel.querySelector('.zp-zfp__visual');
+        visual.insertBefore(nav, visual.firstChild);
+
+        var arrow = function (d) { return '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="' + d + '"/></svg>'; };
+        var pager = document.createElement('div');
+        pager.className = 'zp-stepnav__pager';
+        prevBtn = document.createElement('button');
+        prevBtn.type = 'button'; prevBtn.className = 'zp-stepnav__arrow';
+        prevBtn.setAttribute('aria-label', EN ? 'Previous stage' : 'Etapa anterioară');
+        prevBtn.innerHTML = arrow('M19 12H5M11 6l-6 6 6 6');
+        nextBtn = document.createElement('button');
+        nextBtn.type = 'button'; nextBtn.className = 'zp-stepnav__arrow';
+        nextBtn.setAttribute('aria-label', EN ? 'Next stage' : 'Etapa următoare');
+        nextBtn.innerHTML = arrow('M5 12h14M13 6l6 6-6 6');
+        prevBtn.addEventListener('click', function () { if (current > 0) showStep(current - 1); });
+        nextBtn.addEventListener('click', function () { if (current < segs.length - 1) showStep(current + 1); });
+        pager.appendChild(prevBtn); pager.appendChild(nextBtn);
+        wheel.querySelector('.zp-wheel__steps').insertAdjacentElement('afterend', pager);
+
+        /* Glisare stanga/dreapta pe card */
+        var sx = null, sy = null, list = wheel.querySelector('.zp-wheel__steps');
+        list.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+        list.addEventListener('touchend', function (e) {
+          if (sx === null) return;
+          var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+          sx = null;
+          if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
+          if (dx < 0 && current < segs.length - 1) showStep(current + 1);
+          if (dx > 0 && current > 0) showStep(current - 1);
+        }, { passive: true });
+      }
+      showStep = function (i) {
+        current = i;
         Array.prototype.forEach.call(segs, function (sg, k) {
           sg.classList.toggle('is-active', k === i);
           sg.setAttribute('aria-pressed', k === i ? 'true' : 'false');
         });
         Array.prototype.forEach.call(steps, function (st, k) { st.classList.toggle('is-active', k === i); });
+        navBtns.forEach(function (b, k) {
+          b.classList.toggle('is-active', k === i);
+          b.classList.toggle('is-done', k < i);
+          b.setAttribute('aria-pressed', k === i ? 'true' : 'false');
+        });
+        if (navFill) navFill.style.transform = 'scaleX(' + (i / Math.max(1, segs.length - 1)) + ')';
+        if (prevBtn) { prevBtn.disabled = i === 0; nextBtn.disabled = i === segs.length - 1; }
       };
       Array.prototype.forEach.call(segs, function (sg, i) {
         sg.addEventListener('mouseenter', function () { showStep(i); });
@@ -629,6 +771,15 @@
     select('mapping');
   });
 
+  /* Scroll fluid (31 dec 2026): benzile care se misca la nesfarsit (logo-uri, joburi) si stralucirea de pe eticheta
+     stau pe loc cat timp nu sunt pe ecran (clasa zp-offscreen, vezi finalul site.css) */
+  if ('IntersectionObserver' in window) {
+    var zpOff = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.target.classList.toggle('zp-offscreen', !e.isIntersecting); });
+    }, { rootMargin: '100px' });
+    document.querySelectorAll('.zp-marquee, [data-zp-jobstrip], [data-zp-strip], .zp-trust__label').forEach(function (el) { zpOff.observe(el); });
+  }
+
   /* Aurora (hero-ul paginii Despre): luminile stau pe loc cat timp hero-ul nu e pe ecran */
   document.querySelectorAll('[data-zp-aurora]').forEach(function (el) {
     if (!('IntersectionObserver' in window)) return;
@@ -665,6 +816,21 @@
       if (visible && !started) start();
     }, { rootMargin: '300px' }).observe(canvas);
   });
+})();
+
+/* ---- Joburi, hero pe telefon (31 dec 2026): „13 poziții deschise”, numarat din randurile tabelului de pe pagina ----
+   Nimic scris de mana: cand build-jobs.mjs schimba lista, numarul urmeaza. In romana, de la 20 in sus: „20 de poziții”. */
+(function () {
+  'use strict';
+  var out = document.querySelector('[data-zp-jobcount]');
+  if (!out) return;
+  var n = document.querySelectorAll('.zp-jobtable tbody tr').length;
+  if (!n) { out.hidden = true; return; }
+  var en = (document.documentElement.lang || '').slice(0, 2) === 'en';
+  var r = n % 100;
+  out.textContent = en
+    ? n + (n === 1 ? ' open position' : ' open positions')
+    : n === 1 ? '1 poziție deschisă' : n + (r === 0 || r >= 20 ? ' de' : '') + ' poziții deschise';
 })();
 
 /* ---- Joburi (29 dec 2026): catalogul joburi.html si bara de aplicare de pe paginile job-*.html ----
@@ -849,18 +1015,23 @@
 })();
 
 /* Despre, hero (29 dec 2026): cuvintele din titlu se schimba la 2,4 s (urca de jos, ies in sus); pauza cand fila nu e vizibila.
-   Fraza intreaga e in H1, ascunsa vizual; partea animata e aria-hidden. */
+   Fraza intreaga e in H1, ascunsa vizual; partea animata e aria-hidden.
+   31 dec 2026 (Cristian): data-zp-rot-first = prima schimbare dupa incarcare, data-zp-rot-every = intervalul (ms).
+   Pe Despre: 1000 / 2000. Fara atribute (pagina de test a homepage-ului) raman 2,4 s. */
 (function () {
   var box = document.querySelector('[data-zp-rot]'); if (!box) return;
   var words = box.querySelectorAll('.zp-rot__word'), i = 0;
   if (words.length < 2) return;
-  setInterval(function () {
+  var every = parseInt(box.getAttribute('data-zp-rot-every'), 10) || 2400;
+  var first = parseInt(box.getAttribute('data-zp-rot-first'), 10) || every;
+  function step() {
     if (document.hidden) return;
     var cur = words[i]; i = (i + 1) % words.length; var nxt = words[i];
     cur.classList.remove('is-in'); cur.classList.add('is-out');
     nxt.classList.remove('is-out'); void nxt.offsetWidth; nxt.classList.add('is-in');
     setTimeout(function () { cur.classList.remove('is-out'); }, 700);
-  }, 2400);
+  }
+  setTimeout(function () { step(); setInterval(step, every); }, first);
 })();
 
 /* Articole (30 dec 2026): butonul „Copiază promptul” copiaza textul elementului indicat de data-zp-copy.

@@ -2,7 +2,8 @@
        Idee dupa „Workforce Intelligence & Advisory” (alachrsolutions.com), in tema noastra: stanga un canal care se ingusteaza,
        multi candidati intra, putini ies (SVG + CSS, doar transform si opacity); dreapta titlul si trei elemente evidentiate pe rand.
        Varianta 2 (31 dec): canalul se desparte in trei ramuri, spre cele trei elemente; fara buton de pauza.
-       Cu prefers-reduced-motion totul sta pe loc. Pe mobil vizualul vine sub text. -->
+       Cu prefers-reduced-motion totul sta pe loc. Pe telefon (sub 768px, 31 dec): desenul vine imediat sub titlu, ramurile au
+       etichete numerotate (1 Analiză, 2 Planificare, 3 Optimizare), iar titlurile celor trei elemente au acelasi numar. -->
   <link rel="stylesheet" href="/assets/css/test-co-analiza.css">
   <section class="zp-section zp-section--tint zp-tca" id="analiza" aria-labelledby="tca-title" data-zp-anim>
     <div class="zp-container zp-tca__grid">
@@ -13,19 +14,23 @@
         <svg class="zp-tca__svg" aria-hidden="true" focusable="false" data-zp-smil>
           <defs><symbol id="tca-om" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 22c0-5 3.8-8.5 8.5-8.5s8.5 3.5 8.5 8.5z"/></symbol></defs>
         </svg>
+        <!-- Doar pe telefon (31 dec): eticheta de la capatul fiecarei ramuri, cu numarul elementului ei; pozitionate de test-anim.js -->
+        <span class="zp-tca__lbl" data-zp-funnel-label aria-hidden="true"><span class="zp-tca__num">1</span>Analiză</span>
+        <span class="zp-tca__lbl" data-zp-funnel-label aria-hidden="true"><span class="zp-tca__num">2</span>Planificare</span>
+        <span class="zp-tca__lbl" data-zp-funnel-label aria-hidden="true"><span class="zp-tca__num">3</span>Optimizare</span>
       </div>
       <div class="zp-tca__text">
         <h2 class="zp-h2 zp-tca__title" id="tca-title">Analiză și consultanță pentru deciziile de angajare</h2>
         <p class="zp-tca__sub">Te ajutăm să planifici și să faci recrutarea pe baza datelor, nu a presupunerilor.</p>
         <ul class="zp-tca__list" data-zp-rotate>
           <li class="zp-tca__item" data-zp-rotate-item><span class="zp-tca__bar" aria-hidden="true"><span data-zp-rotate-timer></span></span>
-            <h3 class="zp-tca__item-title">Analiza pieței talentelor</h3>
+            <h3 class="zp-tca__item-title"><span class="zp-tca__num" aria-hidden="true">1</span>Analiza pieței talentelor</h3>
             <p>Disponibilitatea candidaților, nivelurile salariale, companiile care angajează aceleași profiluri și locațiile unde se află candidații.</p></li>
           <li class="zp-tca__item" data-zp-rotate-item><span class="zp-tca__bar" aria-hidden="true"><span data-zp-rotate-timer></span></span>
-            <h3 class="zp-tca__item-title">Planificarea recrutărilor</h3>
+            <h3 class="zp-tca__item-title"><span class="zp-tca__num" aria-hidden="true">2</span>Planificarea recrutărilor</h3>
             <p>Ce roluri îți trebuie, când și în ce ordine, cu ce capacitate de recrutare și cine răspunde de fiecare pas.</p></li>
           <li class="zp-tca__item" data-zp-rotate-item><span class="zp-tca__bar" aria-hidden="true"><span data-zp-rotate-timer></span></span>
-            <h3 class="zp-tca__item-title">Optimizarea procesului de recrutare</h3>
+            <h3 class="zp-tca__item-title"><span class="zp-tca__num" aria-hidden="true">3</span>Optimizarea procesului de recrutare</h3>
             <p>Blocajele din proces, întârzierile la interviuri, responsabilitățile neclare și sarcinile manuale care încetinesc angajarea.</p></li>
         </ul>
       </div>

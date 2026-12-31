@@ -50,3 +50,45 @@
   }
 }
 @media (min-width: 1000px) and (prefers-reduced-motion: reduce) { .zp-tcb__dots { display: none; } }
+
+/* Telefon (sub 768px, 31 dec 2026, cerut de Cristian): flux vertical. Etapele una sub alta, legate printr-o linie
+   verticala care trece prin centrul iconitelor (asezata de test-anim.js, data-zp-vflow), cu un punct magenta care coboara
+   pe ea (doar transform si opacity; oprit cu prefers-reduced-motion). Etichetele raman, ca pastile; sub ele, doua randuri:
+   ce face AI-ul si ce face echipa ta. Linia, punctul si randurile exista doar aici; tableta si desktopul raman neschimbate. */
+.zp-tcb__rail, .zp-tcb__roles { display: none; }
+@media (max-width: 767px) {
+  .zp-tcb__diagram { margin-top: var(--space-6); }
+  .zp-tcb__groups { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .zp-tcb__group { position: relative; z-index: 1; }
+  /* tot ce e sub titlul etapei se aliniaza cu textul titlului, la dreapta liniei */
+  .zp-tcb__acts, .zp-tcb__roles { margin-left: calc(40px + var(--space-3)); }
+  .zp-tcb__acts { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+  .zp-tcb__box { padding: 0.375rem 0.75rem; border-radius: var(--radius-pill); font-size: 0.875rem; }
+
+  .zp-tcb__roles { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+  .zp-tcb__role { display: flex; align-items: baseline; gap: var(--space-2); font-size: 0.9375rem; line-height: 1.45; color: var(--color-text-body); text-wrap: pretty; }
+  .zp-tcb__badge {
+    flex: none; display: inline-block; width: 4.25rem; padding: 0.125rem 0; border-radius: var(--radius-sm);
+    background: var(--color-bg-neutral); color: var(--color-text);
+    font-family: var(--font-display); font-size: 0.6875rem; font-weight: var(--fw-bold); line-height: 1.4;
+    letter-spacing: 0.02em; text-align: center; white-space: nowrap;
+  }
+  .zp-tcb__badge--ai { background: color-mix(in srgb, var(--color-accent) 12%, transparent); color: var(--color-accent-press); }
+
+  .zp-tcb__rail {
+    display: block; position: absolute; left: 20px; top: 20px; width: 1px; height: 0; margin-left: -0.5px;
+    background: color-mix(in srgb, var(--color-accent-press) 35%, transparent); z-index: 0; pointer-events: none;
+  }
+  .zp-tcb__runner {
+    position: absolute; left: 50%; top: 0; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%;
+    background: var(--color-accent-press);
+    animation: zp-tcb-run 6s linear infinite;
+  }
+}
+@keyframes zp-tcb-run {
+  0% { transform: translateY(0); opacity: 0; }
+  6% { opacity: 1; }
+  94% { opacity: 1; }
+  100% { transform: translateY(var(--rail-h, 0px)); opacity: 0; }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) { .zp-tcb__runner { display: none; } }

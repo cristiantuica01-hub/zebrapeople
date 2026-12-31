@@ -1,5 +1,10 @@
 {
-  "raw": [],
+  "raw": [
+    [
+      "href=\"mailto:office@zebramarket.ro?subject=CV%20pentru%20Zebra%20People&amp;body=Bun%C4%83%20ziua%2C%0A%0AV%C4%83%20trimit%20CV-ul%20meu.%20V%C4%83%20rog%20s%C4%83%20m%C4%83%20contacta%C8%9Bi%20c%C3%A2nd%20apare%20o%20pozi%C8%9Bie%20potrivit%C4%83%20pentru%20mine.%0A%0A---%20ATA%C8%98EAZ%C4%82%20CV-UL%20%C3%8ENAINTE%20DE%20A%20TRIMITE%20---%0A%0ANume%3A%0ATelefon%3A%0A%0AMul%C8%9Bumesc%2C%0A\"",
+      "href=\"mailto:office@zebramarket.ro?subject=CV%20for%20Zebra%20People&amp;body=Hello%2C%0A%0APlease%20find%20my%20CV%20attached.%20I%20would%20appreciate%20hearing%20from%20you%20when%20a%20suitable%20position%20opens%20up.%0A%0A---%20ATTACH%20YOUR%20CV%20BEFORE%20SENDING%20---%0A%0AName%3A%0APhone%3A%0A%0AThank%20you%2C%0A\""
+    ]
+  ],
   "t": {
     "Joburi active | Zebra People": "Current vacancies | Zebra People",
     "Explorează oportunitățile pentru care recrutăm.": "Explore the roles we are recruiting for.",
@@ -44,6 +49,17 @@
     "Ploiești": "Ploiești",
     "Resurse umane": "Human resources",
     "Acasă": "Home",
-    "Joburi": "Jobs"
+    "Joburi": "Jobs",
+    "Nu ai găsit rolul potrivit?": "Haven't found the right role?",
+    "Trimite-ne CV-ul și te contactăm când apare o poziție potrivită pentru tine.": "Send us your CV and we will get in touch when a suitable position opens up.",
+    "Trimite CV-ul": "Send your CV",
+    "Area Sales Manager B2B": "Area Sales Manager B2B",
+    "— Regiunea Sud&#8209;Est": "— South&#8209;East Region",
+    "— Energie regenerabilă": "— Renewable Energy",
+    "Inginer Ofertare": "Tender Engineer",
+    "&#8209; Construcții": "&#8209; Construction",
+    "Chief Executive Officer": "Chief Executive Officer",
+    "— Healthcare Platform": "— Healthcare Platform",
+    "Business Development Manager (Renewables)": "Business Development Manager (Renewables)"
   }
 }

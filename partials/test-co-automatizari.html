@@ -2,7 +2,9 @@
        Varianta 4 (31 dec): diagrama-retea, organizata. Patru coloane in ordinea procesului (Identificare, Contactare, Selecție, Administrare și raportare; denumirile scurte propuse de Cristian), fiecare cu titlul
        categoriei si doua activitati; fiecare activitate e legata prin linii curbe de activitatile din coloana urmatoare, iar punctele
        circula pe legaturi de la stanga la dreapta (SVG <animateMotion>; stau pe loc cu prefers-reduced-motion).
-       Pe mobil: categoriile una sub alta, fara linii. Textul e o lista HTML (se citeste si fara SVG); liniile si punctele sunt decorative. -->
+       Pe telefon (sub 768px, 31 dec): flux vertical, etapele una sub alta legate printr-o linie, cu un punct care coboara
+       (oprit cu prefers-reduced-motion); sub etichetele fiecarei etape, doua randuri: ce face AI-ul si ce face echipa ta.
+       Randurile AI / Echipa ta exista doar pe telefon. Textul e o lista HTML (se citeste si fara SVG); liniile si punctele sunt decorative. -->
   <link rel="stylesheet" href="/assets/css/test-co-automatizari.css">
   <section class="zp-section zp-tcb" id="automatizari" aria-labelledby="tcb-title" data-zp-anim>
     <div class="zp-container">
@@ -10,7 +12,9 @@
         <h2 class="zp-h2 zp-tcb__title" id="tcb-title">Automatizări și AI în recrutare</h2>
         <p class="zp-tcb__sub">Identificăm activitățile care consumă timpul echipei tale și implementăm automatizări adaptate procesului vostru de recrutare.</p>
       </div>
-      <div class="zp-tcb__diagram">
+      <div class="zp-tcb__diagram" data-zp-vflow>
+        <!-- Doar pe telefon: linia verticala dintre etape si punctul care coboara pe ea (asezata de test-anim.js) -->
+        <span class="zp-tcb__rail" aria-hidden="true"><span class="zp-tcb__runner"></span></span>
         <svg class="zp-tcb__lines" viewBox="0 0 1120 420" aria-hidden="true" focusable="false" data-zp-smil>
           <g class="zp-tcb__stems">
             <path d="M140 96V165"/>
@@ -54,6 +58,10 @@
               <li class="zp-tcb__box" style="--bx:12.500%;--by:39.286%">Analiza pieței de candidați</li>
               <li class="zp-tcb__box" style="--bx:12.500%;--by:76.190%">Căutarea candidaților</li>
             </ul>
+            <div class="zp-tcb__roles">
+              <p class="zp-tcb__role"><span class="zp-tcb__badge zp-tcb__badge--ai">AI</span><span>Caută și filtrează profiluri după criteriile rolului.</span></p>
+              <p class="zp-tcb__role"><span class="zp-tcb__badge">Echipa ta</span><span>Validează lista de candidați.</span></p>
+            </div>
           </li>
           <li class="zp-tcb__group">
             <h3 class="zp-tcb__cat" style="--bx:37.500%;--by:11.905%"><span class="zp-tcb__ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V17.5h-1A1.5 1.5 0 0 1 3 16V7a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M7.5 10h9M7.5 13.5h6"/></svg></span>Contactare</h3>
@@ -61,6 +69,10 @@
               <li class="zp-tcb__box" style="--bx:37.500%;--by:48.810%">Mesaje personalizate</li>
               <li class="zp-tcb__box" style="--bx:37.500%;--by:85.714%">Follow-up automat</li>
             </ul>
+            <div class="zp-tcb__roles">
+              <p class="zp-tcb__role"><span class="zp-tcb__badge zp-tcb__badge--ai">AI</span><span>Pregătește mesaje personalizate și follow-up-uri.</span></p>
+              <p class="zp-tcb__role"><span class="zp-tcb__badge">Echipa ta</span><span>Aprobă mesajele înainte de trimitere.</span></p>
+            </div>
           </li>
           <li class="zp-tcb__group">
             <h3 class="zp-tcb__cat" style="--bx:62.500%;--by:11.905%"><span class="zp-tcb__ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 4.5H6.5a1.5 1.5 0 0 0-1.5 1.5v13.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H16"/><rect x="8" y="3" width="8" height="3.5" rx="1"/><path d="M8.5 11.5h7M8.5 15h7M8.5 18h4"/></svg></span>Selecție</h3>
@@ -68,6 +80,10 @@
               <li class="zp-tcb__box" style="--bx:62.500%;--by:39.286%">Programarea interviurilor</li>
               <li class="zp-tcb__box" style="--bx:62.500%;--by:76.190%">Structurarea evaluărilor</li>
             </ul>
+            <div class="zp-tcb__roles">
+              <p class="zp-tcb__role"><span class="zp-tcb__badge zp-tcb__badge--ai">AI</span><span>Programează interviurile și structurează evaluările.</span></p>
+              <p class="zp-tcb__role"><span class="zp-tcb__badge">Echipa ta</span><span>Evaluează candidații și ia decizia.</span></p>
+            </div>
           </li>
           <li class="zp-tcb__group">
             <h3 class="zp-tcb__cat" style="--bx:87.500%;--by:11.905%"><span class="zp-tcb__ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 20h16"/><path d="M7 20v-6M12 20V9M17 20v-9"/><path d="M5 9l5-4 4 3 5-4"/></svg></span>Administrare și raportare</h3>
@@ -75,6 +91,10 @@
               <li class="zp-tcb__box" style="--bx:87.500%;--by:48.810%">Actualizarea ATS-ului</li>
               <li class="zp-tcb__box" style="--bx:87.500%;--by:85.714%">Rapoarte de progres</li>
             </ul>
+            <div class="zp-tcb__roles">
+              <p class="zp-tcb__role"><span class="zp-tcb__badge zp-tcb__badge--ai">AI</span><span>Actualizează ATS-ul și pregătește rapoartele.</span></p>
+              <p class="zp-tcb__role"><span class="zp-tcb__badge">Echipa ta</span><span>Verifică datele și stabilește pașii următori.</span></p>
+            </div>
           </li>
         </ol>
       </div>

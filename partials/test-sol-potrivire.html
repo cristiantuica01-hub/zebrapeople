@@ -1,7 +1,7 @@
   <!-- TEST (31 dec 2026), componenta separata: partials/test-sol-potrivire.html + assets/css/test-sol-potrivire.css + assets/js/test-anim.js.
        Idee dupa „Not Sure Which One Fits?” (alachrsolutions.com), in tema noastra (panou deschis, fara fundal inchis): stanga titlul,
        textul si butonul spre Calendly; dreapta o persoana din care pleaca trei linii curbe spre cele trei solutii, evidentiate pe rand.
-       Fara buton de pauza (scos 31 dec); cu prefers-reduced-motion nu se evidentiaza nimic automat. Pe mobil: optiunile sub text, fara linii. -->
+       Fara buton de pauza (scos 31 dec); cu prefers-reduced-motion nu se evidentiaza nimic automat. Pe mobil (sub 768px): diagrama pe verticala, cu un punct care merge pe linii. -->
   <link rel="stylesheet" href="/assets/css/test-sol-potrivire.css">
   <section class="zp-section zp-tsp" aria-labelledby="cta-title" data-zp-anim>
     <div class="zp-container">
@@ -21,6 +21,22 @@
             <path class="zp-tsp__line zp-tsp__line--on" data-zp-rotate-link="0" d="M70 150C140 150 140 50 220 50"/>
             <path class="zp-tsp__line zp-tsp__line--on" data-zp-rotate-link="1" d="M70 150H220"/>
             <path class="zp-tsp__line zp-tsp__line--on" data-zp-rotate-link="2" d="M70 150C140 150 140 250 220 250"/>
+          </svg>
+          <!-- Doar pe mobil (sub 768px): aceeasi diagrama, pe verticala. Persoana sus, trei linii curbe care coboara spre
+               optiunile asezate una sub alta (traseele le calculeaza test-anim.js dupa pozitia optiunilor) si un punct care
+               merge pe linia optiunii evidentiate. Cu prefers-reduced-motion: liniile stau, fara punct si fara evidentiere. -->
+          <svg class="zp-tsp__vlines" aria-hidden="true" focusable="false" data-zp-vlines data-zp-smil>
+            <circle class="zp-tsp__halo" cx="28" cy="26" r="24"/>
+            <g class="zp-tsp__me" transform="translate(14 11)"><circle cx="14" cy="8" r="6"/><path d="M2 28c0-7 5.4-11.5 12-11.5S26 21 26 28z"/></g>
+            <path class="zp-tsp__line" id="tsp-v0"/>
+            <path class="zp-tsp__line" id="tsp-v1"/>
+            <path class="zp-tsp__line" id="tsp-v2"/>
+            <path class="zp-tsp__line zp-tsp__line--on" data-zp-rotate-link="0"/>
+            <path class="zp-tsp__line zp-tsp__line--on" data-zp-rotate-link="1"/>
+            <path class="zp-tsp__line zp-tsp__line--on" data-zp-rotate-link="2"/>
+            <circle class="zp-tsp__dot" r="5" data-zp-rotate-link="0"><animateMotion dur="1.3s" begin="indefinite" fill="freeze" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.45 0 0.2 1"><mpath href="#tsp-v0"/></animateMotion></circle>
+            <circle class="zp-tsp__dot" r="5" data-zp-rotate-link="1"><animateMotion dur="1.3s" begin="indefinite" fill="freeze" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.45 0 0.2 1"><mpath href="#tsp-v1"/></animateMotion></circle>
+            <circle class="zp-tsp__dot" r="5" data-zp-rotate-link="2"><animateMotion dur="1.3s" begin="indefinite" fill="freeze" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.45 0 0.2 1"><mpath href="#tsp-v2"/></animateMotion></circle>
           </svg>
           <ul class="zp-tsp__opts" data-zp-rotate>
             <li class="zp-tsp__opt" data-zp-rotate-item>

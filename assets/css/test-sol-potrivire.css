@@ -55,3 +55,35 @@
   .zp-tsp__opts { gap: 0; }
   .zp-tsp__opt a { height: 100px; padding: 0 0 0 var(--space-4); background: none; }
 }
+
+/* Mobil (sub 768px), 31 dec 2026: in locul listei simple, diagrama de pe desktop pe verticala. Persoana sta sus, in
+   stanga; optiunile stau una sub alta, decalate spre dreapta cu --tsp-g; liniile (calculate in test-anim.js) coboara din
+   persoana si intra in dreptul iconitei fiecarei optiuni. Punctul magenta merge pe linia optiunii active. */
+.zp-tsp__vlines { display: none; }
+@media (max-width: 767px) {
+  .zp-tsp__visual { --tsp-g: 64px; padding: 60px 0 0 var(--tsp-g); }
+  .zp-tsp__vlines { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .zp-tsp__vlines .zp-tsp__halo { fill: var(--color-accent-soft); }
+  .zp-tsp__vlines .zp-tsp__me { fill: var(--color-accent-press); }
+  .zp-tsp__vlines .zp-tsp__line { fill: none; stroke: var(--color-border-strong); stroke-width: 1.5; }
+  .zp-tsp__vlines .zp-tsp__line--on { stroke: var(--color-accent-press); stroke-width: 2; opacity: 0; transition: opacity var(--duration-base) var(--ease-out); }
+  .zp-tsp__vlines .zp-tsp__line--on.is-active { opacity: 1; }
+  .zp-tsp__dot { fill: var(--color-accent-press); opacity: 0; transition: opacity var(--duration-base) var(--ease-out); }
+  .zp-tsp__dot.is-active { opacity: 1; }
+  .zp-tsp__opts { gap: var(--space-1); }
+  .zp-tsp__opt a { min-height: 68px; padding: var(--space-2) 0 var(--space-2) var(--space-2); background: none; }
+  /* Ordinea pe mobil (cerut de Cristian, 31 dec): titlul, textul, diagrama, apoi doar butonul, la finalul sectiunii.
+     Coloana de text se „desface” (display: contents) ca diagrama sa poata sta intre text si buton.
+     Titlul fara text-wrap: balance (il taia exact la jumatate); randurile se umplu normal. */
+  .zp-tsp__panel { display: flex; flex-direction: column; gap: 0; }
+  .zp-tsp__text { display: contents; }
+  .zp-tsp__title { order: 1; text-wrap: wrap; }
+  .zp-tsp__lead { order: 2; }
+  .zp-tsp__visual { order: 3; margin-top: var(--space-6); }
+  .zp-tsp__btn { order: 4; align-self: flex-start; }
+}
+@media (max-width: 359px) {
+  .zp-tsp__visual { --tsp-g: 56px; }
+  .zp-tsp__opt a { gap: var(--space-3); }
+  .zp-tsp__ic { width: 28px; height: 28px; }
+}

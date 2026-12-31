@@ -29,6 +29,10 @@ body.zp {
 }
 :where(.zp) :where(p, figure, ol, ul) { margin: 0; }
 :where(.zp) :where(h1, h2, h3) { text-wrap: balance; }
+/* Titluri echilibrate pe tot site-ul, mobil si desktop (cerut de Cristian, 31 dec 2026): randurile ies egale, al doilea rand nu
+   mai ramane mai lung decat primul. Doar longhand-ul text-wrap-style, ca titlurile tinute intentionat pe un rand (white-space:
+   nowrap) sa ramana pe un rand; !important pentru ca unele componente setau „wrap” sau „pretty” pe titluri. */
+h1, h2, h3 { text-wrap-style: balance !important; }
 :where(.zp) :where(p, li) { text-wrap: pretty; }
 :where(.zp) :where(img) { max-width: 100%; display: block; }
 :where(.zp) :where(a) { color: inherit; }
@@ -321,6 +325,41 @@ body.zp {
   border-top: var(--hairline) solid var(--color-divider);
 }
 .zp-mobile__cta { width: 100%; }
+/* Iconitele din grupuri apar doar pe telefon (vezi mai jos); pe tableta meniul ramane ca inainte */
+.zp-mobile__ic { display: none; }
+
+/* Telefon: grupurile deschise (Soluții, Expertiză, Resurse) stau intr-un panou propriu,
+   cu iconita + titlu pe fiecare rand, fara descrieri, linii subtiri intre randuri (31 dec 2026) */
+@media (max-width: 767px) {
+  .zp-mobile__sub {
+    display: block;
+    margin: 0 0 var(--space-5);
+    padding: var(--space-1) var(--space-4);
+    background: var(--color-bg-neutral);
+    border-radius: var(--radius-lg);
+  }
+  .zp-mobile__sub[hidden] { display: none; }
+  .zp-mobile__sub > li + li { border-top: var(--hairline) solid var(--color-border-neutral); }
+  .zp-mobile__item {
+    display: flex; align-items: center; gap: var(--space-3);
+    min-height: 52px; padding: var(--space-3) 0;
+    border-radius: 0; background: none;
+  }
+  .zp-mobile__ic { display: inline-flex; flex: none; color: var(--color-text); }
+  /* Sageata ramane neagra si cand categoria e deschisa sau atinsa: pe ecran e deja destul magenta */
+  .zp-mobile__toggle .zp-nav__caret { color: var(--color-text); }
+  .zp-mobile__item .zp-nav__item-title { font-size: var(--fs-body); font-weight: var(--fw-medium); }
+  .zp-mobile__item .zp-nav__item-desc { display: none; }
+  .zp-mobile__item:active .zp-nav__item-title { color: var(--color-accent-press); }
+  .zp-mobile__item:focus-visible, .zp-mobile__all:focus-visible { outline-offset: -2px; border-radius: var(--radius-sm); }
+  .zp-mobile__all {
+    display: block; padding: var(--space-3) 0;
+    font-size: var(--fs-body); font-weight: var(--fw-medium); line-height: 1.75;
+    color: var(--color-accent);
+  }
+  .zp-mobile__all:hover { color: var(--color-accent-hover); }
+  .zp-mobile__all:active { color: var(--color-accent-press); }
+}
 
 /* Pe tableta butonul principal ramane vizibil langa hamburger */
 @media (min-width: 560px) {
@@ -1790,22 +1829,11 @@ a.zp-cmp__name:active { color: var(--color-text); }
 .zp-jobstrip__track { list-style: none; margin: 0; padding: var(--space-1) 0; display: flex; width: max-content; }
 .zp-jobstrip__track > li { display: flex; width: clamp(16.5rem, 14rem + 8vw, 20rem); margin-right: var(--space-5); }
 
-.zp-jobstrip--moving .zp-jobstrip__track { animation: zp-jobstrip var(--zp-jobstrip-duration, 60s) linear infinite; }
-.zp-jobstrip--moving .zp-jobstrip__viewport:hover .zp-jobstrip__track { animation-play-state: paused; }
-@keyframes zp-jobstrip { to { transform: translateX(-50%); } }
 
-/* Fara miscare (reduced motion sau focus de la tastatura): rand derulabil manual,
-   primul card aliniat cu continutul paginii */
-.zp-jobstrip--manual .zp-jobstrip__viewport {
-  overflow-x: auto; overscroll-behavior-x: contain;
-  -webkit-mask-image: none; mask-image: none;
-  scroll-padding-inline: var(--gutter);
-  scrollbar-width: thin;
-}
-.zp-jobstrip--manual .zp-jobstrip__track {
-  animation: none;
-  padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
-}
+/* Toate benzile (31 dec 2026): rand derulabil cu degetul, fara bara de derulare; miscarea lenta vine din site.js
+   (zpStripSwipe), prin derulare, nu prin animatie CSS */
+.zp-jobstrip--swipe .zp-jobstrip__viewport { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.zp-jobstrip--swipe .zp-jobstrip__viewport::-webkit-scrollbar { display: none; }
 
 /* Card: aceeasi latime si inaltime pentru toate — eticheta 1 rand, titlu exact 2 randuri (cu „…”),
    locatia 1 rand, „Vezi rolul” mereu jos */
@@ -1875,6 +1903,10 @@ a.zp-cmp__name:active { color: var(--color-text); }
 .zp-contact__value:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
 
 .zp-contact__panel { box-shadow: var(--shadow-elevated); padding: var(--space-5); }
+/* Conturul formularului mai vizibil (31 dec 2026, cerut de Cristian): sa se inteleaga ca acolo e un formular */
+.zp-contact__panel.zp-card { border-color: var(--color-border-strong); }
+/* Subtitlul pe doua randuri si pe telefoanele inguste (sub 390px nu incapea la 16px) */
+@media (max-width: 389px) { .zp-contact__lead { font-size: 0.9375rem; } }
 .zp-contact__panel-title { margin-bottom: var(--space-5); }
 .zp-contact__pair { display: grid; gap: var(--space-4); align-items: start; }
 .zp-contact__inactive,
@@ -1897,6 +1929,21 @@ a.zp-cmp__name:active { color: var(--color-text); }
 @media (min-width: 960px) {
   .zp-contact__grid { grid-template-columns: 5fr 7fr; gap: var(--space-9); }
   .zp-contact__panel { padding: var(--space-7); }
+}
+/* Fotografia de pe Contact (31 dec 2026): banner deasupra titlului pana la 959px; de la 960px umple coloana stanga, sub
+   lista de contact, pana la baza formularului (coloana se intinde cat panoul, poza ia restul inaltimii). */
+.zp-contact__intro { display: flex; flex-direction: column; }
+.zp-contact__media {
+  position: relative; order: -1; margin: 0 0 var(--space-6); aspect-ratio: 16 / 9;
+  border-radius: 20px; overflow: hidden; background: var(--color-surface-tint);
+}
+.zp-contact__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+@media (min-width: 560px) and (max-width: 959px) { .zp-contact__media { aspect-ratio: 21 / 9; } }
+@media (min-width: 960px) {
+  .zp-contact__grid { align-items: stretch; }
+  .zp-contact__panel { align-self: start; }
+  .zp-contact__media { order: 0; flex: 1 1 0; min-height: 260px; aspect-ratio: auto; margin: var(--space-7) 0 0; }
+  .zp-contact__media img { object-position: 50% 55%; }
 }
 
 /* ==========================================================================
@@ -2418,7 +2465,8 @@ a.zp-res-post:focus-visible { outline: var(--focus-ring); outline-offset: 4px; }
 .zp-fr-table tbody tr:last-child td { color: var(--color-text); }
 .zp-fr-table tbody tr:last-child th { border-radius: var(--radius-lg) 0 0 var(--radius-lg); }
 .zp-fr-table tbody tr:last-child td { border-radius: 0 var(--radius-lg) var(--radius-lg) 0; }
-@media (max-width: 719px) {
+/* 31 dec 2026: lista porneste de la 767px (granita mobilului pe paginile de solutii), nu de la 719px */
+@media (max-width: 767px) {
   .zp-fr-table, .zp-fr-table tbody, .zp-fr-table tr, .zp-fr-table tbody th, .zp-fr-table tbody td { display: block; width: auto; }
   .zp-fr-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .zp-fr-table tbody { border-top: 2px solid var(--color-text); }
@@ -2896,7 +2944,7 @@ body.zp-type main .zp-co-other span { font-size: 1rem; }
    in listele de exemple, intrebarile din panoul de evaluare si intrebarile FAQ */
 .zp-ex-exec .zp-ex-fam__hint,
 .zp-ex-exec .zp-faq__q > span:first-child { text-wrap: balance; }
-@media (max-width: 759px) { .zp-ex-exec .zp-ex-ctx p { text-wrap: balance; } }
+/* (31 dec) Pe telefon textele din „Cum evaluăm…” nu mai sunt echilibrate: se aseaza ca pe Sales (pretty), cerut de Cristian. */
 /* Pe telefon, butonul din hero („Discută despre un rol de conducere”) nu incape pe un rand: doua randuri echilibrate, cu spatiu intre ele */
 @media (max-width: 479px) { .zp-ex-hero--executive .zp-btn { line-height: 1.3; text-wrap: balance; } }
 
@@ -3609,6 +3657,22 @@ html.zp-tmd-open { overflow: hidden; }
    in afara listei de linkuri (ca pe Acasa); sageata in cerc din buton ramane doar pe Acasa */
 .zp-nav__right { display: contents; }
 .zp-nav__lang-out, .zp-nav__cta-icon { display: none; }
+/* Telefon (31 dec 2026): limba sta in bara de sus, in stanga butonului de meniu, vizibila si cu meniul deschis;
+   randul „English”/„Română” din lista meniului mobil e ascuns, ca sa nu apara de doua ori. Tableta ramane ca inainte. */
+@media (max-width: 767px) {
+  .zp-mobile__list > .zp-mobile__lang-item { display: none; }
+  .zp-nav__lang-out {
+    display: inline-grid; place-items: center; min-width: 40px; height: 40px; padding: 0 8px;
+    margin-left: auto; margin-right: calc(var(--space-2) - var(--space-5)); border-radius: 999px;
+    font-family: var(--font-body); font-size: .8125rem; font-weight: 500; letter-spacing: .04em;
+    color: var(--color-text-muted); text-decoration: none; -webkit-tap-highlight-color: transparent;
+    transition: transform .35s cubic-bezier(.34, 1.56, .64, 1);
+  }
+  .zp-nav__lang-out:hover { color: var(--color-text); background: #F1F0EE; }
+  .zp-nav__lang-out:active { transform: scale(.95); color: var(--color-accent-press); }
+  .zp-nav__lang-out:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+  .zp-nav__cta { margin-left: 0; }
+}
 @media (min-width: 1024px) {
   .zp-nav__list > li:has(.zp-nav__lang) { display: none; }
   .zp-nav__right { display: flex; align-items: center; gap: 1.25rem; }
@@ -4079,8 +4143,9 @@ html.zp-tmd-open { overflow: hidden; }
 .zp-jobtable__link:focus-visible { outline: none; }
 .zp-jobtable__link:focus-visible::after { outline: var(--focus-ring); outline-offset: -2px; }
 
-/* Telefon: fara antet; fiecare rand e un bloc: pozitia sus, dedesubt locatia, apoi departamentul si eticheta */
-@media (max-width: 719px) {
+/* Telefon: fara antet; fiecare rand e un bloc: pozitia sus, dedesubt locatia, apoi departamentul si eticheta
+   (pragul urcat de la 719px la 767px pe 31 dec 2026, ca toate schimbarile de telefon sa fie sub 768px) */
+@media (max-width: 767px) {
   .zp-jobtable-page { --edge: 0px; }
   .zp-jobtable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .zp-jobtable tbody { display: block; border-top: 1px solid var(--color-border); }
@@ -4092,6 +4157,44 @@ html.zp-tmd-open { overflow: hidden; }
   .zp-jobtable td:nth-child(4) { order: 4; }
   .zp-jobtable td:nth-child(3)::after { content: "·"; margin-left: .5rem; }
   .zp-jobtable tbody tr:hover td { background: none; }
+}
+
+/* Titlul de telefon al unor joburi (MOBILE_TITLE in build-jobs.mjs): pe desktop se vede titlul intreg */
+.zp-jobtable__mob { display: none; }
+/* Numarul de pozitii din hero (site.js) si blocul final „Nu ai găsit rolul potrivit?” (31 dec 2026) */
+.zp-jobs-hero__count { display: none; }
+.zp-jobs-cta { padding-top: var(--space-9); }
+
+/* Joburi pe telefon (31 dec 2026, model: recrutare-sales.html). Doar sub 768px; desktopul ramane neschimbat.
+   Hero: fara fotografie si fara fraza, banda gri scunda (~110px) cu titlul centrat si numarul de pozitii dedesubt.
+   Lista: tot randul deschide jobul (link-ul se intinde peste rand), sageata „›” in dreapta, titluri echilibrate.
+   Blocul final: CTA-ul antracit de pe Sales (zp-mob-cta), padding 40px sus si jos. */
+@media (max-width: 767px) {
+  .zp-jobs-hero { padding-bottom: var(--space-5); }
+  .zp-jobs-hero .zp-sf-hero__panel { min-height: 0; }
+  .zp-jobs-hero .zp-sf-hero__media,
+  .zp-jobs-hero .zp-sf-hero__text { display: none; }
+  .zp-jobs-hero .zp-sf-hero__content { align-items: center; padding: var(--space-5); text-align: center; }
+  .zp-jobs-hero .zp-sf-hero__title { font-size: 1.6875rem; line-height: 1.12; }
+  .zp-jobs-hero__count { display: block; margin-top: var(--space-2); font-size: .9375rem; line-height: 1.4; color: var(--color-text-muted); }
+  .zp-jobtable-wrap { padding-top: 0; }
+
+  .zp-jobtable tbody tr { padding-right: 1.75rem; }
+  .zp-jobtable tbody tr::after {
+    content: "›"; position: absolute; right: .25rem; top: 50%; transform: translateY(-50%);
+    font-size: 1.625rem; line-height: 1; color: var(--color-text-muted); pointer-events: none;
+  }
+  .zp-jobtable td.zp-jobtable__pos { text-wrap: balance; }
+  .zp-jobtable tbody tr:active { background: var(--color-surface-tint); }
+  /* Mai putine lucruri pe rand (31 dec 2026, cerut de Cristian): titlul fara partea de dupa liniuta (se vede in pagina
+     jobului), fara departament (se intelege din titlu); locatia si eticheta modului de lucru pe acelasi rand */
+  .zp-jobtable__extra, .zp-jobtable__full { display: none; }
+  .zp-jobtable__mob { display: inline; }
+  .zp-jobtable td:nth-child(3) { display: none; }
+  .zp-jobtable td:nth-child(2) { flex-basis: auto; }
+
+  .zp-jobs-cta { padding-top: var(--space-7); }
+  .zp-jobs-cta .zp-mob-cta { padding-block: var(--space-7); }
 }
 
 /* Paginile de job (RO si EN; paginile EN au stiluri inline, de aici selectorul mai tare): bulina in locul sagetii din liste */
@@ -4562,3 +4665,315 @@ main .zp-co-hero__list.zp-co-hero__list strong { font-weight: inherit; }
 .zp-art:has(> .zp-recs:last-child) { padding-bottom: 0; }
 /* Pe pagina de job, fundalul e deja neutru: fara padding in plus deasupra titlului benzii */
 .zp-jobpage .job-recs { padding-top: 0; }
+
+/* ==========================================================================
+   Scroll fluid (31 dec 2026): Cristian a observat ca site-ul se sacadeaza la scroll, pe telefon si pe desktop.
+   Pe procesor nu era nimic (cadre de 16,7ms si cu procesorul incetinit de 4 ori); costul era pe placa grafica,
+   la fiecare cadru de scroll:
+   1. meniul sticky (si bara de aplicare de pe joburi) refacea un blur de 12px peste tot ce trecea pe sub el:
+      fundal aproape opac in loc de sticla mata (diferenta nu se vede, fundalul era deja 88% alb);
+   2. petele de lumina din hero (blur 70px) si din „Ce face Zebra People?” (blur 28px): acelasi aspect cu
+      gradiente radiale, fara filtru;
+   3. benzile care se misca (logo-uri, joburi, stralucirea) stau pe loc cand nu sunt pe ecran (clasa din site.js).
+   ========================================================================== */
+.zp-nav, .zp-jobpage .job-sticky { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255, 255, 255, 0.97); }
+
+.zp-lp-hero__glow span { filter: none; border-radius: 0; }
+.zp-lp-hero__glow-l {
+  left: calc(-8% - 70px); top: calc(14% - 70px); width: calc(42% + 140px); height: calc(62% + 140px);
+  background: radial-gradient(closest-side, #DCEBFA 45%, rgba(220, 235, 250, 0));
+}
+.zp-lp-hero__glow-r {
+  right: calc(-8% - 70px); top: calc(8% - 70px); width: calc(40% + 140px); height: calc(64% + 140px);
+  background: radial-gradient(closest-side, #FDF1CF 45%, rgba(253, 241, 207, 0));
+}
+
+.zp-home-proof__blob {
+  filter: none; border-radius: 0; margin: -28px;
+  background: radial-gradient(closest-side, var(--color-surface) 55%, rgba(255, 255, 255, 0));
+}
+.zp-home-proof__blob--1 { width: calc(30% + 56px); height: calc(42% + 56px); }
+.zp-home-proof__blob--2 { width: calc(38% + 56px); height: calc(30% + 56px); }
+.zp-home-proof__blob--3 { width: calc(30% + 56px); height: calc(40% + 56px); }
+.zp-home-proof__blob--4 { width: calc(22% + 56px); height: calc(36% + 56px); }
+
+.zp-offscreen .zp-marquee__track, .zp-offscreen .zp-jobstrip__track, .zp-offscreen.zp-trust__label::after { animation-play-state: paused; }
+
+/* ==========================================================================
+   Paginile de solutii pe telefon (31 dec 2026, model: recrutare-success-fee.html)
+   Clase comune, puse in HTML pe blocurile existente; au efect doar sub 768px, desktopul si tableta raman neschimbate.
+     zp-mob-hero     pe .zp-sf-hero      fotografia sus, titlu 28px, subtitlul devine prima propozitie din paragraf
+                                         (Consultanta: dashboardul ramane sub panou, dupa buton; cerut de Cristian, 31 dec)
+     zp-mob-numrows  pe .zp-numrows      cifra intr-un cerc magenta de 36px, pe randul titlului
+     zp-mob-numcards pe .zp-fr-when      acelasi cerc, in cardurile gri (Fractional); carduri mai scunde
+     zp-mob-wheel    pe .zp-zfp          fara roata si panou magenta: pasii 1–6 pe orizontala, cardul, sagetile (site.js)
+     zp-mob-cta      pe .zp-cta si .zp-inline-cta   acelasi bloc antracit, totul centrat
+   ========================================================================== */
+@media (max-width: 767px) {
+  /* Hero: fotografia urca in capul cardului (colturile de sus vin din panoul rotunjit) */
+  .zp-mob-hero .zp-sf-hero__media { order: -1; }
+  /* Flux de bloc, ca subtitlul si paragraful sa curga ca un singur paragraf */
+  .zp-mob-hero .zp-sf-hero__content { display: block; padding: var(--space-6) var(--space-5) var(--space-6); }
+  .zp-mob-hero .zp-sf-hero__title { font-size: 1.6875rem; line-height: 1.12; margin-bottom: var(--space-4); }
+  .zp-mob-hero .zp-sf-hero__content > .zp-sf-hero__subtitle,
+  .zp-mob-hero .zp-sf-hero__content > .zp-sf-hero__text {
+    display: inline; margin: 0; max-width: none;
+    font-family: var(--font-body); font-size: 1.125rem; font-weight: var(--fw-regular);
+    line-height: 1.6; letter-spacing: normal; color: var(--color-text-body);
+  }
+  body.zp-type main .zp-mob-hero .zp-sf-hero__content > .zp-sf-hero__subtitle,
+  body.zp-type main .zp-mob-hero .zp-sf-hero__content > .zp-sf-hero__text { font-size: 1.1875rem; }
+  /* Bifele mai apropiate: 8px intre ele (31 dec, la fel pe solutii si expertiza) */
+  .zp-mob-hero .zp-sf-hero__content > .zp-co-hero__list { margin-top: var(--space-5); gap: var(--space-2); }
+  /* Bifele pe toata latimea: fara „pretty”, care rupea randul mai devreme ca sa evite un cuvant singur la final (31 dec) */
+  .zp-mob-hero .zp-co-hero__list.zp-co-hero__list :is(li, span) { text-wrap: wrap; }
+  .zp-mob-hero .zp-sf-hero__content > .zp-btn { margin-top: var(--space-6); }
+
+  /* Randuri numerotate: cercul si titlul pe acelasi rand, textul sub titlu */
+  .zp-mob-numrows .zp-numrow {
+    grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: var(--space-3); row-gap: var(--space-2);
+    align-items: center; padding: var(--space-5) 0;
+  }
+  .zp-mob-numrows .zp-numrow__num, .zp-mob-numcards .zp-fr-when__num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 2.25rem; height: 2.25rem; border-radius: 50%;
+    background: var(--color-accent); color: var(--color-on-accent);
+    font-size: 1rem; font-weight: var(--fw-bold); line-height: 1; letter-spacing: normal;
+  }
+  .zp-mob-numrows .zp-numrow__title { margin-top: 0; }
+  .zp-mob-numrows .zp-numrow__text { grid-column: 2; }
+  /* Aceleasi randuri in carduri gri: cardul ramane, cu padding mai mic */
+  .zp-mob-numcards { gap: var(--space-3); }
+  .zp-mob-numcards li {
+    display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: var(--space-3); row-gap: var(--space-2);
+    align-items: center; padding: var(--space-4) var(--space-4) var(--space-5);
+  }
+  .zp-mob-numcards h3 { margin-top: 0; }
+  .zp-mob-numcards p { grid-column: 2; margin-top: 0; }
+
+  /* Metodologia: fara roata si fara panoul magenta; pasii 1–6 pe orizontala (construiti de site.js), instructiunea,
+     cardul etapei, apoi sagetile anterior/urmator. Pasul curent pulseaza, linia se umple pana la el. */
+  .zp-mob-wheel {
+    gap: var(--space-4); margin-top: var(--space-5); padding: 0;
+    background: none; border: 0; color: var(--color-text);
+  }
+  .zp-mob-wheel .zp-zfp__visual { gap: var(--space-3); }
+  .zp-mob-wheel .zp-wheel__figure { display: none; }
+  .zp-mob-wheel .zp-wheel__hint { color: var(--color-text-muted); }
+  .zp-mob-wheel .zp-wheel__step {
+    padding: var(--space-5) var(--space-4);
+    background: var(--color-bg); border: var(--hairline) solid var(--color-border-neutral);
+  }
+  .zp-mob-wheel .zp-wheel__what { margin-bottom: var(--space-3); }
+}
+
+/* Pasii si sagetile exista doar cand site.js i-a construit; afisati numai pe telefon */
+.zp-stepnav, .zp-stepnav__pager { display: none; }
+@media (max-width: 767px) {
+  .zp-stepnav {
+    position: relative; display: flex; justify-content: space-between; align-items: center;
+    width: 100%; padding: var(--space-2) 0;
+  }
+  /* Linia dintre primul si ultimul pas; umplerea animata doar prin transform */
+  .zp-stepnav__track {
+    position: absolute; left: 22px; right: 22px; top: 50%; height: 2px; margin-top: -1px;
+    background: var(--color-border-neutral); border-radius: 2px; overflow: hidden;
+  }
+  .zp-stepnav__fill {
+    position: absolute; inset: 0; background: var(--color-accent);
+    transform: scaleX(0); transform-origin: left center;
+    transition: transform var(--duration-base) var(--ease-spring);
+  }
+  .zp-stepnav__btn {
+    position: relative; z-index: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1.5px solid var(--color-border-strong); background: var(--color-bg);
+    font-family: var(--font-display); font-size: 1rem; font-weight: var(--fw-bold); color: var(--color-text);
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: transform var(--duration-fast) var(--ease-spring);
+  }
+  .zp-stepnav__btn:hover { border-color: var(--color-accent); }
+  .zp-stepnav__btn:active { transform: scale(0.94); }
+  .zp-stepnav__btn:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
+  /* Pasii parcursi: contur si cifra magenta */
+  .zp-stepnav__btn.is-done { border-color: var(--color-accent); color: var(--color-accent-press); }
+  /* Pasul curent: plin, cu un inel care pulseaza */
+  .zp-stepnav__btn.is-active { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-on-accent); }
+  .zp-stepnav__btn.is-active::after {
+    content: ""; position: absolute; inset: -2px; border-radius: 50%;
+    border: 2px solid var(--color-accent); pointer-events: none;
+    animation: zp-step-pulse 1.6s var(--ease-out) infinite;
+  }
+  .zp-stepnav__pager { display: flex; justify-content: center; gap: var(--space-4); width: 100%; }
+  .zp-stepnav__arrow {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; border-radius: 50%;
+    border: var(--hairline) solid var(--color-border-strong); background: var(--color-bg); color: var(--color-text);
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: transform var(--duration-fast) var(--ease-spring), opacity var(--duration-fast) var(--ease-out);
+  }
+  .zp-stepnav__arrow svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .zp-stepnav__arrow:hover { border-color: var(--color-accent); color: var(--color-accent-press); }
+  .zp-stepnav__arrow:active { transform: scale(0.94); }
+  .zp-stepnav__arrow:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
+  .zp-stepnav__arrow:disabled { opacity: 0.35; cursor: default; pointer-events: none; }
+
+  /* CTA-urile antracit: acelasi bloc, titlul, textul si butonul centrate */
+  .zp-mob-cta {
+    display: flex; flex-direction: column; align-items: center; gap: 0; text-align: center;
+    padding: var(--space-7) var(--space-5); border-radius: 24px;
+  }
+  .zp-mob-cta :is(.zp-h2, .zp-inline-cta__title) {
+    font-size: 1.75rem; font-weight: var(--fw-bold); line-height: 1.15; letter-spacing: var(--tracking-tight); text-wrap: balance;
+  }
+  .zp-mob-cta :is(.zp-cta__text, .zp-inline-cta__text) {
+    max-width: none; margin: var(--space-3) 0 0; font-size: 1.0625rem; line-height: 1.55; text-wrap: pretty;
+  }
+  .zp-mob-cta > .zp-btn { margin-top: var(--space-6); }
+}
+
+/* ==========================================================================
+   Paginile de expertiza pe telefon (31 dec 2026, model: recrutare-sales.html; urmeaza Finance si Executive Search)
+   Hero-ul si CTA-urile folosesc clasele de mai sus (zp-mob-hero, zp-mob-cta). In plus, doar sub 768px:
+     zp-mob-flow  pe <main>          sectiunile se pot reordona (flex + order), cu spatiu vertical mai mic
+     zp-mob-alt   pe sectiune        fundal neutru deschis (--color-bg-neutral), alternand cu cele albe
+     zp-mob-late  pe sectiune        coboara dupa CTA-ul din mijloc (order 1)
+     zp-mob-tail  pe sectiune        sectiunile de dupa cea mutata (order 2): colaborare, FAQ, CTA final
+     zp-mob-join  pe sectiune        CTA-ul din mijloc continua sectiunea alba de dinainte (fara spatiu sus)
+     zp-mob-cards pe .zp-ex-rows     randurile devin cardurile albe de pe Sales (Finance)
+   Ordinea din HTML (si desktopul) raman neschimbate.
+   ========================================================================== */
+/* Texte doar pentru telefon: zp-mob-txt apare doar sub 768px, zp-desk-txt doar de la 768px (ex. bifele scurtate din hero) */
+.zp-mob-txt { display: none; }
+@media (max-width: 767px) {
+  .zp-desk-txt { display: none; }
+  .zp-mob-txt { display: inline; }
+  .zp-mob-flow { display: flex; flex-direction: column; }
+  .zp-mob-flow > .zp-mob-late { order: 1; }
+  .zp-mob-flow > .zp-mob-tail { order: 2; }
+  /* Spatiul dintre sectiuni: 40px sus si jos pe fiecare (era 57px, cu sus 0 intre sectiunile albe). Clasele dublate bat
+     regula generala „.zp-section + .zp-section { padding-top: 0 }”, care pe telefon ar lipi titlul de fundalul neutru. */
+  .zp-mob-flow.zp-mob-flow > .zp-section.zp-section { padding-block: var(--space-7); }
+  .zp-mob-flow.zp-mob-flow > .zp-section.zp-section.zp-mob-join { padding-top: 0; }
+  .zp-mob-flow > .zp-section.zp-mob-alt { background: var(--color-bg-neutral); border-block: 0; }
+  /* Pe fundalul neutru, cardurile gri devin albe, ca sa nu se piarda in fundal */
+  .zp-mob-alt :is(.zp-fr-when li, .zp-ex-offer) { background: var(--color-surface); }
+  /* zp-mob-fill pe un titlu: primul rand se umple cat incape, restul trece pe al doilea (fara balance, care rupea
+     „Pentru ce roluri / comerciale recrutăm?” cu primul rand mai scurt). Cerut de Cristian, 31 dec. */
+  h2.zp-mob-fill { text-wrap-style: auto !important; }
+  /* zp-mob-cards pe .zp-ex-rows (Finance, „Când te putem ajuta?”): randurile cu linii devin cardurile de pe Sales
+     (.zp-fr-when.zp-ex-when): aceleasi spatii, iconita de 36px deasupra titlului, card alb pe fundalul neutru (31 dec). */
+  .zp-mob-cards { display: grid; gap: var(--space-4); border-top: 0; }
+  .zp-mob-cards li { display: block; padding: var(--space-5); border: 0; border-radius: 20px; background: var(--color-surface); }
+  .zp-mob-cards .zp-ex-ic { display: block; width: 36px; height: 36px; stroke-width: 1.4; }
+  .zp-mob-cards h3 { margin-top: var(--space-4); line-height: 1.25; }
+  .zp-mob-cards p { margin-top: var(--space-3); line-height: 1.7; }
+  /* Executive Search, CTA-ul din mijloc: la 28px „Pregătești o schimbare” nu incape pe un rand la 375px (295px din 292)
+     si titlul cadea pe 3 randuri; la 27px (cat titlul din hero) sta pe doua. */
+  .zp-ex-exec .zp-mob-cta .zp-inline-cta__title { font-size: 1.6875rem; }
+}
+
+/* ==========================================================================
+   Fractional pe telefon (31 dec 2026, cerut de Cristian): doar sub 768px, desktopul ramane neschimbat.
+   Hero, cardurile numerotate si CTA-ul folosesc clasele comune de mai sus (zp-mob-hero, zp-mob-numcards, zp-mob-cta).
+   ========================================================================== */
+/* Iconitele din blocul „Rămâi cu o bază de candidați” exista doar pe telefon */
+.zp-fr-base__icon { display: none; }
+@media (max-width: 767px) {
+  /* „Ce preluăm”: fara randul de antet, spatii mai mici, linii subtiri intre activitati. A sasea activitate (baza de
+     candidati) e ascunsa: o spune sectiunea urmatoare. */
+  .zp-fr-table--mob thead { display: none; }
+  .zp-fr-table--mob tbody { border-top: 0; }
+  .zp-fr-table--mob tbody th { padding: var(--space-4) 0 0; }
+  .zp-fr-table--mob tbody tr:first-child th { padding-top: var(--space-1); }
+  .zp-fr-table--mob tbody td { padding: var(--space-1) 0 var(--space-4); }
+  .zp-fr-table--mob tbody tr:nth-child(6) { display: none; }
+  .zp-fr-table--mob tbody tr:nth-child(5) td { border-bottom: 0; padding-bottom: 0; }
+  .zp-fr-table--mob .zp-fr-table__name { gap: var(--space-3); }
+
+  /* „Rămâi cu o bază de candidați”: trei randuri compacte, cu iconita magenta in stanga titlului */
+  .zp-fr-base--mob dl > div + div { margin-top: var(--space-4); padding-top: var(--space-4); }
+  .zp-fr-base--mob dt { display: flex; align-items: center; gap: var(--space-3); font-size: 1.125rem; line-height: 1.3; }
+  .zp-fr-base--mob dd { margin-top: var(--space-1); padding-left: calc(1.25rem + var(--space-3)); font-size: 1rem; line-height: 1.55; }
+  .zp-fr-base__icon {
+    display: block; flex: none; width: 1.25rem; height: 1.25rem;
+    fill: none; stroke: var(--color-accent-press); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  }
+}
+
+@keyframes zp-step-pulse { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.45); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .zp-stepnav__btn.is-active::after { animation: none; opacity: 0; }
+  .zp-stepnav__fill { transition: none; }
+}
+
+/* ==========================================================================
+   Despre pe telefon (31 dec 2026, cerut de Cristian): doar sub 768px, desktopul ramane neschimbat.
+   CTA-ul final foloseste clasa comuna noua zp-mob-ctasplit (aceeasi ordine ca CTA-ul final de pe homepage-ul de test):
+     zp-mob-ctasplit pe .zp-cta-split   titlu, text, lista cu bife, apoi butonul; totul aliniat la stanga
+   Banda de testimoniale: site.js o face rand derulabil nativ pe telefon (clasa is-auto cat se misca singura).
+   ========================================================================== */
+@media (max-width: 767px) {
+  .zp-mob-ctasplit { gap: 0; align-items: flex-start; text-align: left; }
+  .zp-mob-ctasplit .zp-cta-split__main { display: contents; }
+  .zp-mob-ctasplit .zp-cta-split__title { order: 1; }
+  .zp-mob-ctasplit .zp-cta-split__text { order: 2; }
+  .zp-mob-ctasplit .zp-cta-split__list { order: 3; margin-top: var(--space-6); }
+  .zp-mob-ctasplit .zp-cta-split__btn { order: 4; width: auto; margin-top: var(--space-6); }
+
+  /* „Ce spun clienții noștri”: carduri mai mici (citatul scurt, numele, compania; rolul ramane in testimonialul deschis),
+     rand derulabil cu degetul, cu snap pe fiecare card. Cat banda se misca singura (is-auto), snap-ul e oprit. */
+  .zp-tm {
+    overflow-x: auto; overflow-y: hidden; padding-bottom: 0;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+    overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .zp-tm::-webkit-scrollbar { display: none; }
+  .zp-tm.is-auto { scroll-snap-type: none; }
+  .zp-tm__track { align-items: stretch; gap: var(--space-4); padding: 0 var(--gutter); }
+  .zp-tm__item { display: flex; width: 264px; scroll-snap-align: start; }
+  .zp-tm__card { width: 100%; padding: var(--space-5); border-radius: 20px; }
+  .zp-tm__quote { flex: 1 0 auto; min-height: 0; font-size: 1.0625rem; line-height: 1.4; }
+  .zp-tm__author { gap: var(--space-3); margin-top: var(--space-4); padding-top: var(--space-3); }
+  .zp-tm .zp-tm__avatar { width: 36px; height: 36px; }
+  .zp-tm .zp-tm__role { font-size: 0; }
+  .zp-tm .zp-tm__co { font-size: 0.8125rem; white-space: normal; }
+  .zp-tm .zp-tm__sep { display: none; }
+  .zp-tm__more { margin-top: var(--space-3); }
+
+  /* Prezentarea (runda 2, 31 dec): fotografia pe toata latimea (4/5, colturi 24px ca pozele din hero de pe Sales si
+     Consultanta), titlul pe un rand, textul, semnatura „Cristian Tuica | Talent Partner” + LinkedIn sub o linie subtire,
+     apoi cele trei etape. Spatii: 24 poza-titlu, 16 titlu-text, 24 text-semnatura, 40 pana la etape. */
+  .zp-ab2-founder > .zp-container { display: flex; flex-direction: column; }
+  .zp-ab2-founder .zp-ab2-founder__grid { display: contents; }
+  .zp-ab2-founder--dark .zp-ab2-founder__photo {
+    order: -1; width: 100%; max-width: none; aspect-ratio: 4 / 5; margin-bottom: var(--space-5);
+    border: 0; border-radius: 24px;
+  }
+  .zp-ab2-founder__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .zp-ab2-founder .zp-ab2-founder__title {
+    margin-bottom: var(--space-4); font-size: clamp(19px, 5.5vw, 24px); white-space: nowrap; text-wrap: nowrap;
+  }
+  .zp-ab2-founder__sign {
+    gap: var(--space-4); margin-top: var(--space-5); padding-top: var(--space-4);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  .zp-ab2-founder__sign > div { display: flex; flex-wrap: wrap; align-items: baseline; }
+  .zp-ab2-founder__name { font-size: 1.0625rem; }
+  .zp-ab2-founder__role { margin-top: 0; font-size: 1.0625rem; }
+  .zp-ab2-founder__role::before { content: "|"; content: "|" / ""; margin: 0 0.5em; }
+  .zp-ab2-founder .zp-ab2-tl { margin-top: var(--space-7); }
+
+  /* „Principiile care ne ghidează” (runda 2, 31 dec): 40px fata de sectiunea de deasupra; titlu, poza cu coltul decupat
+     ca pe desktop („200+ proiecte finalizate” in nisa din dreapta-jos, regulile desktopului scalate), apoi principiile.
+     Subtitlul e ascuns doar pe telefon. */
+  /* id-ul bate regulile de spatiere dintre sectiunile Despre (doar clase) */
+  #testimoniale + .zp-section.zp-ab2-pr { padding-top: var(--space-7); }
+  .zp-ab2-pr .zp-ab2-pano__lead { display: none; }
+  .zp-ab2-pr .zp-ab2-pano { --pano-r: 18px; }
+  .zp-ab2-pr .zp-ab2-pano__title { margin-bottom: var(--space-5); }
+  .zp-ab2-pr .zp-ab2-pano__cut--stat { gap: 0.375rem; padding: var(--space-3) 0 0 var(--space-4); font-size: 0.875rem; }
+  .zp-ab2-pr .zp-ab2-pano__num { font-size: 1.375rem; }
+  .zp-ab2-pr .zp-ab2-vals { margin-top: var(--space-7); }
+}

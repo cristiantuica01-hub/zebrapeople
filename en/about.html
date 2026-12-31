@@ -150,7 +150,8 @@
       </ul>
     </nav>
 
-    <!-- Pe Acasa (body.zp-lp-page) limba sta langa buton, in afara capsulei, iar butonul are sageata in cerc; pe celelalte pagini zp-nav__right nu schimba nimic -->
+    <!-- Pe Acasa (body.zp-lp-page) limba sta langa buton, in afara capsulei, iar butonul are sageata in cerc; pe celelalte pagini zp-nav__right nu schimba nimic.
+         Pe telefon (sub 768px, 31 dec 2026) limba (zp-nav__lang-out) sta in bara de sus, in stanga butonului de meniu, iar randul zp-mobile__lang-item din meniul mobil e ascuns. -->
     <div class="zp-nav__right">
       <a class="zp-nav__lang-out" href="/despre.html" hreflang="ro" lang="ro" aria-label="Versiunea în română">RO</a>
       <button class="zp-btn zp-btn--primary zp-btn--sm zp-nav__cta" type="button" data-zp-open-form>I want to hire<span class="zp-nav__cta-icon" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg></span></button>
@@ -161,6 +162,7 @@
     </button>
   </div>
 
+  <!-- Iconitele din meniul mobil: Lucide (lucide.dev), licenta ISC -->
   <nav class="zp-mobile" id="zp-mobile" aria-label="Mobile menu" hidden data-zp-mobile>
     <ul class="zp-mobile__list">
       <li>
@@ -168,9 +170,9 @@
           Solutions <span class="zp-nav__caret" aria-hidden="true">▾</span>
         </button>
         <ul class="zp-mobile__sub" id="zp-m-solutii" hidden>
-          <li><a class="zp-mobile__item" href="/en/contingency-recruitment.html"><span class="zp-nav__item-title">Contingency recruitment</span><span class="zp-nav__item-desc">For one specific position you need to fill.</span></a></li>
-          <li><a class="zp-mobile__item" href="/en/fractional-recruiting.html"><span class="zp-nav__item-title">Fractional recruiting</span><span class="zp-nav__item-desc">Recruiting capacity embedded in your team through a monthly partnership.</span></a></li>
-          <li><a class="zp-mobile__item" href="/en/recruitment-consulting.html"><span class="zp-nav__item-title">Recruitment consulting</span><span class="zp-nav__item-desc">Clearer processes, less manual work and a better-prepared team.</span></a></li>
+          <li><a class="zp-mobile__item" href="/en/contingency-recruitment.html"><span class="zp-mobile__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="zp-nav__item-title">Contingency recruitment</span><span class="zp-nav__item-desc">For one specific position you need to fill.</span></a></li>
+          <li><a class="zp-mobile__item" href="/en/fractional-recruiting.html"><span class="zp-mobile__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="zp-nav__item-title">Fractional recruiting</span><span class="zp-nav__item-desc">Recruiting capacity embedded in your team through a monthly partnership.</span></a></li>
+          <li><a class="zp-mobile__item" href="/en/recruitment-consulting.html"><span class="zp-mobile__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="zp-nav__item-title">Recruitment consulting</span><span class="zp-nav__item-desc">Clearer processes, less manual work and a better-prepared team.</span></a></li>
           <li><a class="zp-mobile__all" href="/en/solutions.html">See all solutions <span aria-hidden="true">→</span></a></li>
         </ul>
       </li>
@@ -179,15 +181,15 @@
           Expertise <span class="zp-nav__caret" aria-hidden="true">▾</span>
         </button>
         <ul class="zp-mobile__sub" id="zp-m-expertiza" hidden>
-          <li><a class="zp-mobile__item" href="/en/sales-recruitment.html"><span class="zp-nav__item-title">Sales &amp; business development</span><span class="zp-nav__item-desc">Commercial roles, from specialists to directors.</span></a></li>
-          <li><a class="zp-mobile__item" href="/en/finance-recruitment.html"><span class="zp-nav__item-title">Finance &amp; accounting</span><span class="zp-nav__item-desc">Accounting, control and financial leadership roles.</span></a></li>
-          <li><a class="zp-mobile__item" href="/en/executive-search.html"><span class="zp-nav__item-title">Executive Search</span><span class="zp-nav__item-desc">Recruitment for leadership positions.</span></a></li>
+          <li><a class="zp-mobile__item" href="/en/sales-recruitment.html"><span class="zp-mobile__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span><span class="zp-nav__item-title">Sales &amp; business development</span><span class="zp-nav__item-desc">Commercial roles, from specialists to directors.</span></a></li>
+          <li><a class="zp-mobile__item" href="/en/finance-recruitment.html"><span class="zp-mobile__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></span><span class="zp-nav__item-title">Finance &amp; accounting</span><span class="zp-nav__item-desc">Accounting, control and financial leadership roles.</span></a></li>
+          <li><a class="zp-mobile__item" href="/en/executive-search.html"><span class="zp-mobile__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span><span class="zp-nav__item-title">Executive Search</span><span class="zp-nav__item-desc">Recruitment for leadership positions.</span></a></li>
         </ul>
       </li>
       <li><a class="zp-mobile__link" href="/en/about.html" aria-current="page">About</a></li>
       <li><a class="zp-mobile__link" href="/en/jobs.html">Jobs</a></li>
       <li><a class="zp-mobile__link" href="/en/contact.html">Contact</a></li>
-      <li><a class="zp-mobile__link zp-mobile__lang" href="/despre.html" hreflang="ro" lang="ro">Română</a></li>
+      <li class="zp-mobile__lang-item"><a class="zp-mobile__link zp-mobile__lang" href="/despre.html" hreflang="ro" lang="ro">Română</a></li>
     </ul>
     <div class="zp-mobile__cta-bar">
       <button class="zp-btn zp-btn--primary zp-mobile__cta" type="button" data-zp-open-form>I want to hire</button>
@@ -219,7 +221,7 @@
         <h1 class="zp-rot-title" id="ab2-title">
           <span class="zp-visually-hidden">Recruitment partners for entrepreneurial companies, start&#8209;ups, investment funds and international companies.</span>
           <span class="zp-rot-title__fixed" aria-hidden="true">Recruitment partners for</span>
-          <span class="zp-rot" aria-hidden="true" data-zp-rot>
+          <span class="zp-rot" aria-hidden="true" data-zp-rot data-zp-rot-first="1000" data-zp-rot-every="2000">
             <span class="zp-rot__word is-in">entrepreneurial companies</span>
             <span class="zp-rot__word">start&#8209;ups</span>
             <span class="zp-rot__word">investment funds</span>
@@ -285,11 +287,11 @@
       <h2 class="zp-ab2__h2 zp-ab2-founder__title" id="fondator-title">A different perspective on recruitment</h2>
       <div class="zp-ab2-founder__grid">
         <div class="zp-ab2-founder__text">
-          <p>I’m Cristian Tuica, Talent Partner at Zebra People. Before moving into recruitment, I worked in corporate banking and management consulting, alongside entrepreneurs and leadership teams.</p>
+          <p>I’m Cristian Tuica, founder and Talent Partner at Zebra People. Before moving into recruitment, I worked in corporate banking and management consulting, alongside entrepreneurs and leadership teams.</p>
           <p>I saw how much attention companies give to an investment, to entering a new market or to developing a business line. I believe that choosing the people who will carry out those plans deserves the same rigour.</p>
-          <p>In a market where recruitment is often treated as a transaction, and agencies are judged mainly on cost and speed of delivery, the recruiter’s expertise and the quality of the assessment too easily take a back seat.</p>
-          <p>I founded Zebra People with the ambition of changing the way companies look at recruitment and choose a recruitment partner.</p>
-          <p>I believe a recruiter’s value shows in their ability to understand the business, ask the right questions, constructively challenge certain assumptions and contribute to a better hiring decision.</p>
+          <p>In recruitment, we often talk about costs, delivery times and the number of candidates presented. I’d like us to talk just as much about the recruiter’s expertise, the quality of the assessment and the impact a hiring decision has on the company.</p>
+          <p>That conviction is why I founded Zebra People, an agency specialising in recruiting professionals in sales, business development, finance and accounting.</p>
+          <p>After more than 200 recruitment projects, I believe one of the most important contributions a recruiter can make is the ability to understand the client’s business, to question certain assumptions and to help them reach a better-founded hiring decision.</p>
           <div class="zp-ab2-founder__sign">
             <div>
               <p class="zp-ab2-founder__name">Cristian Tuica</p>
@@ -335,7 +337,7 @@
             <blockquote class="zp-tm__quote" lang="en"><p>“What stood out most to me was his judgment on culture and team dynamics.”</p></blockquote>
             <figcaption class="zp-tm__author">
               <img class="zp-tm__avatar" src="/brand_assets/testimoniale/cezar.jpg" alt="" width="40" height="40" loading="lazy">
-              <span><span class="zp-tm__name">Cezar Visan</span><span class="zp-tm__role">Investment Manager, Private Equity <span class="zp-tm__co">· Morphosis Capital</span></span></span>
+              <span><span class="zp-tm__name">Cezar Visan</span><span class="zp-tm__role">Investment Manager, Private Equity <span class="zp-tm__co"><span class="zp-tm__sep">· </span>Morphosis Capital</span></span></span>
             </figcaption>
             <details class="zp-tm__more">
               <summary class="zp-tm__toggle"><span class="zp-tm__toggle-open">Read the full testimonial</span><span class="zp-tm__toggle-close">Hide</span><span class="zp-tm__plus" aria-hidden="true"></span></summary>
@@ -351,7 +353,7 @@
             <blockquote class="zp-tm__quote" lang="en"><p>“Cristian quickly understood the business model, the local market and the profile we needed.”</p></blockquote>
             <figcaption class="zp-tm__author">
               <img class="zp-tm__avatar" src="/brand_assets/testimoniale/tornike.jpg" alt="" width="40" height="40" loading="lazy">
-              <span><span class="zp-tm__name">Tornike Tkeshelashvili</span><span class="zp-tm__role">Expansion &amp; Business Director <span class="zp-tm__co">· SignifyApp</span></span></span>
+              <span><span class="zp-tm__name">Tornike Tkeshelashvili</span><span class="zp-tm__role">Expansion &amp; Business Director <span class="zp-tm__co"><span class="zp-tm__sep">· </span>SignifyApp</span></span></span>
             </figcaption>
             <details class="zp-tm__more">
               <summary class="zp-tm__toggle"><span class="zp-tm__toggle-open">Read the full testimonial</span><span class="zp-tm__toggle-close">Hide</span><span class="zp-tm__plus" aria-hidden="true"></span></summary>
@@ -368,7 +370,7 @@
             <blockquote class="zp-tm__quote"><p>“I recommend Cristian to any founder who needs structure in recruitment.”</p></blockquote>
             <figcaption class="zp-tm__author">
               <img class="zp-tm__avatar" src="/brand_assets/testimoniale/razvan.jpg" alt="" width="40" height="40" loading="lazy">
-              <span><span class="zp-tm__name">Razvan Polman</span><span class="zp-tm__role">Country Manager &amp; Founder <span class="zp-tm__co">· Pick</span></span></span>
+              <span><span class="zp-tm__name">Razvan Polman</span><span class="zp-tm__role">Country Manager &amp; Founder <span class="zp-tm__co"><span class="zp-tm__sep">· </span>Pick</span></span></span>
             </figcaption>
             <details class="zp-tm__more">
               <summary class="zp-tm__toggle"><span class="zp-tm__toggle-open">Read the full testimonial</span><span class="zp-tm__toggle-close">Hide</span><span class="zp-tm__plus" aria-hidden="true"></span></summary>
@@ -384,7 +386,7 @@
             <blockquote class="zp-tm__quote" lang="en"><p>“A reliable recruitment partner that I would confidently recommend.”</p></blockquote>
             <figcaption class="zp-tm__author">
               <img class="zp-tm__avatar" src="/brand_assets/testimoniale/adriana.jpg" alt="" width="40" height="40" loading="lazy">
-              <span><span class="zp-tm__name">Adriana Dan Dura</span><span class="zp-tm__role">HR Manager <span class="zp-tm__co">· Cargus</span></span></span>
+              <span><span class="zp-tm__name">Adriana Dan Dura</span><span class="zp-tm__role">HR Manager <span class="zp-tm__co"><span class="zp-tm__sep">· </span>Cargus</span></span></span>
             </figcaption>
             <details class="zp-tm__more">
               <summary class="zp-tm__toggle"><span class="zp-tm__toggle-open">Read the full testimonial</span><span class="zp-tm__toggle-close">Hide</span><span class="zp-tm__plus" aria-hidden="true"></span></summary>
@@ -401,7 +403,7 @@
             <blockquote class="zp-tm__quote"><p>“You feel he needs the project to succeed just as much as you do.”</p></blockquote>
             <figcaption class="zp-tm__author">
               <img class="zp-tm__avatar" src="/brand_assets/testimoniale/iara.jpg" alt="" width="40" height="40" loading="lazy">
-              <span><span class="zp-tm__name">Iara Dragomir</span><span class="zp-tm__role">HR Manager <span class="zp-tm__co">· TCL</span></span></span>
+              <span><span class="zp-tm__name">Iara Dragomir</span><span class="zp-tm__role">HR Manager <span class="zp-tm__co"><span class="zp-tm__sep">· </span>TCL</span></span></span>
             </figcaption>
             <details class="zp-tm__more">
               <summary class="zp-tm__toggle"><span class="zp-tm__toggle-open">Read the full testimonial</span><span class="zp-tm__toggle-close">Hide</span><span class="zp-tm__plus" aria-hidden="true"></span></summary>
@@ -416,7 +418,7 @@
             <blockquote class="zp-tm__quote"><p>“In Cristian I finally found real support in hiring.”</p></blockquote>
             <figcaption class="zp-tm__author">
               <img class="zp-tm__avatar" src="/brand_assets/testimoniale/mihaela.jpg" alt="" width="40" height="40" loading="lazy">
-              <span><span class="zp-tm__name">Dr. Mihaela Magureanu</span><span class="zp-tm__role">Founder <span class="zp-tm__co">· Clinicile Excedent</span></span></span>
+              <span><span class="zp-tm__name">Dr. Mihaela Magureanu</span><span class="zp-tm__role">Founder <span class="zp-tm__co"><span class="zp-tm__sep">· </span>Clinicile Excedent</span></span></span>
             </figcaption>
             <details class="zp-tm__more">
               <summary class="zp-tm__toggle"><span class="zp-tm__toggle-open">Read the full testimonial</span><span class="zp-tm__toggle-close">Hide</span><span class="zp-tm__plus" aria-hidden="true"></span></summary>
@@ -431,7 +433,7 @@
             <blockquote class="zp-tm__quote" lang="en"><p>“He didn’t just deliver CVs; he offered thoughtful recommendations.”</p></blockquote>
             <figcaption class="zp-tm__author">
               <img class="zp-tm__avatar" src="/brand_assets/testimoniale/corina.jpg" alt="" width="40" height="40" loading="lazy">
-              <span><span class="zp-tm__name">Corina Daiescu</span><span class="zp-tm__role">HR Manager <span class="zp-tm__co">· Foundever</span></span></span>
+              <span><span class="zp-tm__name">Corina Daiescu</span><span class="zp-tm__role">HR Manager <span class="zp-tm__co"><span class="zp-tm__sep">· </span>Foundever</span></span></span>
             </figcaption>
             <details class="zp-tm__more">
               <summary class="zp-tm__toggle"><span class="zp-tm__toggle-open">Read the full testimonial</span><span class="zp-tm__toggle-close">Hide</span><span class="zp-tm__plus" aria-hidden="true"></span></summary>
@@ -448,7 +450,7 @@
             <blockquote class="zp-tm__quote" lang="en"><p>“Cristian’s ability to understand business needs, manage expectations, and deliver results sets him apart.”</p></blockquote>
             <figcaption class="zp-tm__author">
               <img class="zp-tm__avatar" src="/brand_assets/testimoniale/piciorus.jpg" alt="" width="40" height="40" loading="lazy">
-              <span><span class="zp-tm__name">Piciorus Stefan Bogdan</span><span class="zp-tm__role">Call Center Manager <span class="zp-tm__co">· Honor</span></span></span>
+              <span><span class="zp-tm__name">Piciorus Stefan Bogdan</span><span class="zp-tm__role">Call Center Manager <span class="zp-tm__co"><span class="zp-tm__sep">· </span>Honor</span></span></span>
             </figcaption>
             <details class="zp-tm__more">
               <summary class="zp-tm__toggle"><span class="zp-tm__toggle-open">Read the full testimonial</span><span class="zp-tm__toggle-close">Hide</span><span class="zp-tm__plus" aria-hidden="true"></span></summary>
@@ -503,7 +505,7 @@
        dreapta formele de colaborare, centrate pe verticala si despartite printr-o linie discreta -->
   <section class="zp-section zp-fr-cta zp-ab2-cta" aria-labelledby="cta-title">
     <div class="zp-container">
-      <div class="zp-cta-split">
+      <div class="zp-cta-split zp-mob-ctasplit">
         <div class="zp-cta-split__main">
           <h2 class="zp-cta-split__title" id="cta-title">Let’s talk!</h2>
           <p class="zp-cta-split__text">About a role, a career move or the recruitment market. We’re always happy to talk.</p>

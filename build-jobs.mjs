@@ -187,6 +187,23 @@ function sidebar(currentFile) {
 
 // Catalogul (29 dec 2026, modelul „Open positions” dat de Cristian): tabel Poziție / Locație / Departament / Mod de lucru;
 // tot randul e link spre pagina jobului (acolo: lista in stanga, detaliile in dreapta)
+// Titlul din tabel (31 dec 2026, cerut de Cristian): partea de dupa prima liniuta („— Regiunea Sud-Est”) sta intr-un span
+// separat, ascuns pe telefon (zp-jobtable__extra in site.css); pe desktop titlul se vede intreg, ca inainte.
+// Exceptii, pe fisierul jobului: un text = titlul de pe telefon; null = titlul se vede intreg si pe telefon.
+const MOBILE_TITLE = {
+  'job-business-development-manager.html': 'Business Development Manager (Renewables)',
+  'job-hr-software-consultant.html': null, // „German Speaker” e cerinta eliminatorie, ramane in titlu
+};
+function posTitle(t, file) {
+  const fix = (s) => esc(s).replace(/-/g, '&#8209;');
+  if (file in MOBILE_TITLE) {
+    const mob = MOBILE_TITLE[file];
+    return mob === null ? fix(t) : `<span class="zp-jobtable__full">${fix(t)}</span><span class="zp-jobtable__mob">${fix(mob)}</span>`;
+  }
+  const m = t.match(/^(.+?)(\s+[—–-]\s+.+)$/);
+  return m ? `<span class="zp-jobtable__name">${fix(m[1])}</span><span class="zp-jobtable__extra">${fix(m[2])}</span>` : fix(t);
+}
+
 function catalogTable() {
   // Joburile din acelasi departament stau impreuna: departamentele in ordinea primei aparitii in lista generala, apoi titlul
   const deps = [...new Set(active.map((j) => j.department))];
@@ -196,7 +213,7 @@ function catalogTable() {
     '        <thead><tr><th scope="col">Poziție</th><th scope="col">Locație</th><th scope="col">Departament</th><th scope="col">Mod de lucru</th></tr></thead>',
     '        <tbody>',
     ...rows.map((j) =>
-      `          <tr><td class="zp-jobtable__pos"><a class="zp-jobtable__link" href="/${j.file}">${esc(j.short).replace(/-/g, '&#8209;')}</a></td>` +
+      `          <tr><td class="zp-jobtable__pos"><a class="zp-jobtable__link" href="/${j.file}">${posTitle(j.short, j.file)}</a></td>` +
       `<td>${esc(j.location)}</td><td>${esc(j.department)}</td><td>${j.mode ? `<span class="zp-jobtable__mode">${esc(j.mode)}</span>` : '<span class="zp-jobtable__na">—</span>'}</td></tr>`),
     '        </tbody>',
     '      </table>',
@@ -218,6 +235,7 @@ const itemList = {
 // ca „Joburi active” de pe Acasa (clasele zp-jobstrip, miscarea din site.js prin data-zp-strip). Contine celelalte joburi
 // active, intai cele din acelasi domeniu. De la 960px e ascunsa: acolo lista din stanga face acelasi lucru.
 // Butonul „Vezi toate joburile active” ramane sub banda.
+// Banda se poate trage cu degetul si se opreste la atingere (zpStripSwipe in site.js, 31 dec 2026).
 function recsStrip(j) {
   const altele = active.filter((x) => x.file !== j.file)
     .sort((a, b) => (a.domain === j.domain ? 0 : 1) - (b.domain === j.domain ? 0 : 1));

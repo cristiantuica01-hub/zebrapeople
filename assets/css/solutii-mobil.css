@@ -1,0 +1,46 @@
+/* Soluții, doar pe mobil (sub 768px), 31 dec 2026. Desktopul si tableta raman neschimbate.
+   Legat doar din solutii.html, in afara blocului zp:head. Pentru a reveni: sterge linkul din pagina, fisierul acesta
+   si blocul .zp-cmp-m din tabelul comparativ. */
+
+/* Blocurile cu cele trei solutii exista doar pentru mobil; la fel titlul scurt al sectiunii („Cum te putem ajuta?”,
+   cerut de Cristian, 31 dec, ca sa incapa pe un rand). Pe desktop ramane „Cum te poate ajuta Zebra People?”. */
+.zp-cmp-m, .zp-sol-t-short { display: none; }
+
+@media (max-width: 767px) {
+  /* 1. Hero: pagina se deschide cu fotografia cu cuburi (aceeasi ca pe desktop), apoi titlul si butonul, in acelasi panou
+     (cerut de Cristian, 31 dec; initial poza era ascunsa pe mobil) */
+  .zp-sol .zp-sol-hero__img { order: -1; }
+
+  /* 3. Solutiile apar o singura data: fara cele trei carduri; tabelul comparativ devine trei blocuri cu tot textul */
+  .zp-sol .zp-sol-cards { display: none; }
+  .zp-sol .zp-sol-compare { padding-top: var(--space-section-tight); }
+  .zp-sol .zp-cmp .zp-cmp__tabs, .zp-sol .zp-cmp.is-ready .zp-cmp__tabs, .zp-sol .zp-cmp__table { display: none; }
+  .zp-sol .zp-cmp-m { display: block; }
+
+  /* Antetul (cerut de Cristian, 31 dec): intai fotografia, apoi titlul si subtitlul, urmate direct de primul bloc.
+     Caseta de text se „desface” (display: contents) ca titlul si subtitlul sa se aseze dupa poza.
+     Fotografia are fond gri cat se incarca, ca sa nu apara un gol alb. */
+  .zp-sol .zp-sol-compare__head { display: flex; flex-direction: column; }
+  .zp-sol .zp-sol-compare__text { display: contents; }
+  .zp-sol .zp-sol-t-full { display: none; }
+  .zp-sol .zp-sol-t-short { display: inline; }
+  .zp-sol .zp-sol-compare__img { order: 1; background: var(--cmp-head-bg); }
+  .zp-sol .zp-sol-compare__title { order: 2; padding: var(--space-5) var(--space-5) 0; }
+  .zp-sol .zp-sol-compare__sub { order: 3; margin: 0; padding: var(--space-2) var(--space-5) var(--space-5); }
+
+  .zp-cmp-m__item { border-top: 1px solid var(--color-border-neutral); }
+  .zp-cmp-m__name {
+    display: flex; align-items: center; gap: var(--space-3); margin: 0; padding: var(--space-4) var(--space-5);
+    background: var(--cmp-head-bg); font-family: var(--font-display); font-size: 1.1875rem; font-weight: var(--fw-semibold);
+    line-height: 1.25; letter-spacing: var(--tracking-snug); color: var(--color-text);
+  }
+  .zp-cmp-m__body { padding: var(--space-5) var(--space-5) var(--space-6); }
+  .zp-cmp-m__quote { margin: 0; font-family: var(--font-body); font-size: 1.0625rem; font-weight: var(--fw-medium); line-height: 1.45; color: var(--color-accent-press); }
+  .zp-cmp-m__list { margin: var(--space-5) 0 0; }
+  .zp-cmp-m__list > div + div { margin-top: var(--space-4); }
+  .zp-cmp-m__list dt { font-family: var(--font-display); font-size: 1rem; font-weight: var(--fw-semibold); line-height: 1.4; color: var(--color-text); }
+  .zp-cmp-m__list dd { margin: var(--space-1) 0 0; font-size: var(--fs-body); line-height: 1.6; color: var(--color-text-muted); text-wrap: pretty; }
+  /* „Când alegi acest model” e randul de orientare, ca in tabel: text inchis, putin mai plin */
+  .zp-cmp-m__list > div:first-child dd { color: var(--color-text); font-weight: var(--fw-medium); }
+  .zp-cmp-m .zp-cmp__btn { margin-top: var(--space-5); }
+}

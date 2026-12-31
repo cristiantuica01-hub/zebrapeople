@@ -41,3 +41,34 @@
 .zp-tca__route { fill: none; stroke: none; }
 .zp-tca__p-gray { fill: var(--color-text-subtle); }
 .zp-tca__p-acc { fill: var(--color-accent-press); }
+
+/* Telefon (sub 768px, 31 dec 2026, cerut de Cristian): desenul urca imediat sub titlu, inaintea subtitlului; ramurile
+   au etichete scurte cu numarul elementului lor (1 Analiză, 2 Planificare, 3 Optimizare), iar titlurile celor trei
+   elemente primesc acelasi numar. Caseta de text se „desface” (display: contents) ca desenul sa se aseze dupa titlu.
+   Numerele si etichetele exista doar aici; tableta si desktopul raman neschimbate. */
+.zp-tca__num, .zp-tca__lbl { display: none; }
+@media (max-width: 767px) {
+  .zp-tca__grid { display: flex; flex-direction: column; gap: 0; }
+  .zp-tca__text { display: contents; }
+  .zp-tca__title { order: 1; }
+  .zp-tca__visual { order: 2; margin-top: var(--space-5); }
+  .zp-tca__sub { order: 3; margin-top: var(--space-5); }
+  .zp-tca__list { order: 4; margin-top: var(--space-5); }
+
+  .zp-tca__num {
+    display: inline-flex; flex: none; align-items: center; justify-content: center;
+    width: 1.5rem; height: 1.5rem; border-radius: 50%;
+    background: var(--color-accent); color: var(--color-on-accent);
+    font-family: var(--font-display); font-size: 0.8125rem; font-weight: var(--fw-bold); line-height: 1; letter-spacing: normal;
+  }
+  .zp-tca__item-title { display: flex; align-items: center; gap: var(--space-3); }
+  .zp-tca__item p { padding-left: calc(1.5rem + var(--space-3)); }
+
+  .zp-tca__lbl {
+    position: absolute; left: 0; top: 0; translate: 0 -50%;
+    display: inline-flex; align-items: center; gap: 0.375rem; white-space: nowrap;
+    font-family: var(--font-display); font-size: 0.875rem; font-weight: var(--fw-semibold); line-height: 1; color: var(--color-text);
+  }
+  .zp-tca__lbl .zp-tca__num { width: 1.25rem; height: 1.25rem; font-size: 0.6875rem; }
+  .zp-tca__lbl.is-active { color: var(--color-accent-press); }
+}

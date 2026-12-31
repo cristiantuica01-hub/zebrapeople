@@ -36,8 +36,28 @@
   line-height: 1.18; letter-spacing: var(--tracking-tight);
 }
 /* Pe desktop titlul ramane pe 3 randuri in banner: Cristian a zis ca arata bine, bannerul e mare */
+/* Runda 15: eticheta magenta de pe cardurile Solutii apare doar pe mobil */
+.zp-sol-card__label { display: none; }
 /* Bulinele caruselului Resurse: doar pe mobil */
 .zp-res-dots { display: none; }
+/* Runda 16, desktop (cerut de Cristian, 31 dec 2026): la „Recrutarea văzută din perspectiva businessului”, numele,
+   functia si LinkedIn stau sub fotografie, in coloana din dreapta, nu sub text, centrate pe latimea fotografiei. LinkedIn ramane langa nume. */
+@media (min-width: 960px) {
+  .zp-about__photo { grid-row: 1; }
+  /* Runda 17: textul centrat pe verticala fata de fotografie, nu lipit sus */
+  .zp-about__intro { align-self: center; }
+  /* Spatiul vizibil dintre text si fotografie, cu ~17% mai mic: paragrafele se intind pana la 88px de coloana foto
+     (pe ecran lat raman 160px in loc de 194px); pe ecrane inguste ramane latimea de citire obisnuita */
+  .zp-about__intro p { max-width: max(var(--measure), calc(100% - 88px)); }
+  .zp-about__signature {
+    grid-column: 2; grid-row: 2;
+    justify-self: center; justify-content: center; align-items: center; gap: var(--space-3);
+    width: auto; max-width: none; margin-top: var(--space-4);
+  }
+  /* Pe un singur rand: „Cristian Tuica | Talent Partner”, apoi imediat iconita LinkedIn */
+  .zp-about__signature > div { display: flex; align-items: baseline; gap: var(--space-2); white-space: nowrap; }
+  .zp-about__role::before { content: "|"; margin-right: var(--space-2); color: var(--color-border-strong); }
+}
 
 @media (max-width: 767px) {
 
@@ -89,7 +109,8 @@
   .zp-jobcard { min-height: 166px; padding: var(--space-5); }
   .zp-jobcard__title { margin-top: var(--space-2); }
   .zp-jobcard__place { margin-top: auto; padding-top: var(--space-3); }
-  .zp-jobstrip--home.zp-jobstrip--moving .zp-jobstrip__track { animation-duration: calc(var(--zp-jobstrip-duration, 60s) * 0.75); }
+  /* Banda cu o treime mai rapida (ca durata * 0.75 de dinainte); viteza e citita de site.js (zpStripSwipe) */
+  .zp-jobstrip--home { --zp-strip-speed: 1.333; }
 
   /* ---- 3. Specializarile: runda 10 (31 dec 2026), la cererea lui Cristian, revin cardurile mari cu fotografie si titlul
      alb peste imagine (stilul din site.css); randurile compacte au fost scoase ---- */
@@ -132,7 +153,7 @@
   .zp-jobstrip--home .zp-jobstrip__head { margin-bottom: calc(var(--space-7) - var(--space-1)); }
 
   /* ---- 6. Toate paragrafele de text la 16px (fara etichete, nume si roluri) ---- */
-  .zp-home p:not(.zp-founder__title):not(.zp-about__name):not(.zp-about__role):not(.zp-lp-hero__trust-label):not(.zp-res-post__serie):not(.zp-jobcard__domain):not(.zp-jobcard__place):not(.zp-sol-card__text) {
+  .zp-home p:not(.zp-founder__title):not(.zp-about__name):not(.zp-about__role):not(.zp-lp-hero__trust-label):not(.zp-res-post__serie):not(.zp-jobcard__domain):not(.zp-jobcard__place):not(.zp-sol-card__text):not(.zp-sol-card__label) {
     font-size: var(--fs-body);
   }
 
@@ -216,4 +237,37 @@
   .zp-home #intrebari-frecvente .zp-section__head { margin-bottom: var(--space-7); }
   /* FAQ si CTA-ul final sunt pe acelasi fundal, fara linie intre ele: 40px de la ultima intrebare la caseta neagra (nu 80) */
   .zp-home .zp-section.zp-home-cta:not([class*="zp-section--"]) { padding-top: 0; }
+
+  /* ---- Runda 15 (31 dec 2026): sectiunea Solutii pe mobil, dupa propunerea data de Cristian ----
+     titlu -> primul card 24px; carduri albe cu eticheta magenta deasupra titlului, sageata diagonala magenta fara cerc,
+     in dreapta titlului; descrierea pe toata latimea; tot cardul ramane clicabil (stratul ::after al linkului).
+     Linkul de jos: „Compară serviciile de recrutare →”, la stanga, la 24px sub ultimul card.
+     Fara linia dintre cifrele din „Ce face Zebra People?” si Solutii (acelasi fundal gri). */
+  .zp-home-sol .zp-sol-hero__panel + .zp-sol-cards__list { margin-top: var(--space-5); }
+  .zp-home-sol .zp-sol-cards__list { gap: var(--space-3); }
+  .zp-home-sol .zp-sol-card {
+    grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto; column-gap: var(--space-3); align-items: start;
+    padding: 20px; background: var(--color-surface); border: var(--hairline) solid var(--color-border-neutral); border-radius: var(--radius-lg);
+  }
+  .zp-home-sol .zp-sol-card__label {
+    display: block; grid-column: 1 / -1; grid-row: 1; margin: 0 0 var(--space-2);
+    font-family: var(--font-display); font-size: 11px; font-weight: var(--fw-semibold); line-height: 1.3;
+    letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--color-accent-press);
+  }
+  .zp-home-sol .zp-sol-card__title { grid-column: 1; grid-row: 2; font-size: 20px; font-weight: var(--fw-bold); line-height: 1.25; }
+  .zp-home-sol .zp-sol-card__text { grid-column: 1 / -1; grid-row: 3; margin: var(--space-2) 0 0; font-size: 15px; line-height: 1.5; text-wrap: wrap; }
+  .zp-home-sol .zp-sol-card__go {
+    grid-column: 2; grid-row: 2; align-self: center; width: 20px; height: 20px;
+    border: 0; border-radius: 0; background: none; color: var(--color-accent-press);
+  }
+  .zp-home-sol .zp-sol-card__go svg { width: 20px; height: 20px; }
+  .zp-home-sol .zp-sol-card__go::after { border-radius: var(--radius-lg); }
+  .zp-home-sol .zp-sol-card:hover .zp-sol-card__go,
+  .zp-home-sol .zp-sol-card:active .zp-sol-card__go { background: none; border: 0; color: var(--color-accent); }
+  .zp-home-sol .zp-sol-card:hover .zp-sol-card__go svg { transform: translate(2px, -2px); }
+  .zp-home-sol .zp-sol-card:has(.zp-sol-card__go:focus-visible) { outline: var(--focus-ring); outline-offset: -2px; border-color: var(--color-accent); }
+  .zp-home-sol .zp-sol-more { margin-top: var(--space-5); text-align: left; }
+  .zp-home-sol .zp-sol-more .zp-link-arrow { font-size: var(--fs-body); }
+  .zp-home .zp-home-proof { border-bottom: 0; }
+  .zp-home .zp-home-sol { padding-top: 0; }
 }
