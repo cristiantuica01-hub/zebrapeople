@@ -103,6 +103,40 @@
   }
 ]
   </script>
+  <!-- zp:faq-schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Cum compari obiectiv mai mulți candidați?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Folosește aceleași criterii de evaluare și întrebări principale pentru toți candidații. Analizează exemplele concrete oferite la interviu și verifică separat dacă fiecare persoană îndeplinește cerințele obligatorii ale rolului."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ce întrebări funcționează mai bine la interviu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Întrebările despre experiențe concrete. În loc de „Cum ai aborda o piață nouă?”, prefer „Povestește-mi despre ultimul client important câștigat de la zero”. Răspunsul arată ce a făcut candidatul, nu doar ce ar face."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "De ce e important ca intervievatorii să noteze separat observațiile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Prima opinie exprimată îi poate influența pe ceilalți. Dacă directorul general își arată primul entuziasmul, ceilalți intervievatori pot ezita să formuleze obiecții. De aceea recomand ca fiecare să își noteze observațiile înainte de discuția comună."
+      }
+    }
+  ]
+}
+</script>
+<!-- /zp:faq-schema -->
 </head>
 <body class="zp">
 
@@ -254,6 +288,7 @@
 
     <div class="zp-container zp-art__body">
       <div class="zp-art__prose">
+        <aside class="zp-art__tldr" aria-label="Pe scurt"><p class="zp-art__tldr-label">Pe scurt</p><p>Când doi intervievatori au păreri opuse despre același candidat, adesea au evaluat lucruri diferite. Criteriile stabilite înainte de selecție, întrebările despre experiențe concrete și notițele independente te ajută să compari corect candidații și să iei o decizie argumentată.</p></aside>
         <h2 id="inceput">Același candidat, două păreri diferite</h2>
         <p>Doi manageri au discutat cu același candidat pentru un rol de vânzări.</p>
         
@@ -400,6 +435,24 @@
       <div class="zp-art__prose"><p>În <a href="/resurse/angajatori/pregatirea-ofertei-de-angajare/">partea a patra a seriei</a> vom discuta despre pregătirea și prezentarea ofertei de angajare.</p></div>
     </div>
 
+    <section class="zp-container zp-art__body zp-art__faq" aria-labelledby="intrebari-titlu">
+      <h2 class="zp-art__faq-title" id="intrebari-titlu">Întrebări frecvente</h2>
+      <div class="zp-faq">
+        <details class="zp-faq__item" name="faq">
+          <summary class="zp-faq__q"><span>Cum compari obiectiv mai mulți candidați?</span><span class="zp-faq__icon" aria-hidden="true"></span></summary>
+          <div class="zp-faq__a"><p>Folosește aceleași criterii de evaluare și întrebări principale pentru toți candidații. Analizează exemplele concrete oferite la interviu și verifică separat dacă fiecare persoană îndeplinește cerințele obligatorii ale rolului.</p></div>
+        </details>
+        <details class="zp-faq__item" name="faq">
+          <summary class="zp-faq__q"><span>Ce întrebări funcționează mai bine la interviu?</span><span class="zp-faq__icon" aria-hidden="true"></span></summary>
+          <div class="zp-faq__a"><p>Întrebările despre experiențe concrete. În loc de „Cum ai aborda o piață nouă?”, prefer „Povestește-mi despre ultimul client important câștigat de la zero”. Răspunsul arată ce a făcut candidatul, nu doar ce ar face.</p></div>
+        </details>
+        <details class="zp-faq__item" name="faq">
+          <summary class="zp-faq__q"><span>De ce e important ca intervievatorii să noteze separat observațiile?</span><span class="zp-faq__icon" aria-hidden="true"></span></summary>
+          <div class="zp-faq__a"><p>Prima opinie exprimată îi poate influența pe ceilalți. Dacă directorul general își arată primul entuziasmul, ceilalți intervievatori pot ezita să formuleze obiecții. De aceea recomand ca fiecare să își noteze observațiile înainte de discuția comună.</p></div>
+        </details>
+      </div>
+    </section>
+
     <section class="zp-container zp-art__cta-dark" aria-labelledby="cta-titlu">
       <div class="zp-cta-split zp-cta-split--center">
         <div class="zp-cta-split__main">
@@ -416,24 +469,21 @@
           <li><a class="zp-rcard" href="/resurse/angajatori/redactarea-anuntului-de-angajare/">
             <div class="zp-rcard__media"><img class="zp-rcard__img" src="/brand_assets/serie-anunt-angajare.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async"></div>
             <div class="zp-rcard__body">
-              <h3 class="zp-rcard__title">Redactarea anunțului de angajare</h3>
-              <p class="zp-rcard__serie">Partea 2</p>
+              <h3 class="zp-rcard__title zp-title2"><span class="zp-title2__serie">Partea 2. Un proces de recrutare mai bun.</span> <span class="zp-title2__parte">Redactarea anunțului de angajare</span></h3>
               <p class="zp-rcard__text">Cum transformi informațiile despre un rol într-un anunț care atrage candidați relevanți și îi ajută să decidă dacă oportunitatea li se potrivește.</p>
             </div>
           </a></li>
           <li><a class="zp-rcard" href="/resurse/angajatori/pregatirea-ofertei-de-angajare/">
             <div class="zp-rcard__media"><img class="zp-rcard__img" src="/brand_assets/serie-oferta-angajare.jpg" alt="" width="1200" height="800" style="object-position: 50% 55%" loading="lazy" decoding="async"></div>
             <div class="zp-rcard__body">
-              <h3 class="zp-rcard__title">Pregătirea și prezentarea ofertei de angajare</h3>
-              <p class="zp-rcard__serie">Partea 4</p>
+              <h3 class="zp-rcard__title zp-title2"><span class="zp-title2__serie">Partea 4. Un proces de recrutare mai bun.</span> <span class="zp-title2__parte">Pregătirea și prezentarea ofertei de angajare</span></h3>
               <p class="zp-rcard__text">Ce trebuie să clarifici înainte de a prezenta o ofertă de angajare, cum gestionezi negocierea și contraofertele și ce faci până în prima zi de lucru a noului coleg.</p>
             </div>
           </a></li>
           <li><a class="zp-rcard" href="/resurse/angajatori/integrarea-noului-angajat-primele-90-de-zile/">
             <div class="zp-rcard__media"><img class="zp-rcard__img" src="/brand_assets/serie-primele-90-de-zile.jpg" alt="" width="1200" height="800" style="object-position: 50% 85%" loading="lazy" decoding="async"></div>
             <div class="zp-rcard__body">
-              <h3 class="zp-rcard__title">Integrarea noului angajat și primele 90 de zile</h3>
-              <p class="zp-rcard__serie">Partea 5</p>
+              <h3 class="zp-rcard__title zp-title2"><span class="zp-title2__serie">Partea 5. Un proces de recrutare mai bun.</span> <span class="zp-title2__parte">Integrarea noului angajat și primele 90 de zile</span></h3>
               <p class="zp-rcard__text">Cum stabilești obiectivele pentru primele 90 de zile, ce sprijin oferi noului angajat și cum evaluezi dacă recrutarea a avut rezultatul dorit.</p>
             </div>
           </a></li>

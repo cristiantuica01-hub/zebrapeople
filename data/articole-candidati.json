@@ -22,7 +22,22 @@
       "imagineAlt": "Semn de întrebare albastru pe un fundal roz",
       "imagineLatime": 1600,
       "imagineInaltime": 1067,
-      "continut": "data/articole-candidati/intrebari-pentru-angajator-la-interviu.html"
+      "continut": "data/articole-candidati/intrebari-pentru-angajator-la-interviu.html",
+      "peScurt": "Un interviu îți arată responsabilitățile și salariul, dar rareori tot ce contează pentru decizia ta. Câteva întrebări bine alese despre rol, echipă, resurse și viitorul manager te ajută să înțelegi la ce te angajezi înainte să accepți oferta.",
+      "intrebari": [
+        {
+          "q": "Ce întrebare îmi arată prioritățile viitorului manager?",
+          "a": "Eu aș întreba: „Dacă peste un an veți considera că ați făcut o angajare foarte bună, ce ar trebui să fi realizat până atunci?” Răspunsul spune adesea mai mult decât lista de responsabilități din anunț."
+        },
+        {
+          "q": "Pot întreba ce dificultăți a întâmpinat persoana care a ocupat anterior rolul?",
+          "a": "Da. Nu te aștepta la detalii confidențiale, dar poți afla ce a fost dificil în rol și ce s-a schimbat între timp. Merită insistat mai ales dacă mai multe persoane au părăsit această poziție într-un timp scurt."
+        },
+        {
+          "q": "De ce să întreb dacă angajatorul are rezerve față de experiența mea?",
+          "a": "Pentru că poți răspunde chiar în timpul discuției. Dacă managerul are îndoieli, de exemplu despre coordonarea unei echipe, poți oferi un exemplu suplimentar sau clarifica o informație pe care ai explicat-o insuficient."
+        }
+      ]
     },
     {
       "url": "/resurse/candidati/pregatirea-interviului-de-angajare/",
@@ -37,7 +52,22 @@
       "imagineAlt": "Candidat și intervievator își strâng mâna peste un birou, la un interviu de angajare",
       "imagineLatime": 1600,
       "imagineInaltime": 1067,
-      "continut": "data/articole-candidati/pregatirea-interviului-de-angajare.html"
+      "continut": "data/articole-candidati/pregatirea-interviului-de-angajare.html",
+      "peScurt": "Multe întrebări de interviu pornesc de la ce ai scris în CV. Dacă îți poți explica rezultatele, ai pregătite câteva exemple concrete și te-ai documentat despre activitatea companiei, clienți și produse, vei răspunde mai sigur și vei pune întrebări mai bune.",
+      "intrebari": [
+        {
+          "q": "Cum răspunzi la întrebări incomode despre parcursul tău profesional?",
+          "a": "Pregătește o explicație sinceră și clară pentru o pauză între joburi, o plecare în perioada de probă sau o trecere la un rol de execuție. Poți vorbi deschis despre o experiență neplăcută fără să îți critici fostul angajator."
+        },
+        {
+          "q": "Cum răspunzi la întrebări despre experiențe concrete?",
+          "a": "Pentru fiecare exemplu, explică contextul, problema de rezolvat, ce ai făcut tu concret, rezultatul și ce ai învățat. Ultima parte contează mai ales când discuți despre o situație încheiată cu un rezultat sub așteptări."
+        },
+        {
+          "q": "Pot folosi ChatGPT ca să mă pregătesc de interviu?",
+          "a": "Da, pentru a simula un interviu pornind de la CV și anunț, după ce elimini informațiile confidențiale. Aș folosi exercițiul ca să văd ce trebuie să pregătesc mai bine, nu ca să memorez răspunsuri generate de AI."
+        }
+      ]
     },
     {
       "url": "/resurse/candidati/schimbari-frecvente-de-job/",
@@ -52,7 +82,22 @@
       "imagineAlt": "Silueta unui indicator cu săgeți în direcții diferite, pe cerul de la apus",
       "imagineLatime": 1600,
       "imagineInaltime": 1067,
-      "continut": "data/articole-candidati/schimbari-frecvente-de-job.html"
+      "continut": "data/articole-candidati/schimbari-frecvente-de-job.html",
+      "peScurt": "Mai mulți angajatori în câțiva ani pot ridica semne de întrebare, chiar dacă fiecare schimbare are o explicație bună. Contextul adăugat în CV și explicațiile concrete de la interviu te ajută să ajungi la discuția în care contează experiența ta.",
+      "intrebari": [
+        {
+          "q": "Cum explici în CV schimbările frecvente de job?",
+          "a": "Adaugă contextul chiar lângă poziție: un contract pe perioadă determinată, o schimbare de angajator rezultată dintr-o achiziție sau reorganizare ori un punct de lucru închis. De multe ori, o singură propoziție este suficientă."
+        },
+        {
+          "q": "Cum explici la interviu plecarea dintr-un job după câteva luni?",
+          "a": "Spune concret ce nu a funcționat, ce ai încercat să schimbi și ce ai verifica astăzi înainte să accepți un rol similar. Pentru mine, „Nu m-am înțeles cu managerul” este doar punctul de plecare al discuției."
+        },
+        {
+          "q": "Cât timp ar trebui să rămâi la un loc de muncă?",
+          "a": "Nu cred că există un număr minim de ani pentru un CV bun. Uneori, plecarea după câteva luni este perfect justificată. Dacă motivele se repetă, merită să te uiți la felul în care alegi joburile."
+        }
+      ]
     },
     {
       "url": "/resurse/candidati/optimizare-cv-profil-linkedin/",
@@ -67,7 +112,22 @@
       "imagineAlt": "Cum îți îmbunătățești CV-ul și profilul de LinkedIn",
       "imagineLatime": 1600,
       "imagineInaltime": 1067,
-      "continut": "data/articole-candidati/optimizare-cv-profil-linkedin.html"
+      "continut": "data/articole-candidati/optimizare-cv-profil-linkedin.html",
+      "peScurt": "Poți avea experiența potrivită și totuși să nu fii găsit de recrutori dacă profilul tău spune doar unde lucrezi. Câteva ajustări la LinkedIn și CV arată clar ce știi să faci, cu ce tipuri de clienți ai lucrat și ce rezultate ai obținut.",
+      "intrebari": [
+        {
+          "q": "Cum caută recrutorii candidați pe LinkedIn?",
+          "a": "Prin căutări după termeni concreți: titluri de post în română și engleză, industrie, tehnologii sau competențe, la care adăugăm filtre de locație și companie. Dacă profilul tău conține doar titulatura internă, s-ar putea să nu apari în rezultate."
+        },
+        {
+          "q": "Ce ar trebui să scriu în headline-ul profilului meu de LinkedIn?",
+          "a": "Pe lângă rol, adaugă industria și specializarea ta. „Area Sales Manager | Industrial Automation | B2B Sales” îmi spune mult mai mult despre experiența ta comercială decât „Sales Manager at ABC Company”."
+        },
+        {
+          "q": "Cum folosesc ChatGPT pentru a-mi îmbunătăți CV-ul fără să îmi exagerez experiența?",
+          "a": "Recitește fiecare afirmație generată și păstrează doar ce poți susține într-o discuție detaliată. Dacă participarea la un proiect devine „coordonarea unui program complex de transformare”, la interviu te voi întreba despre buget, decizii și responsabilitate."
+        }
+      ]
     },
     {
       "url": "/resurse/candidati/de-ce-nu-primesti-raspuns-la-aplicari/",
@@ -82,7 +142,32 @@
       "imagineAlt": "Cuvântul „NO” pictat cu galben pe asfalt",
       "imagineLatime": 1440,
       "imagineInaltime": 960,
-      "continut": "data/articole-candidati/de-ce-nu-primesti-raspuns-la-aplicari.html"
+      "continut": "data/articole-candidati/de-ce-nu-primesti-raspuns-la-aplicari.html",
+      "peScurt": "Când trimiți zeci de aplicări fără răspuns, e ușor să crezi că problema ești tu. Nu este întotdeauna așa: recrutorii primesc sute de CV-uri, iar cine îl citește pe al tău trebuie să înțeleagă rapid ce știi să faci.",
+      "intrebari": [
+        {
+          "q": "Ce caută un recrutor când deschide un CV?",
+          "a": "Eu caut exemple din care să înțeleg ce ai făcut concret. Doi candidați pot avea aceeași formulare despre dezvoltarea portofoliului de clienți și experiențe complet diferite. Fără detalii, s-ar putea să nu îmi dau seama care este potrivit."
+        },
+        {
+          "q": "Îmi respinge un ATS CV-ul automat?",
+          "a": "Unele sisteme pot respinge automat o aplicare, de exemplu în funcție de răspunsul la o întrebare despre relocare. Înainte să optimizezi CV-ul pentru un algoritm, m-aș asigura că un recrutor înțelege din el ce știi să faci."
+        },
+        {
+          "q": "Ce fac după 30 de aplicări fără rezultat?",
+          "a": "Identifică etapa în care se oprește procesul. Dacă nu ești contactat deloc, revezi CV-ul și pozițiile alese. Dacă ajungi la interviuri finale fără ofertă, cere feedback și identifică eventualele motive comune pentru care nu ai avansat."
+        }
+      ],
+      "surse": [
+        {
+          "nume": "eJobs, „Joburi căutate de români”: numărul de candidați și de aplicări din primele zece luni ale anului 2026",
+          "url": "https://cariera.ejobs.ro/joburi-cautate-de-romani/"
+        },
+        {
+          "nume": "Greenhouse, „Auto-reject”: documentația despre respingerea automată a aplicărilor (în engleză)",
+          "url": "https://support.greenhouse.io/hc/en-us/articles/360000653472-Auto-reject"
+        }
+      ]
     }
   ]
 }

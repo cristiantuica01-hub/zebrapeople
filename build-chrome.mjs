@@ -14,7 +14,7 @@
 //   <!-- zp:crumbs-schema -->…<!-- /zp:crumbs-schema -->  <- traseul paginii (BreadcrumbList), din CRUMBS; pus inainte de </head> daca lipseste
 // e inlocuit. In paginile en-job-*.html, meniul, footerul si formularul vin din partials/en/. Paginile fara marcaje nu sunt atinse.
 //
-// Scriptul nu rescrie texte. Raporteaza doar raspunsurile FAQ care ies din 40–60 de cuvinte.
+// Scriptul nu rescrie texte. Raporteaza doar raspunsurile FAQ care ies din interval: 40–60 de cuvinte, 25–40 in articolele din /resurse/.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -118,7 +118,9 @@ function faqSchema(html, file, warnings) {
     const q = decode(m[1]);
     const a = decode(m[2]);
     const words = a.split(' ').filter(Boolean).length;
-    if (words < 40 || words > 60) warnings.push(`${file}: răspuns de ${words} cuvinte — „${q}”`);
+    // Articolele din /resurse/ au raspunsuri de 25–40 de cuvinte; restul paginilor, 40–60 (standard stabilit de Cristian, 31 dec 2026)
+    const [min, max] = file.startsWith('resurse/') || file === 'test-serie-articol.html' ? [25, 40] : [40, 60];
+    if (words < min || words > max) warnings.push(`${file}: răspuns de ${words} cuvinte (interval ${min}–${max}) — „${q}”`);
     items.push({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } });
   }
   if (!items.length) return null;
@@ -209,6 +211,6 @@ for (const file of pages) {
 console.log(`${touched} pagini actualizate.`);
 if (!FORMSPREE_ID) console.log('Atenție: FORMSPREE_ID e gol — formularele „Vreau să angajez” și Contact nu trimit.');
 if (warnings.length) {
-  console.log('\nRăspunsuri FAQ în afara intervalului 40–60 de cuvinte (doar raport, textul nu se schimbă):');
+  console.log('\nRăspunsuri FAQ în afara intervalului (doar raport, textul nu se schimbă):');
   for (const w of warnings) console.log('  - ' + w);
 }

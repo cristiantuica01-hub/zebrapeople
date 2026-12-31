@@ -10,6 +10,8 @@
 // Numerele partilor se scriu fara 0 in fata (1, nu 01).
 // La final: articolele similare = pana la 3 parti publicate ale seriei, cele mai apropiate de articolul curent. Partile nepublicate apar doar ca numar in banda seriei.
 //
+// „Pe scurt” (art.peScurt, 35–45 de cuvinte) sus, „Surse” (art.surse: [{nume, url}], doar unde citam date) si „Întrebări frecvente” (art.intrebari: [{q, a}]) jos; schema FAQPage o
+// genereaza build-chrome.mjs din intrebarile vizibile (31 dec 2026, alinierea cu alachrsolutions.com).
 // Previzualizare: node build-serie.mjs --preview && node build-chrome.mjs scrie test-serie-articol.html (noindex), unde
 // articolele similare includ si partile din „planificate” (titluri provizorii, fara link).
 // Scriptul nu rescrie texte.
@@ -61,12 +63,6 @@ const titluHtml = (a) => eCand(a)
   ? (a.titluRand2 ? `<span class="zp-title2__serie">${esc(a.titluRand1)}</span> <span class="zp-title2__parte">${esc(a.titluRand2)}</span>` : esc(a.titluRand1 || a.titlu))
   : titlu2(a);
 
-// Cardurile mici (Cristian, 31 dec 2026): la articolele seriei titlul e doar subiectul, iar seria si partea merg intr-un rand
-// gri sub titlu, ca pe Acasa; altfel titlul pe trei bucati se intindea pe 4 randuri. scurt = doar „Partea N” (sub titlul seriei).
-const cardCap = (a, tag, scurt) => eCand(a)
-  ? `<${tag} class="zp-rcard__title zp-title2">${titluHtml(a)}</${tag}>`
-  : `<${tag} class="zp-rcard__title">${esc(a.subiect)}</${tag}>
-              <p class="zp-rcard__serie">${scurt ? `Partea ${a.nr}` : `${esc(data.serie)}, partea ${a.nr}`}</p>`;
 
 function seriesSteps(curent) {
   const items = [];
@@ -211,7 +207,7 @@ function related(art) {
     const inner = `
             <div class="zp-rcard__media"><img class="zp-rcard__img" src="${a.imagine}" alt="" width="1200" height="800"${poz(a)} loading="lazy" decoding="async"></div>
             <div class="zp-rcard__body">
-              ${cardCap(a, 'h3', true)}
+              <h3 class="zp-rcard__title zp-title2">${titlu2(a)}</h3>
               <p class="zp-rcard__text">${esc(a.descriere)}</p>
             </div>`;
     return a.url
@@ -315,7 +311,9 @@ function page(art) {
 
   <script type="application/ld+json">
 ${JSON.stringify(ld, null, 2)}
-  </script>
+  </script>${art.intrebari?.length ? `
+  <!-- zp:faq-schema -->
+  <!-- /zp:faq-schema -->` : ''}
 </head>
 <body class="zp">
 
@@ -359,7 +357,7 @@ ${LAYOUT_TEST ? `      <div class="zp-art__meta zp-art__meta--sus">
 ${LAYOUT_TEST && serie ? timeline(art) : ''}
     <div class="zp-container zp-art__body">
       <div class="zp-art__prose">
-        ${LAYOUT_TEST && art.primulTitlu ? `<h2 id="inceput">${esc(art.primulTitlu)}</h2>\n        ` : ''}${continut}
+        ${art.peScurt ? `<aside class="zp-art__tldr" aria-label="Pe scurt"><p class="zp-art__tldr-label">Pe scurt</p><p>${esc(art.peScurt)}</p></aside>\n        ` : ''}${LAYOUT_TEST && art.primulTitlu ? `<h2 id="inceput">${esc(art.primulTitlu)}</h2>\n        ` : ''}${continut}
       </div>
     </div>
 ${r ? `
@@ -384,6 +382,23 @@ ${r ? `
     <div class="zp-container zp-art__body zp-art__outro">
       <div class="zp-art__prose"><p>${incheiere(art)}</p></div>
     </div>
+` : ''}${art.surse?.length ? `
+    <section class="zp-container zp-art__body zp-art__surse" aria-labelledby="surse-titlu">
+      <h2 class="zp-art__surse-title" id="surse-titlu">Surse</h2>
+      <ul>
+        ${art.surse.map((x) => `<li><a href="${x.url}" target="_blank" rel="noopener">${esc(x.nume)}<span class="zp-visually-hidden"> (se deschide într-o filă nouă)</span></a></li>`).join('\n        ')}
+      </ul>
+    </section>
+` : ''}${art.intrebari?.length ? `
+    <section class="zp-container zp-art__body zp-art__faq" aria-labelledby="intrebari-titlu">
+      <h2 class="zp-art__faq-title" id="intrebari-titlu">Întrebări frecvente</h2>
+      <div class="zp-faq">
+        ${art.intrebari.map((x) => `<details class="zp-faq__item" name="faq">
+          <summary class="zp-faq__q"><span>${esc(x.q)}</span><span class="zp-faq__icon" aria-hidden="true"></span></summary>
+          <div class="zp-faq__a"><p>${esc(x.a)}</p></div>
+        </details>`).join('\n        ')}
+      </div>
+    </section>
 ` : ''}${LAYOUT_TEST ? ctaBloc(serie ? data.ctaArticol : cand.cta) : (art.serieCompleta ? finalSerie(art) : '')}${serie ? related(art) : relatedCandidati(art)}
   </article>
 </main>
@@ -419,7 +434,7 @@ function hubList(lista = articole) {
         <li><a class="zp-rcard" href="${a.url}">
           <div class="zp-rcard__media"><img class="zp-rcard__img" src="${a.imagine}" alt="" width="${a.imagineLatime}" height="${a.imagineInaltime}"${poz(a)} loading="lazy" decoding="async"></div>
           <div class="zp-rcard__body">
-            ${cardCap(a, 'h2')}
+            <h2 class="zp-rcard__title zp-title2">${titluHtml(a)}</h2>
             <p class="zp-rcard__text">${esc(a.descriere)}</p>
           </div>
         </a></li>`).join('')}
@@ -462,6 +477,15 @@ function writeBetween(file, name, inner) {
   if (!re.test(html)) return console.log(`Atenție: marcajele zp:${name} lipsesc din ${file}`);
   const next = html.replace(re, (_, open, close) => `${open}${inner}${close}`);
   if (next !== html) { fs.writeFileSync(f, next); console.log(`actualizat: ${file} (${name})`); }
+}
+
+// Standardul articolelor din Resurse (Cristian, 31 dec 2026): „Pe scurt” 35–45 de cuvinte, maximum 3 intrebari frecvente,
+// raspunsuri de 25–40 de cuvinte, la persoana I singular. Scriptul doar raporteaza, nu rescrie textele.
+for (const art of [...articole, ...candidati]) {
+  const n = (t) => t.split(/\s+/).filter(Boolean).length;
+  if (art.peScurt && (n(art.peScurt) < 35 || n(art.peScurt) > 45)) console.log(`Atenție: „Pe scurt” are ${n(art.peScurt)} cuvinte (35–45) — ${art.url}`);
+  if ((art.intrebari || []).length > 3) console.log(`Atenție: ${art.intrebari.length} întrebări frecvente (maximum 3) — ${art.url}`);
+  for (const x of art.intrebari || []) if (n(x.a) < 25 || n(x.a) > 40) console.log(`Atenție: răspuns de ${n(x.a)} cuvinte (25–40) — „${x.q}”`);
 }
 
 if (PREVIEW) {

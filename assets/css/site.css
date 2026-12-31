@@ -4189,6 +4189,21 @@ html body .job-list-ul li .bullet::before {
 .zp-art__opening + * { margin-top: 1.4em; }
 .zp-art__quote p { font-family: var(--font-display); font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem); font-weight: var(--fw-semibold); line-height: 1.45; color: var(--color-text); text-wrap: pretty; }
 .zp-art__prose > .zp-art__quote, .zp-art__quote + * { margin-top: 1.4em; }
+/* „Pe scurt” si „Întrebări frecvente” in articole (31 dec 2026): rezumat de 35–45 de cuvinte sus, surse si FAQ jos; fara umbre */
+.zp-art__tldr { padding: var(--space-5) var(--space-6); border-radius: var(--radius-lg); background: var(--color-surface-tint); }
+.zp-art__tldr p { margin: 0; color: var(--color-text); }
+.zp-art__tldr .zp-art__tldr-label { margin-bottom: var(--space-2); font-family: var(--font-display); font-size: 0.875rem; font-weight: var(--fw-bold); letter-spacing: 0.02em; color: var(--color-accent-press); }
+.zp-art__prose > .zp-art__tldr + * { margin-top: 1.6em; }
+.zp-art__faq { margin-top: var(--space-8); }
+.zp-art__surse { margin-top: var(--space-7); }
+.zp-art__surse-title { margin: 0 0 var(--space-2); font-family: var(--font-display); font-size: 1rem; font-weight: var(--fw-bold); color: var(--color-text); }
+.zp-art__surse ul { margin: 0; padding-left: 1.1em; font-size: var(--fs-sm); line-height: 1.5; color: var(--color-text-muted); }
+.zp-art__surse li + li { margin-top: var(--space-1); }
+.zp-art__surse a { color: var(--color-text-muted); text-decoration: underline; text-underline-offset: 3px; border-radius: var(--radius-sm); }
+.zp-art__surse a:hover { color: var(--color-accent-press); }
+.zp-art__surse a:active { color: var(--color-accent); }
+.zp-art__surse a:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.zp-art__faq-title { margin: 0 0 var(--space-4); font-family: var(--font-display); font-size: var(--fs-h2-sm); font-weight: var(--fw-bold); line-height: 1.25; letter-spacing: var(--tracking-snug); color: var(--color-text); }
 /* Sirul de cautare din articole (ex. cautare booleana pe LinkedIn): bloc gri, monospace, cu rupere de rand, fara umbre */
 .zp-art__code { padding: var(--space-4) var(--space-5); border-radius: var(--radius-md); background: var(--color-surface-tint); white-space: pre-wrap; overflow-wrap: anywhere; }
 .zp-art__code code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.875rem; line-height: 1.6; color: var(--color-text); }
@@ -4459,5 +4474,8 @@ a.zp-rcard:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
    ca pe Fracțional și Consultanță. Etichetele <strong> raman in HTML; aici doar nu se mai ingroasa. */
 main .zp-co-hero__list.zp-co-hero__list strong { font-weight: inherit; }
 
-/* 31 dec 2026: randul gri sub titlul cardurilor din seria pentru angajatori („Un proces de recrutare mai bun, partea 3”), ca pe Acasa */
-.zp-rcard__serie { margin-top: var(--space-2); font-size: var(--fs-sm); font-weight: var(--fw-regular); line-height: 1.45; color: var(--color-text-muted); }
+/* 31 dec 2026 (Cristian): titlurile din seria pentru angajatori se intindeau pe 4 randuri pe cardurile mici si se rupeau ciudat
+   („Interviul și” / „evaluarea candidaților”). Titlul ramane intreg, doar cu font mai mic, si curge continuu (fara rupere dupa serie). */
+.zp-rcard__title.zp-title2:has(.zp-title2__serie + .zp-title2__parte) { font-size: 1.0625rem; line-height: 1.35; }
+.zp-rcard__title.zp-title2:has(.zp-title2__serie + .zp-title2__parte) { text-wrap: pretty; }
+.zp-rcard__title.zp-title2:has(.zp-title2__serie + .zp-title2__parte) > span { display: inline; }

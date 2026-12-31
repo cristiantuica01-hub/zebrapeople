@@ -51,7 +51,22 @@
         "pagini": 2,
         "previzualizare": "/assets/resurse/fisa-de-definire-a-rolului-p1.jpg",
         "buton": "Descarcă gratuit fișa de definire a rolului"
-      }
+      },
+      "peScurt": "Înainte de a începe recrutarea, managerul și recrutorul trebuie să stabilească obiectivele poziției, competențele obligatorii, criteriile de evaluare și bugetul salarial. O definire clară a rolului reduce riscul de a pierde timp cu profiluri nepotrivite.",
+      "intrebari": [
+        {
+          "q": "Cum stabilești ce profil de candidat trebuie să cauți?",
+          "a": "Pornește de la rezultatele așteptate în primele 90 de zile și în primul an. Stabilește ce experiență și competențe sunt necesare pentru atingerea acestor obiective."
+        },
+        {
+          "q": "Câte cerințe obligatorii ar trebui să aibă un rol?",
+          "a": "Recomand maximum cinci cerințe esențiale, fiecare justificată prin activitatea concretă a viitorului angajat. Separă competențele necesare din prima zi de cele care pot fi dezvoltate ulterior."
+        },
+        {
+          "q": "Ce faci dacă cerințele se schimbă pe parcursul recrutării?",
+          "a": "Actualizează profilul căutat împreună cu managerul, revizuiește criteriile de selecție și reevaluează candidații analizați anterior în raport cu noile cerințe. Este posibil ca o persoană eliminată la început să fie potrivită pentru profilul actualizat."
+        }
+      ]
     },
     {
       "nr": 2,
@@ -83,7 +98,22 @@
         "previzualizare": "/assets/resurse/sablon-anunt-de-angajare-p1.jpg",
         "buton": "Descarcă gratuit șablonul editabil"
       },
-      "incheiere": "În partea a treia a seriei vom discuta despre cum transformi criteriile stabilite la definirea rolului în întrebări de interviu și cum folosești răspunsurile pentru a compara candidații."
+      "incheiere": "În partea a treia a seriei vom discuta despre cum transformi criteriile stabilite la definirea rolului în întrebări de interviu și cum folosești răspunsurile pentru a compara candidații.",
+      "peScurt": "Un anunț de angajare eficient oferă candidaților suficiente informații pentru a decide dacă oportunitatea li se potrivește. Din experiența mea, responsabilitățile concrete, așteptările companiei, salariul și condițiile de lucru influențează atât numărul, cât și relevanța aplicărilor.",
+      "intrebari": [
+        {
+          "q": "Cum alegi titlul unui anunț de angajare?",
+          "a": "Folosește denumirea sub care candidații caută rolul. Dacă titulatura internă este specifică organizației tale, aș verifica mai întâi sub ce denumire apar poziții similare la alte companii și aș folosi-o pe aceea în anunț."
+        },
+        {
+          "q": "Merită să public salariul în anunț?",
+          "a": "Recomand publicarea intervalului salarial, împreună cu beneficiile. Pentru rolurile comerciale, explică separat salariul fix și componenta variabilă, astfel încât candidatul să poată compara oferta cu venitul pe care îl are deja."
+        },
+        {
+          "q": "De ce primesc multe aplicări nepotrivite la un anunț?",
+          "a": "Uneori, anunțul nu descrie suficient de clar rolul. Aș începe prin a analiza ce au în comun candidații nepotriviți. Dacă mulți caută un rol de birou, iar postul presupune multă muncă pe teren, descrie mai precis deplasările."
+        }
+      ]
     },
     {
       "nr": 3,
@@ -119,7 +149,22 @@
       "incheiereLink": {
         "text": "partea a patra a seriei",
         "nr": 4
-      }
+      },
+      "peScurt": "Când doi intervievatori au păreri opuse despre același candidat, adesea au evaluat lucruri diferite. Criteriile stabilite înainte de selecție, întrebările despre experiențe concrete și notițele independente te ajută să compari corect candidații și să iei o decizie argumentată.",
+      "intrebari": [
+        {
+          "q": "Cum compari obiectiv mai mulți candidați?",
+          "a": "Folosește aceleași criterii de evaluare și întrebări principale pentru toți candidații. Analizează exemplele concrete oferite la interviu și verifică separat dacă fiecare persoană îndeplinește cerințele obligatorii ale rolului."
+        },
+        {
+          "q": "Ce întrebări funcționează mai bine la interviu?",
+          "a": "Întrebările despre experiențe concrete. În loc de „Cum ai aborda o piață nouă?”, prefer „Povestește-mi despre ultimul client important câștigat de la zero”. Răspunsul arată ce a făcut candidatul, nu doar ce ar face."
+        },
+        {
+          "q": "De ce e important ca intervievatorii să noteze separat observațiile?",
+          "a": "Prima opinie exprimată îi poate influența pe ceilalți. Dacă directorul general își arată primul entuziasmul, ceilalți intervievatori pot ezita să formuleze obiecții. De aceea recomand ca fiecare să își noteze observațiile înainte de discuția comună."
+        }
+      ]
     },
     {
       "nr": 4,
@@ -156,7 +201,22 @@
       "incheiereLink": {
         "text": "ultima parte a seriei",
         "nr": 5
-      }
+      },
+      "peScurt": "Un candidat care părea hotărât poate refuza oferta în ultimul moment, iar motivele apar adesea încă de la interviuri. Discuțiile purtate înainte de ofertare, o ofertă care reflectă ce ați convenit și limite de negociere stabilite din timp reduc acest risc.",
+      "intrebari": [
+        {
+          "q": "De ce refuză candidații o ofertă de angajare?",
+          "a": "Printre motivele de refuz se numără diferențele salariale, contraofertele, condițiile de lucru, oportunitățile concurente și neclaritățile privind responsabilitățile. Recomand să discuți aceste aspecte cu candidatul înainte de prezentarea ofertei."
+        },
+        {
+          "q": "Cât timp îi dai unui candidat să răspundă la o ofertă?",
+          "a": "Nu cred că există un termen universal de 24 sau 48 de ore. O schimbare de job poate implica decizii financiare, familiale sau chiar o relocare. Stabiliți împreună un termen rezonabil după ce prezinți oferta."
+        },
+        {
+          "q": "Cum gestionezi o contraofertă de la actualul angajator?",
+          "a": "Prefer să discut despre această posibilitate înainte ca persoana să își dea demisia. Dacă motivul schimbării este salariul, o contraofertă poate rezolva problema. Dacă își dorește autonomie sau dezvoltare, merită verificat dacă aceasta răspunde așteptărilor ei."
+        }
+      ]
     },
     {
       "nr": 5,
@@ -198,7 +258,22 @@
         "buton": "Descoperă serviciile de consultanță în recrutare",
         "url": "/consultanta-recrutare.html"
       },
-      "imaginePozitie": "50% 85%"
+      "imaginePozitie": "50% 85%",
+      "peScurt": "Primele 90 de zile îți permit să evaluezi atât performanța noului angajat, cât și eficiența procesului de integrare. Stabilește obiective realiste, responsabilități clare și discuții periodice de feedback pentru a identifica din timp eventualele dificultăți.",
+      "intrebari": [
+        {
+          "q": "Ce obiective stabilești pentru primele 90 de zile?",
+          "a": "Obiective pe care persoana le poate influența în această perioadă și care reflectă și calitatea muncii. Pe lângă numărul de întâlniri, aș urmări câte oportunități calificate a identificat. Valoarea contractelor poate conta la evaluarea de la un an."
+        },
+        {
+          "q": "Ce trebuie să știe un angajat nou după prima săptămână?",
+          "a": "Cine ia deciziile în echipă, ce poate hotărî singur și ce necesită aprobare, cui se adresează când întâmpină o problemă, după ce criterii va fi evaluat și când are loc prima discuție de feedback."
+        },
+        {
+          "q": "Cum evaluezi performanța unui angajat nou după trei luni?",
+          "a": "Aș porni de la trei întrebări: ce ați planificat, ce s-a realizat și ce a influențat rezultatul. Analizează separat ce a depins de angajat și ce a lipsit din partea companiei, cum ar fi instruirea sau sprijinul promis."
+        }
+      ]
     }
   ],
   "planificate": [
