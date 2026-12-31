@@ -33,6 +33,11 @@ const BLOCKS = {
   form: 'partials/form-angajare.html',
   'contact-form': 'partials/form-contact.html',
   framework: 'partials/framework.html', // cele 4 carduri „Cum lucrăm – Zebra Framework” (textul de pe homepage)
+  // TEST (31 dec 2026): sectiunile inspirate din alachrsolutions.com — fiecare e o componenta separata, usor de scos
+  'test-co-analiza': 'partials/test-co-analiza.html',
+  'test-co-automatizari': 'partials/test-co-automatizari.html',
+  'test-co-training': 'partials/test-co-training.html',
+  'test-sol-potrivire': 'partials/test-sol-potrivire.html',
 };
 
 // Paginile de joburi in engleza (en-job-*.html) primesc meniul, footerul si formularul in engleza (29 dec 2026).

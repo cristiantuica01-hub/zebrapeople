@@ -1,0 +1,57 @@
+/* TEST (31 dec 2026) — „Nu știi ce variantă ți se potrivește?” (Soluții, in locul CTA-ului final). Componenta: partials/test-sol-potrivire.html.
+   Pentru a o scoate: sterge blocul zp:test-sol-potrivire din pagina si fisierul acesta, apoi scoate CTA-ul vechi din comentariu. */
+
+
+/* Fara spatiu in plus deasupra: FAQ-ul de deasupra are deja padding-ul lui de jos */
+.zp-tsp { padding-top: 0; padding-bottom: var(--space-8); }
+.zp-tsp__panel {
+  display: grid; gap: var(--space-7);
+  padding: clamp(2rem, 1.5rem + 2vw, 3.5rem); border-radius: 24px; background: var(--color-surface-tint);
+}
+@media (min-width: 960px) { .zp-tsp__panel { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-8); padding-inline: clamp(2.5rem, 1rem + 3vw, 4.5rem); } }
+/* Titlu si text la marimea titlurilor de sectiune de pe pagina (H2 36, corp 17) */
+.zp-tsp__title {
+  font-family: var(--font-display); font-size: var(--fs-h2); font-weight: var(--fw-bold);
+  line-height: 1.15; letter-spacing: var(--tracking-tight); color: var(--color-text); text-wrap: balance;
+}
+.zp-tsp__lead { margin-top: var(--space-4); max-width: 34rem; font-size: 1.0625rem; line-height: 1.6; color: var(--color-text-body); text-wrap: pretty; }
+.zp-tsp__btn { margin-top: var(--space-6); }
+@media (max-width: 479px) { .zp-tsp__btn { width: 100%; } }
+
+/* Vizualul. Mobil: doar lista optiunilor (iconita + eticheta), fara linii. Desktop: persoana si cele trei linii (SVG fix,
+   220 x 300) langa coloana optiunilor, cu cate un rand de 100px pe optiune, ca liniile sa ajunga la mijlocul fiecaruia. */
+.zp-tsp__visual { position: relative; }
+.zp-tsp__lines { display: none; }
+.zp-tsp__opts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.zp-tsp__opt a {
+  display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md); background: var(--color-surface); text-decoration: none; color: var(--color-text);
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+.zp-tsp__ic { flex: none; width: 34px; height: 34px; fill: var(--color-text-subtle); }
+.zp-tsp__ic--line { fill: none; stroke: var(--color-text-subtle); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.zp-tsp__label { position: relative; padding-bottom: 6px; font-family: var(--font-display); font-size: var(--fs-h4); font-weight: var(--fw-bold); letter-spacing: var(--tracking-snug); }
+/* Cronometrul rotatiei: o linie sub eticheta optiunii active, care se umple */
+.zp-tsp__timer { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; overflow: hidden; }
+.zp-tsp__timer span { display: block; height: 100%; background: var(--color-accent-press); transform: scaleX(0); transform-origin: left; }
+.zp-tsp__opt.is-active .zp-tsp__timer span { animation: zp-tsp-timer 3.2s linear forwards; }
+@keyframes zp-tsp-timer { to { transform: scaleX(1); } }
+.zp-tsp__opt.is-active .zp-tsp__label { color: var(--color-accent-press); }
+.zp-tsp__opt.is-active .zp-tsp__ic { fill: var(--color-accent-press); }
+.zp-tsp__opt.is-active .zp-tsp__ic--line { fill: none; stroke: var(--color-accent-press); }
+.zp-tsp__opt a:hover { transform: translateX(4px); }
+.zp-tsp__opt a:hover .zp-tsp__label { color: var(--color-accent-press); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.zp-tsp__opt a:active { transform: translateX(1px); }
+.zp-tsp__opt a:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+
+@media (min-width: 960px) {
+  .zp-tsp__visual { display: grid; grid-template-columns: 220px auto; align-items: center; }
+  .zp-tsp__lines { display: block; width: 220px; height: 300px; overflow: visible; }
+  .zp-tsp__halo { fill: var(--color-accent-soft); }
+  .zp-tsp__me { fill: var(--color-accent-press); }
+  .zp-tsp__line { fill: none; stroke: var(--color-border-strong); stroke-width: 1.5; }
+  .zp-tsp__line--on { stroke: var(--color-accent-press); stroke-width: 2; opacity: 0; transition: opacity var(--duration-base) var(--ease-out); }
+  .zp-tsp__line--on.is-active { opacity: 1; }
+  .zp-tsp__opts { gap: 0; }
+  .zp-tsp__opt a { height: 100px; padding: 0 0 0 var(--space-4); background: none; }
+}

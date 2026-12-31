@@ -1,0 +1,52 @@
+/* TEST (31 dec 2026) — „Ce putem automatiza în procesul tău de recrutare?” (Consultanță). Componenta: partials/test-co-automatizari.html.
+   Pentru a o scoate: sterge blocul zp:test-co-automatizari din pagina si fisierul acesta.
+   Varianta 4: diagrama-retea pe patru coloane (categoriile), activitatile legate prin linii curbe, puncte care circula. */
+
+/* Antetul, la fel ca restul paginii (titlu 36, subtitlu 17) */
+.zp-tcb__head { max-width: none; }
+.zp-tcb__title { text-wrap: balance; }
+.zp-tcb__sub { margin-top: var(--space-4); max-width: 46rem; font-size: 1.0625rem; line-height: 1.6; color: var(--color-text-body); text-wrap: pretty; }
+@media (max-width: 1199px) { .zp-tcb__sub { font-size: 1rem; } }
+
+/* Mobil si tableta: categoriile una sub alta (2 x 2 de la 640px), fara linii */
+.zp-tcb__diagram { position: relative; margin-top: var(--space-7); }
+.zp-tcb__lines { display: none; }
+.zp-tcb__groups, .zp-tcb__acts { list-style: none; margin: 0; padding: 0; }
+.zp-tcb__groups { display: grid; gap: var(--space-6); }
+@media (min-width: 640px) { .zp-tcb__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); } }
+.zp-tcb__cat {
+  display: flex; align-items: center; gap: var(--space-3);
+  font-family: var(--font-display); font-size: 1.1875rem; font-weight: var(--fw-semibold); line-height: 1.3; letter-spacing: var(--tracking-snug); color: var(--color-text);
+}
+.zp-tcb__ic {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-pill);
+  background: var(--color-surface); border: var(--hairline) solid var(--color-accent-press);
+}
+.zp-tcb__ic svg { width: 20px; height: 20px; fill: none; stroke: var(--color-accent-press); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.zp-tcb__acts { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+.zp-tcb__box {
+  padding: var(--space-3) var(--space-4); border: var(--hairline) solid var(--color-border-strong); border-radius: var(--radius-md);
+  background: var(--color-surface); font-family: var(--font-display); font-size: 0.9375rem; font-weight: var(--fw-semibold); line-height: 1.35; color: var(--color-text);
+}
+
+/* Desktop (1000+): reteaua. Containerul are proportia SVG-ului (1120 x 420), deci titlurile si cutiile asezate in procente
+   cad exact pe capetele liniilor. Textul se scaleaza cu latimea diagramei (cqw). */
+@media (min-width: 1000px) {
+  /* distanta subtitlu–diagrama redusa cu 30% (de la ~69px la ~48px pana la iconite), 31 dec */
+  .zp-tcb__diagram { aspect-ratio: 1120 / 420; container-type: inline-size; margin-top: calc(var(--space-8) - 21px); }
+  .zp-tcb__lines { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .zp-tcb__paths path { fill: none; stroke: var(--color-border-strong); stroke-width: 1.25; }
+  .zp-tcb__stems path { fill: none; stroke: var(--color-accent-press); stroke-width: 1; opacity: 0.35; }
+  .zp-tcb__dots circle { fill: var(--color-accent-press); }
+  .zp-tcb__groups { display: block; position: absolute; inset: 0; }
+  .zp-tcb__acts { display: block; margin: 0; }
+  .zp-tcb__cat, .zp-tcb__box { position: absolute; left: var(--bx); top: var(--by); transform: translate(-50%, -50%); }
+  /* Titlul categoriei: iconita deasupra, textul centrat pe coloana */
+  .zp-tcb__cat { flex-direction: column; gap: 0.7cqw; width: 24cqw; text-align: center; font-size: clamp(0.9375rem, 1.6cqw, 1.1875rem); }
+  .zp-tcb__ic { width: clamp(34px, 3.9cqw, 44px); height: clamp(34px, 3.9cqw, 44px); }
+  .zp-tcb__box {
+    width: 20.5cqw; padding: 1.1cqw 1.4cqw; text-align: center; text-wrap: balance;
+    font-size: clamp(0.8125rem, 1.34cqw, 0.9375rem);
+  }
+}
+@media (min-width: 1000px) and (prefers-reduced-motion: reduce) { .zp-tcb__dots { display: none; } }

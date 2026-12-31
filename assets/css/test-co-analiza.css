@@ -1,0 +1,43 @@
+/* TEST (31 dec 2026) — „Analiză și consultanță pentru deciziile de angajare” (Consultanță). Componenta: partials/test-co-analiza.html.
+   Pentru a o scoate: sterge blocul zp:test-co-analiza din pagina si fisierul acesta.
+   Varianta 2: canalul se desparte in trei ramuri, spre cele trei elemente; fara buton de pauza. Desenul e construit de
+   assets/js/test-anim.js (data-zp-funnel); aici sunt doar culorile si asezarea. */
+
+/* Asezarea: pe mobil textul primul, vizualul dedesubt; de la 900px vizualul in stanga, pe toata inaltimea textului */
+.zp-tca__grid { display: grid; gap: var(--space-6); }
+.zp-tca__text { order: -1; }
+@media (min-width: 900px) {
+  .zp-tca__grid { grid-template-columns: minmax(0, 50fr) minmax(0, 50fr); align-items: stretch; gap: var(--space-8); }
+  .zp-tca__text { order: 0; }
+}
+
+/* Antetul, la fel ca restul paginii (titlu 36, subtitlu 17) */
+.zp-tca__title { text-wrap: balance; }
+.zp-tca__sub { margin-top: var(--space-4); max-width: 32rem; font-size: 1.0625rem; line-height: 1.6; color: var(--color-text-body); text-wrap: pretty; }
+@media (max-width: 1199px) { .zp-tca__sub { font-size: 1rem; } }
+
+/* Cele trei elemente, despartite prin linii; linia de deasupra elementului activ se umple (cronometrul rotatiei) */
+.zp-tca__list { list-style: none; margin: var(--space-6) 0 0; padding: 0; }
+.zp-tca__item { position: relative; padding: var(--space-5) 0; }
+.zp-tca__bar { position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--color-border-strong); overflow: hidden; }
+.zp-tca__bar span { display: block; height: 100%; background: var(--color-accent-press); transform: scaleX(0); transform-origin: left; }
+.zp-tca__item-title { font-family: var(--font-display); font-size: var(--fs-h4); font-weight: var(--fw-bold); line-height: 1.3; letter-spacing: var(--tracking-snug); color: var(--color-text); }
+.zp-tca__item p { margin-top: var(--space-2); font-size: var(--fs-body); line-height: 1.65; color: var(--color-text-muted); max-width: 52ch; }
+.zp-tca__item.is-active .zp-tca__item-title { color: var(--color-accent-press); }
+.zp-tca__item.is-active .zp-tca__bar span { animation: zp-tca-bar 4.5s linear forwards; }
+@keyframes zp-tca-bar { to { transform: scaleX(1); } }
+
+/* Vizualul: pe mobil o banda de 260px; pe desktop umple celula (cat textul din dreapta) */
+.zp-tca__visual { position: relative; height: 260px; }
+@media (min-width: 900px) { .zp-tca__visual { height: auto; min-height: 360px; } }
+.zp-tca__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.zp-tca__wall { fill: none; stroke: var(--color-border-strong); stroke-width: 1.5; }
+.zp-tca__branch { fill: none; stroke: var(--color-border-strong); stroke-width: 1.5; stroke-dasharray: 3 5; stroke-linecap: round; }
+.zp-tca__branch--on { stroke: var(--color-accent-press); stroke-dasharray: none; stroke-width: 2; opacity: 0; transition: opacity var(--duration-base) var(--ease-out); }
+.zp-tca__branch--on.is-active { opacity: 1; }
+.zp-tca__end { fill: var(--color-border-strong); transition: opacity var(--duration-base) var(--ease-out); }
+.zp-tca__end--on { fill: var(--color-accent-press); opacity: 0; }
+.zp-tca__end--on.is-active { opacity: 1; }
+.zp-tca__route { fill: none; stroke: none; }
+.zp-tca__p-gray { fill: var(--color-text-subtle); }
+.zp-tca__p-acc { fill: var(--color-accent-press); }

@@ -58,7 +58,8 @@ const BLOCKS = {
 };
 
 // Blocuri generate care se traduc pe loc, ca text obisnuit al paginii (vezi pasul 2)
-const CONTENT_BLOCKS = new Set(['jobs-home', 'jobs-catalog', 'jobs-schema', 'crumbs-schema']);
+// TEST (31 dec 2026): componentele test-* (partials/test-*.html) se traduc pe loc, ca restul paginii
+const CONTENT_BLOCKS = new Set(['jobs-home', 'jobs-catalog', 'jobs-schema', 'crumbs-schema', 'test-co-analiza', 'test-co-automatizari', 'test-co-training', 'test-sol-potrivire']);
 
 const ATTRS = ['alt', 'aria-label', 'title', 'placeholder', 'data-zp-msg-missing', 'data-zp-msg-invalid', 'data-zp-role-label', 'data-label'];
 const META_TRANSLATE = /(?:name|property)="(?:description|og:title|og:description|og:image:alt|twitter:title|twitter:description|twitter:image:alt)"/;

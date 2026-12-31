@@ -410,18 +410,72 @@
     </div>
   </section>
 
-  <!-- CTA final: aceeasi caseta inchisa ca pe homepage, dar centrata, mai ingusta si fara bife -->
+  <!-- TEST (31 dec 2026): CTA-ul final e inlocuit de componenta „Nu știi ce variantă ți se potrivește?”.
+       Pentru a reveni: sterge blocul zp:test-sol-potrivire de mai jos si scoate CTA-ul vechi din comentariul care urmeaza. -->
+  <!-- CTA-UL VECHI (caseta inchisa, centrata, fara bife), pastrat pentru revenire:
   <section class="zp-section zp-home-cta zp-sol-cta" aria-labelledby="cta-title">
     <div class="zp-container">
       <div class="zp-cta-split zp-cta-split--center">
         <div class="zp-cta-split__main">
-          <h2 class="zp-cta-split__title" id="cta-title">Let’s find the right model for your company together.</h2>
-          <p class="zp-cta-split__text">We look at your recruitment needs, your objectives and the capacity of your in-house team.</p>
-          <a class="zp-btn zp-btn--primary zp-cta-split__btn" href="https://calendly.com/cristian-tuica-zebramarket/introduction-call-meet-zebra-people" target="_blank" rel="noopener"><span>Schedule a call<svg class="zp-cta-split__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span class="zp-visually-hidden"> (opens in a new tab)</span></a>
+          <h2 class="zp-cta-split__title" id="cta-title">Găsim împreună modelul potrivit companiei tale.</h2>
+          <p class="zp-cta-split__text">Analizăm nevoile de recrutare, obiectivele și capacitatea echipei tale interne.</p>
+          <a class="zp-btn zp-btn--primary zp-cta-split__btn" href="https://calendly.com/cristian-tuica-zebramarket/introduction-call-meet-zebra-people" target="_blank" rel="noopener"><span>Programează o discuție<svg class="zp-cta-split__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span class="zp-visually-hidden"> (se deschide într-o filă nouă)</span></a>
         </div>
       </div>
     </div>
   </section>
+  SFARSIT CTA VECHI -->
+  <!-- zp:test-sol-potrivire -->
+  <!-- TEST (31 dec 2026), componenta separata: partials/test-sol-potrivire.html + assets/css/test-sol-potrivire.css + assets/js/test-anim.js.
+       Idee dupa „Not Sure Which One Fits?” (alachrsolutions.com), in tema noastra (panou deschis, fara fundal inchis): stanga titlul,
+       textul si butonul spre Calendly; dreapta o persoana din care pleaca trei linii curbe spre cele trei solutii, evidentiate pe rand.
+       Fara buton de pauza (scos 31 dec); cu prefers-reduced-motion nu se evidentiaza nimic automat. Pe mobil: optiunile sub text, fara linii. -->
+  <link rel="stylesheet" href="/assets/css/test-sol-potrivire.css">
+  <section class="zp-section zp-tsp" aria-labelledby="cta-title" data-zp-anim>
+    <div class="zp-container">
+      <div class="zp-tsp__panel">
+        <div class="zp-tsp__text">
+          <h2 class="zp-tsp__title" id="cta-title">Not sure which option fits?</h2>
+          <p class="zp-tsp__lead">Tell us which roles you have open now and which hires come next. We will tell you which solution fits your plan and which does not.</p>
+          <a class="zp-btn zp-btn--primary zp-tsp__btn" href="https://calendly.com/cristian-tuica-zebramarket/introduction-call-meet-zebra-people" target="_blank" rel="noopener">Schedule a call<span class="zp-visually-hidden"> (opens in a new tab)</span></a>
+        </div>
+        <div class="zp-tsp__visual">
+          <svg class="zp-tsp__lines" viewBox="0 0 220 300" aria-hidden="true" focusable="false">
+            <circle class="zp-tsp__halo" cx="40" cy="150" r="34"/>
+            <g class="zp-tsp__me" transform="translate(26 136)"><circle cx="14" cy="8" r="6"/><path d="M2 28c0-7 5.4-11.5 12-11.5S26 21 26 28z"/></g>
+            <path class="zp-tsp__line" d="M70 150C140 150 140 50 220 50"/>
+            <path class="zp-tsp__line" d="M70 150H220"/>
+            <path class="zp-tsp__line" d="M70 150C140 150 140 250 220 250"/>
+            <path class="zp-tsp__line zp-tsp__line--on" data-zp-rotate-link="0" d="M70 150C140 150 140 50 220 50"/>
+            <path class="zp-tsp__line zp-tsp__line--on" data-zp-rotate-link="1" d="M70 150H220"/>
+            <path class="zp-tsp__line zp-tsp__line--on" data-zp-rotate-link="2" d="M70 150C140 150 140 250 220 250"/>
+          </svg>
+          <ul class="zp-tsp__opts" data-zp-rotate>
+            <li class="zp-tsp__opt" data-zp-rotate-item>
+              <a href="/en/contingency-recruitment.html">
+                <svg class="zp-tsp__ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="10" r="6"/><path d="M5 29c0-6.5 4.9-11 11-11s11 4.5 11 11z"/></svg>
+                <span class="zp-tsp__label">Contingency recruitment<span class="zp-tsp__timer" aria-hidden="true"><span data-zp-rotate-timer></span></span></span>
+              </a>
+            </li>
+            <li class="zp-tsp__opt" data-zp-rotate-item>
+              <a href="/en/fractional-recruiting.html">
+                <svg class="zp-tsp__ic" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="9" r="4.5"/><path d="M8 24c0-4.8 3.6-8 8-8s8 3.2 8 8z"/><circle cx="6.5" cy="13" r="3.5"/><path d="M0.5 26c0-3.8 2.7-6.3 6-6.3"/><circle cx="25.5" cy="13" r="3.5"/><path d="M31.5 26c0-3.8-2.7-6.3-6-6.3"/></svg>
+                <span class="zp-tsp__label">Fractional recruiting<span class="zp-tsp__timer" aria-hidden="true"><span data-zp-rotate-timer></span></span></span>
+              </a>
+            </li>
+            <li class="zp-tsp__opt" data-zp-rotate-item>
+              <a href="/en/recruitment-consulting.html">
+                <svg class="zp-tsp__ic zp-tsp__ic--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span class="zp-tsp__label">Recruitment consulting<span class="zp-tsp__timer" aria-hidden="true"><span data-zp-rotate-timer></span></span></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script src="/assets/js/test-anim.js" defer></script>
+<!-- /zp:test-sol-potrivire -->
 
 </main>
 
