@@ -11,6 +11,7 @@
 //   <!-- zp:contact-form -->…<!-- /zp:contact-form --> <- partials/form-contact.html (pagina Contact)
 //   <!-- zp:framework -->…<!-- /zp:framework --> <- partials/framework.html
 //   <!-- zp:faq-schema -->…<!-- /zp:faq-schema -->  <- generat din FAQ-ul vizibil
+//   <!-- zp:crumbs-schema -->…<!-- /zp:crumbs-schema -->  <- traseul paginii (BreadcrumbList), din CRUMBS; pus inainte de </head> daca lipseste
 // e inlocuit. In paginile en-job-*.html, meniul, footerul si formularul vin din partials/en/. Paginile fara marcaje nu sunt atinse.
 //
 // Scriptul nu rescrie texte. Raporteaza doar raspunsurile FAQ care ies din 40–60 de cuvinte.
@@ -125,6 +126,39 @@ function faqSchema(html, file, warnings) {
   return `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>`;
 }
 
+// Traseul paginii pentru schema BreadcrumbList (31 dec 2026, alinierea cu alachrsolutions.com). „Acasă” se adauga automat,
+// iar ultimul element e pagina curenta. Denumirile urmeaza meniul. Expertiza nu are pagina proprie, deci nu apare in traseu.
+// Joburile primesc Acasă › Joburi › <titlul jobului din h1>. Articolele din /resurse/ au traseul lor, din build-serie.mjs.
+const CRUMBS = {
+  'solutii.html': [['Soluții']],
+  'recrutare-success-fee.html': [['Soluții', '/solutii.html'], ['Success fee']],
+  'fractional-recruiting.html': [['Soluții', '/solutii.html'], ['Recrutare fracțională']],
+  'consultanta-recrutare.html': [['Soluții', '/solutii.html'], ['Consultanță în recrutare']],
+  'recrutare-sales.html': [['Sales & business development']],
+  'recrutare-finance.html': [['Financiar & contabilitate']],
+  'executive-search.html': [['Executive Search']],
+  'despre.html': [['Despre']],
+  'contact.html': [['Contact']],
+  'joburi.html': [['Joburi']],
+  'resurse.html': [['Resurse']],
+  'resurse-angajatori.html': [['Resurse', '/resurse.html'], ['Resurse pentru angajatori']],
+  'resurse-candidati.html': [['Resurse', '/resurse.html'], ['Resurse pentru candidați']],
+};
+function crumbsSchema(html, file) {
+  let trail = CRUMBS[file];
+  const en = isEnJob(file);
+  if (!trail && (file.startsWith('job-') || en)) {
+    const h1 = decode((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '');
+    if (h1) trail = [[en ? 'Jobs' : 'Joburi', en ? '/en/jobs.html' : '/joburi.html'], [h1]];
+  }
+  if (!trail) return null;
+  const items = [[en ? 'Home' : 'Acasă', en ? '/en/' : '/'], ...trail].map(([name, p], i) => ({
+    '@type': 'ListItem', position: i + 1, name, item: SITE + (p || urlOf(file)),
+  }));
+  const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items };
+  return `  <script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n  </script>`;
+}
+
 // Paginile din radacina + articolele din /resurse/ (generate de build-serie.mjs, ex. resurse/angajatori/<slug>/index.html)
 const listHtml = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((d) => {
   const p = path.posix.join(dir, d.name);
@@ -154,6 +188,15 @@ for (const file of pages) {
       /(<!-- zp:faq-schema -->)[\s\S]*?(<!-- \/zp:faq-schema -->)/,
       (_, open, close) => `${open}\n${ld ?? ''}\n${close}`,
     );
+  }
+
+  const crumbs = crumbsSchema(html, file);
+  if (crumbs) {
+    if (html.includes('<!-- zp:crumbs-schema -->')) {
+      html = html.replace(/(<!-- zp:crumbs-schema -->)[\s\S]*?(<!-- \/zp:crumbs-schema -->)/, (_, open, close) => `${open}\n${crumbs}\n  ${close}`);
+    } else {
+      html = html.replace('</head>', `  <!-- zp:crumbs-schema -->\n${crumbs}\n  <!-- /zp:crumbs-schema -->\n</head>`);
+    }
   }
 
   if (html !== before) {

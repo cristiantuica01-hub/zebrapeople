@@ -260,7 +260,7 @@ function page(art) {
       inLanguage: 'ro',
       url,
       mainEntityOfPage: url,
-      author: { '@type': 'Person', name: a.nume, jobTitle: a.rol, url: abs(a.url), ...(a.linkedin ? { sameAs: [a.linkedin] } : {}) },
+      author: { '@type': 'Person', '@id': `${SITE}/despre.html#cristian-tuica`, name: a.nume, jobTitle: a.rol, url: abs(a.url), ...(a.linkedin ? { sameAs: [a.linkedin] } : {}) },
       publisher: { '@id': `${SITE}/#organization`, '@type': 'EmploymentAgency', name: 'Zebra People', url: `${SITE}/` },
       ...(serie ? { isPartOf: { '@type': 'CreativeWorkSeries', name: data.serie }, position: art.nr } : {}),
       ...(r ? { associatedMedia: { '@type': 'DigitalDocument', name: r.titlu, encodingFormat: MIME_DOC[path.extname(r.fisier)] || 'application/octet-stream', url: abs(r.fisier) } } : {}),
