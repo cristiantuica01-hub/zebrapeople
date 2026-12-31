@@ -4175,8 +4175,9 @@ html body .job-list-ul li .bullet::before {
 .zp-art__prose p { max-width: none; }
 .zp-art__prose > * { margin: 0; }
 .zp-art__prose > * + * { margin-top: 0.85em; }
+/* Subtitlurile din articole: 24 px pe desktop, 20 pe mobil; citatul de deschidere 21/18 px, mai mic decat ele (Cristian, 31 dec 2026) */
 .zp-art__prose > h2 {
-  margin-top: 1.9em; scroll-margin-top: calc(var(--nav-height) + var(--space-4)); font-family: var(--font-display); font-size: var(--fs-h2-sm);
+  margin-top: 1.7em; scroll-margin-top: calc(var(--nav-height) + var(--space-4)); font-family: var(--font-display); font-size: var(--fs-h3);
   font-weight: var(--fw-bold); line-height: 1.25; letter-spacing: var(--tracking-snug); color: var(--color-text); text-wrap: balance;
 }
 .zp-art__prose > h2 + * { margin-top: 0.6em; }
@@ -4185,7 +4186,7 @@ html body .job-list-ul li .bullet::before {
 .zp-art__prose li + li { margin-top: 0.35em; }
 .zp-art__prose li::marker { color: var(--color-accent-press); }
 .zp-art__opening, .zp-art__quote { padding-left: var(--space-5); border-left: 3px solid var(--color-accent); }
-.zp-art__opening p { font-family: var(--font-display); font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem); font-weight: var(--fw-semibold); line-height: 1.35; letter-spacing: var(--tracking-snug); color: var(--color-text); text-wrap: pretty; }
+.zp-art__opening p { font-family: var(--font-display); font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem); font-weight: var(--fw-semibold); line-height: 1.35; letter-spacing: var(--tracking-snug); color: var(--color-text); text-wrap: pretty; }
 .zp-art__opening + * { margin-top: 1.4em; }
 .zp-art__quote p { font-family: var(--font-display); font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem); font-weight: var(--fw-semibold); line-height: 1.45; color: var(--color-text); text-wrap: pretty; }
 .zp-art__prose > .zp-art__quote, .zp-art__quote + * { margin-top: 1.4em; }
@@ -4203,7 +4204,7 @@ html body .job-list-ul li .bullet::before {
 .zp-art__surse a:hover { color: var(--color-accent-press); }
 .zp-art__surse a:active { color: var(--color-accent); }
 .zp-art__surse a:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
-.zp-art__faq-title { margin: 0 0 var(--space-4); font-family: var(--font-display); font-size: var(--fs-h2-sm); font-weight: var(--fw-bold); line-height: 1.25; letter-spacing: var(--tracking-snug); color: var(--color-text); }
+.zp-art__faq-title { margin: 0 0 var(--space-4); font-family: var(--font-display); font-size: var(--fs-h3); font-weight: var(--fw-bold); line-height: 1.25; letter-spacing: var(--tracking-snug); color: var(--color-text); }
 /* Sirul de cautare din articole (ex. cautare booleana pe LinkedIn): bloc gri, monospace, cu rupere de rand, fara umbre */
 .zp-art__code { padding: var(--space-4) var(--space-5); border-radius: var(--radius-md); background: var(--color-surface-tint); white-space: pre-wrap; overflow-wrap: anywhere; }
 .zp-art__code code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.875rem; line-height: 1.6; color: var(--color-text); }
@@ -4237,7 +4238,7 @@ html body .job-list-ul li .bullet::before {
 }
 .zp-art__res-preview:hover img { transform: rotate(0deg) translateY(-4px); }
 .zp-art__res-preview:active img { transform: rotate(0deg) translateY(0); }
-.zp-art__res-title { font-family: var(--font-display); font-size: var(--fs-h2-sm); font-weight: var(--fw-bold); line-height: 1.2; letter-spacing: var(--tracking-snug); color: var(--color-text); }
+.zp-art__res-title { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: var(--fw-bold); line-height: 1.2; letter-spacing: var(--tracking-snug); color: var(--color-text); }
 .zp-art__res-body p { margin-top: var(--space-3); max-width: none; font-size: 1rem; line-height: 1.7; color: var(--color-text-body); }
 .zp-art__res-meta { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-5) 0 0; padding: 0; list-style: none; }
 .zp-art__res-meta li {
