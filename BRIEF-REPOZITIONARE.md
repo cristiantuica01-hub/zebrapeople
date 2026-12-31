@@ -796,6 +796,17 @@ Ramas din starea veche:
 - **Calendly** (https://calendly.com/cristian-tuica-zebramarket/introduction-call-meet-zebra-people), in fila noua: toate butoanele „Programează o discuție” (Acasa, Solutii x2, Despre, Fracțională, Consultanță, CTA-ul articolelor din seria pentru angajatori), o linie in formularul „Vreau să angajez” („Preferi să vorbim direct? …”) si randul „Discuție” pe Contact. „Vreau să angajez” ramane formularul.
 - **Cardurile Solutii** (Acasa + Solutii): titlu, situatia clientului in magenta (expertiză / capacitate / eficiență: „Avem nevoie de expertiză externă pentru acest rol.”, „Avem mai multe recrutări decât putem gestiona intern.”, „Pierdem prea mult timp cu sarcini repetitive.”), descriere scurta de max. 3 randuri, link discret = cerc cu sageata. Aceleasi descrieri scurte pe ambele pagini.
 
+
+### Cifre-cheie (date de Cristian, 31 dec 2026)
+
+Se folosesc identic peste tot (FAQ, llms.txt, viitoarele studii de caz):
+- Timp mediu de ocupare a unui rol: 30–45 de zile, numărate de la începerea oficială a căutării, după discuția inițială (intake) cu echipa clientului. Valabil și pentru executive search.
+- Primele profiluri validate și intervievate: în medie în aproximativ 5 zile, în funcție de nișă și de disponibilitatea candidaților.
+- Prezentăm cel puțin 3 candidați calificați și continuăm căutarea până găsim profilul potrivit.
+- Peste 95% dintre candidații plasați sunt încă în companie după un an.
+- Garanția de înlocuire s-a activat în mai puțin de 5% din cazuri.
+- Clienții revin: practic toți clienții au lucrat cu noi și la un al doilea proiect.
+
 ## 9. DESCHIS (nu se completeaza fara decizia lui Cristian)
 
 - Preturile interne (fee recrutare, executive search, audit, module de implementare) - nu se publica; se stabilesc separat, nu blocheaza site-ul
