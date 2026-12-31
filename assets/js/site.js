@@ -122,33 +122,46 @@
 
     if (track.children.length) {
       strip.hidden = false;
-      var viewport = strip.querySelector('[data-zp-jobstrip-viewport]');
-      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (still) {
-        strip.classList.add('zp-jobstrip--manual');
-      } else {
-        /* A doua copie face bucla continua; e doar decorativa pentru cititoarele de ecran si tastatura */
-        Array.prototype.forEach.call(track.querySelectorAll('li'), function (li) {
-          var copy = li.cloneNode(true);
-          copy.setAttribute('aria-hidden', 'true');
-          copy.querySelector('a').setAttribute('tabindex', '-1');
-          track.appendChild(copy);
-        });
-        /* Viteza constanta (~50px/s), indiferent cate joburi sunt */
-        track.style.setProperty('--zp-jobstrip-duration', Math.max(20, Math.round(track.scrollWidth / 2 / 50)) + 's');
-        strip.classList.add('zp-jobstrip--moving');
-        /* Focus de la tastatura: banda se opreste si revine la inceput, ca rolul focalizat sa fie vizibil;
-           cand focusul iese din banda, miscarea reporneste */
-        viewport.addEventListener('focusin', function (e) {
-          if (e.target.matches(':focus-visible')) strip.classList.add('zp-jobstrip--manual');
-        });
-        viewport.addEventListener('focusout', function (e) {
-          if (viewport.contains(e.relatedTarget)) return;
-          strip.classList.remove('zp-jobstrip--manual');
-          viewport.scrollLeft = 0;
-        });
-      }
+      zpStripMotion(strip);
     }
+  }
+
+  /* Benzile statice (generate la build, cu cardurile deja in pagina): „Articole recomandate” la finalul articolelor
+     si „Joburi recomandate” pe paginile de job (doar pe mobil). Aceeasi miscare ca banda de pe Acasa. */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-zp-strip]'), function (s) {
+    if (s.querySelector('[data-zp-jobstrip-track]').children.length) zpStripMotion(s);
+  });
+
+  /* Miscarea unei benzi: lenta, in bucla, oprita la hover (din CSS) si la focus de la tastatura;
+     cu reduced motion e un rand derulabil manual. */
+  function zpStripMotion(strip) {
+    var track = strip.querySelector('[data-zp-jobstrip-track]');
+    var viewport = strip.querySelector('[data-zp-jobstrip-viewport]');
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still) {
+      strip.classList.add('zp-jobstrip--manual');
+      return;
+    }
+    /* A doua copie face bucla continua; e doar decorativa pentru cititoarele de ecran si tastatura */
+    Array.prototype.forEach.call(track.querySelectorAll(':scope > li'), function (li) {
+      var copy = li.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      Array.prototype.forEach.call(copy.querySelectorAll('a'), function (a) { a.setAttribute('tabindex', '-1'); });
+      track.appendChild(copy);
+    });
+    /* Viteza constanta (~50px/s), indiferent cate carduri sunt */
+    track.style.setProperty('--zp-jobstrip-duration', Math.max(20, Math.round(track.scrollWidth / 2 / 50)) + 's');
+    strip.classList.add('zp-jobstrip--moving');
+    /* Focus de la tastatura: banda se opreste si revine la inceput, ca elementul focalizat sa fie vizibil;
+       cand focusul iese din banda, miscarea reporneste */
+    viewport.addEventListener('focusin', function (e) {
+      if (e.target.matches(':focus-visible')) strip.classList.add('zp-jobstrip--manual');
+    });
+    viewport.addEventListener('focusout', function (e) {
+      if (viewport.contains(e.relatedTarget)) return;
+      strip.classList.remove('zp-jobstrip--manual');
+      viewport.scrollLeft = 0;
+    });
   }
 
   /* ---- Hero homepage: grila „sonar” din fundal ----

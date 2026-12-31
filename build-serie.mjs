@@ -244,6 +244,46 @@ function relatedCandidati(art) {
     </nav>`;
 }
 
+// „Articole recomandate” (31 dec 2026, cerut de Cristian): jos de tot, dupa FAQ si CTA, o banda care se misca lent, la fel ca
+// banda „Joburi active” de pe Acasa (aceleasi clase zp-jobstrip si aceeasi miscare din site.js, prin data-zp-strip).
+// Contine celelalte articole din aceeasi categorie (angajatori: restul seriei, in ordine; candidati: cele mai noi primele).
+// Inlocuieste grila de 3 carduri (related / relatedCandidati, pastrate mai sus, nefolosite).
+function recomandate(art) {
+  const serie = !eCand(art);
+  const altele = serie
+    ? articole.filter((a) => a.nr !== art.nr)
+    : candidati.filter((a) => a.url !== art.url).sort((a, b) => b.data.localeCompare(a.data));
+  if (!altele.length) return '';
+  const card = (a) => {
+    const min = minuteCitire(fs.readFileSync(path.join(ROOT, a.continut), 'utf8'));
+    const meta = serie ? `Partea ${a.nr} · ${min}` : min;
+    const titlu = serie ? a.subiect : (a.titluRand1 || a.titlu);
+    return `
+          <li><article class="zp-artcard">
+            <img class="zp-artcard__img" src="${a.imagine}" alt="" width="${a.imagineLatime || 1200}" height="${a.imagineInaltime || 800}"${poz(a)} loading="lazy" decoding="async">
+            <div class="zp-artcard__body">
+              <p class="zp-artcard__meta">${esc(meta)}</p>
+              <h3 class="zp-artcard__title">${esc(titlu)}</h3>
+              <a class="zp-artcard__link" href="${a.url}" aria-label="Citește articolul: ${esc(titlu)}">Citește articolul <span class="zp-artcard__arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article></li>`;
+  };
+  const toate = serie ? ['Toate resursele pentru angajatori', data.categorieUrl] : ['Toate resursele pentru candidați', cand.categorieUrl];
+  return `
+    <section class="zp-jobstrip zp-recs" aria-labelledby="recs-titlu" data-zp-strip>
+      <div class="zp-container zp-jobstrip__head">
+        <h2 class="zp-jobstrip__title" id="recs-titlu">Articole recomandate</h2>
+      </div>
+      <div class="zp-jobstrip__viewport" data-zp-jobstrip-viewport>
+        <ul class="zp-jobstrip__track" data-zp-jobstrip-track>${altele.map(card).join('')}
+        </ul>
+      </div>
+      <div class="zp-container zp-jobstrip__foot">
+        <a class="zp-jobstrip__all" href="${toate[1]}">${toate[0]} <span aria-hidden="true">→</span></a>
+      </div>
+    </section>`;
+}
+
 function page(art) {
   const c = ctx(art), serie = !eCand(art);
   const url = abs(art.url);
@@ -399,7 +439,7 @@ ${r ? `
         </details>`).join('\n        ')}
       </div>
     </section>
-` : ''}${LAYOUT_TEST ? ctaBloc(serie ? data.ctaArticol : cand.cta) : (art.serieCompleta ? finalSerie(art) : '')}${serie ? related(art) : relatedCandidati(art)}
+` : ''}${LAYOUT_TEST ? ctaBloc(serie ? data.ctaArticol : cand.cta) : (art.serieCompleta ? finalSerie(art) : '')}${recomandate(art)}
   </article>
 </main>
 

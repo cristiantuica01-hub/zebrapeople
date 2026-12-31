@@ -4520,3 +4520,45 @@ main .zp-co-hero__list.zp-co-hero__list strong { font-weight: inherit; }
    (40 -> 72 px in loc de 56 -> 104 px), iar „Ce face Zebra People?” se termina la aceeasi distanta sub buton */
 .zp-home { --space-section: var(--space-section-tight); }
 .zp-home .zp-home-proof__inner { padding-bottom: var(--space-section-tight); }
+
+/* ==========================================================================
+   Benzile „Articole recomandate” (finalul articolelor) si „Joburi recomandate” (paginile de job, pe mobil)
+   — 31 dec 2026, cerut de Cristian: aceeasi banda care se misca lent ca „Joburi active” de pe Acasa
+   (clasele zp-jobstrip, miscarea din site.js prin data-zp-strip)
+   ========================================================================== */
+.zp-recs { margin-top: var(--space-9); }
+.zp-art__cta-dark + .zp-recs { margin-top: var(--space-8); }
+
+/* Cardul de articol: imagine 3:2, randul cu partea si timpul de citire, titlul pe exact 3 randuri, „Citește articolul” jos */
+.zp-artcard {
+  position: relative; display: flex; flex-direction: column; flex: 1; min-width: 0; overflow: hidden;
+  background: var(--color-surface); border: var(--hairline) solid var(--color-border-neutral); border-radius: var(--radius-card);
+}
+.zp-artcard__img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.zp-artcard__body { display: flex; flex-direction: column; flex: 1; padding: var(--space-5); }
+.zp-artcard__meta { font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--color-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zp-artcard__title {
+  margin-top: var(--space-2); font-size: var(--fs-h4); font-weight: var(--fw-bold); line-height: 1.35; letter-spacing: var(--tracking-snug); color: var(--color-text);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; height: calc(3 * 1.35em);
+}
+.zp-artcard__link {
+  margin-top: auto; padding-top: var(--space-4); display: inline-flex; align-items: center; gap: var(--space-2);
+  font-family: var(--font-display); font-size: var(--fs-sm); font-weight: var(--fw-bold); color: var(--color-accent); text-decoration: none;
+}
+.zp-artcard__link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-card); }
+.zp-artcard__arrow { display: inline-block; transition: transform var(--duration-base) var(--ease-spring); }
+.zp-artcard:hover { border-color: var(--color-border-strong); }
+.zp-artcard:hover .zp-artcard__arrow { transform: translateX(4px); }
+.zp-artcard:active { border-color: var(--color-accent); }
+.zp-artcard__link:focus-visible { outline: none; }
+.zp-artcard:has(.zp-artcard__link:focus-visible) { outline: var(--focus-ring); outline-offset: -2px; border-color: var(--color-accent); }
+
+/* Pagina de job: banda iese din coloana pana la marginile ecranului; de la 960px nu mai apare (lista din stanga ramane) */
+.zp-jobpage .job-recs { margin: var(--space-7) calc(50% - 50vw) 0; }
+.zp-jobpage .job-recs .job-more { margin-top: 0; }
+.zp-jobpage .job-recs .zp-jobstrip__foot { display: block; }
+@media (min-width: 960px) { .zp-jobpage .job-recs { display: none; } }
+/* Banda e ultima in articol: fara spatiul alb de dedesubt, ca fundalul ei sa ajunga pana la subsol */
+.zp-art:has(> .zp-recs:last-child) { padding-bottom: 0; }
+/* Pe pagina de job, fundalul e deja neutru: fara padding in plus deasupra titlului benzii */
+.zp-jobpage .job-recs { padding-top: 0; }

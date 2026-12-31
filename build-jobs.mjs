@@ -214,6 +214,38 @@ const itemList = {
   itemListElement: active.map((j, i) => ({ '@type': 'ListItem', position: i + 1, url: j.url, name: j.title })),
 };
 
+// „Joburi recomandate” (31 dec 2026, cerut de Cristian): pe mobil, dupa blocul de aplicare, o banda care se misca lent,
+// ca „Joburi active” de pe Acasa (clasele zp-jobstrip, miscarea din site.js prin data-zp-strip). Contine celelalte joburi
+// active, intai cele din acelasi domeniu. De la 960px e ascunsa: acolo lista din stanga face acelasi lucru.
+// Butonul „Vezi toate joburile active” ramane sub banda.
+function recsStrip(j) {
+  const altele = active.filter((x) => x.file !== j.file)
+    .sort((a, b) => (a.domain === j.domain ? 0 : 1) - (b.domain === j.domain ? 0 : 1));
+  const more = '          <a class="zp-btn zp-btn--secondary job-more" href="/joburi.html">Vezi toate joburile active</a>';
+  if (!altele.length) return more.replace(/^ {2}/, '');
+  return [
+    '        <section class="zp-jobstrip job-recs" aria-labelledby="job-recs-title" data-zp-strip>',
+    '          <div class="zp-container zp-jobstrip__head">',
+    '            <h2 class="zp-jobstrip__title" id="job-recs-title">Joburi recomandate</h2>',
+    '          </div>',
+    '          <div class="zp-jobstrip__viewport" data-zp-jobstrip-viewport>',
+    '            <ul class="zp-jobstrip__track" data-zp-jobstrip-track>',
+    ...altele.map((x) =>
+      '              <li><article class="zp-jobcard">' +
+      `<p class="zp-jobcard__domain">${esc(x.department)}</p>` +
+      `<h3 class="zp-jobcard__title">${esc(x.short)}</h3>` +
+      `<p class="zp-jobcard__place">${esc(x.location || '\u00a0')}</p>` +
+      `<a class="zp-jobcard__link" href="/${x.file}" aria-label="Vezi rolul: ${esc(x.short)}">Vezi rolul <span class="zp-jobcard__arrow" aria-hidden="true">→</span></a>` +
+      '</article></li>'),
+    '            </ul>',
+    '          </div>',
+    '          <div class="zp-container zp-jobstrip__foot">',
+    more,
+    '          </div>',
+    '        </section>',
+  ].join('\n');
+}
+
 // ---------- 4. Scriere ----------
 const changed = [];
 function write(file, html) {
@@ -227,7 +259,7 @@ for (const j of jobs) {
   h = setBlock(h, 'zp:job-back', '    <a class="job-back" href="/joburi.html"><span class="job-back__arrow" aria-hidden="true">←</span> Toate joburile</a>', j.file);
   h = setBlock(h, 'zp:job-sidebar', sidebar(j.file), j.file);
   h = setBlock(h, 'zp:job-tag', j.industryShown ? `          <div class="job-company-tag">${esc(j.industryShown)}</div>` : '', j.file);
-  h = setBlock(h, 'zp:job-more', '        <a class="zp-btn zp-btn--secondary job-more" href="/joburi.html">Vezi toate joburile active</a>', j.file);
+  h = setBlock(h, 'zp:job-more', recsStrip(j), j.file);
   if (isActive) {
     h = setBlock(h, 'zp:job-archived', '', j.file);
     h = setBlock(h, 'zp:job-apply', [
