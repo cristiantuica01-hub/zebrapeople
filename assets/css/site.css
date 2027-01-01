@@ -3134,12 +3134,12 @@ html.zp-tmd-open { overflow: hidden; }
   .zp-ab2-hero__tile--r3 { grid-area: b2; justify-self: start; margin-top: var(--space-5); }
   .zp-ab2-hero__tile--l2, .zp-ab2-hero__tile--r2 { display: none; }
 }
-/* Telefon (1 ian 2027, cerut de Cristian): doua carduri mici sub butoane (stanga, dreapta); celelalte patru asteapta ascunse
-   si JavaScript-ul le schimba pe rand, ca notificarile (vezi mai jos). Hero-ul e mai scund, ca banda cu clienti sa se vada
-   pe primul ecran. */
+/* Telefon (1 ian 2027, cerut de Cristian): doua carduri mici sub buton (stanga, dreapta); celelalte patru asteapta ascunse
+   si JavaScript-ul le schimba pe rand, ca notificarile (vezi mai jos). Un singur buton („Vreau să angajez”, fara sageata);
+   spatiu generos sus si jos, sa nu para inghesuit. */
 @media (max-width: 599px) {
-  .zp-ab2-hero__stage { grid-template-columns: 1fr; grid-template-areas: "c" "b1" "b2"; row-gap: 10px; padding-block: var(--space-5) var(--space-5); }
-  .zp-ab2-hero__content { margin-bottom: var(--space-4); }
+  .zp-ab2-hero__stage { grid-template-columns: 1fr; grid-template-areas: "c" "b1" "b2"; row-gap: var(--space-3); padding-block: var(--space-8) var(--space-7); }
+  .zp-ab2-hero__content { margin-bottom: var(--space-6); }
   .zp-ab2-hero__tile--l1, .zp-ab2-hero__tile--r1 { display: none; }
   .zp-ab2-hero__tile { width: 90%; max-width: 340px; }
   .zp-ab2-hero__tile--l3 { grid-area: b1; justify-self: start; }
@@ -3151,8 +3151,7 @@ html.zp-tmd-open { overflow: hidden; }
   .zp-ab2-hero__name { display: inline; margin-top: 0; font-size: 0.6875rem; }
   .zp-ab2-hero__role { display: inline; font-size: 0; }
   .zp-ab2-hero__role .zp-ab2__co { margin-left: 0.3em; font-size: 0.6875rem; }
-  .zp-ab2-hero .zp-rot-ctas { gap: 8px; margin-top: var(--space-5); }
-  .zp-ab2-hero .zp-rot-btn { min-height: 44px; }
+  .zp-ab2-hero .zp-rot-ctas { margin-top: var(--space-6); }
   .zp-ab2-hero__text { font-size: 1.125rem; }
 }
 /* Cardurile care se schimba: toate au inaltimea celui mai inalt (--zp-tile-h, pusa din script), ca pagina sa nu sara.
