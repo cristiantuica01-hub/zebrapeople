@@ -1953,6 +1953,13 @@ a.zp-cmp__name:active { color: var(--color-text); }
 .zp-res-intro { padding: var(--space-8) 0 var(--space-6); }
 .zp-res-intro__title { font-size: var(--fs-h1-compact); }
 .zp-res-intro__text { margin-top: var(--space-4); max-width: none; line-height: 1.6; text-wrap: balance; }
+/* Telefon (1 ian 2027): titlul pe un singur rand, marimea urmeaza latimea ecranului (cat incape intre margini);
+   subtitlul mai mic, umplut rand cu rand (fara balance), ca primul rand sa nu lase gol in dreapta. */
+@media (max-width: 639px) {
+  .zp-res-intro { padding-top: var(--space-6); }
+  .zp-res-intro__title { font-size: calc((95vw - 1rem) / 12); white-space: nowrap; }
+  .zp-res-intro__text { margin-top: var(--space-3); font-size: 1rem; text-wrap: wrap; }
+}
 .zp-res-jumps { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); margin-top: var(--space-4); }
 .zp-res-jump { min-height: 44px; }
 .zp-res-jump:hover .zp-link-arrow__icon { transform: translateY(3px); }
