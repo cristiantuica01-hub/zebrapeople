@@ -3152,6 +3152,10 @@ html.zp-tmd-open { overflow: hidden; }
   .zp-ab2-hero__role { display: inline; font-size: 0; }
   .zp-ab2-hero__role .zp-ab2__co { margin-left: 0.3em; font-size: 0.6875rem; }
   .zp-ab2-hero .zp-rot-ctas { margin-top: var(--space-6); }
+  /* Primul ecran = meniul (73px) + hero + banda cu clienti (128px), fara nimic din sectiunea neagra de dedesubt; svh = ecranul
+     cu barele browserului vizibile. Continutul sta centrat, spatiul ramas se imparte sus si jos. */
+  .zp-ab2-hero { display: flex; flex-direction: column; min-height: calc(100vh - 201px); min-height: calc(100svh - 201px); }
+  .zp-ab2-hero__stage { flex: 1 0 auto; width: 100%; align-content: center; }
   .zp-ab2-hero__text { font-size: 1.125rem; }
 }
 /* Cardurile care se schimba: toate au inaltimea celui mai inalt (--zp-tile-h, pusa din script), ca pagina sa nu sara.
