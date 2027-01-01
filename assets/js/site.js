@@ -328,8 +328,8 @@
     }, { threshold: 0.35 }).observe(card);
   });
 
-  /* Hero Despre: unde nu incap toate cele sase testimoniale (telefon: trei, tableta: patru), cele de pe ecran se schimba pe
-     rand, la ~3 s: unul se micsoreaza si dispare, iar in locul lui apare altul, ca o notificare. Cardurile ascunse sunt
+  /* Hero Despre: unde nu incap toate cele sase testimoniale (telefon: doua, tableta: patru), cele de pe ecran se schimba pe
+     rand, la 2,5 s: unul se micsoreaza si dispare, iar in locul lui apare altul, ca o notificare. Cardurile ascunse sunt
      coada de asteptare. Toate au inaltimea celui mai inalt, ca pagina sa nu sara. Se opreste cand hero-ul nu e pe ecran
      si nu porneste deloc cu „reduced motion”. (1 ian 2027, cerut de Cristian) */
   document.querySelectorAll('.zp-ab2-hero__stage').forEach(function (stage) {
@@ -376,7 +376,7 @@
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(stage);
     }
-    setTimeout(function () { swap(); setInterval(swap, 3000); }, 3200);
+    setTimeout(function () { swap(); setInterval(swap, 2500); }, 2500);
   });
 
   /* Banda cu testimoniale (Despre): se misca de la dreapta la stanga, ~40px/s, doar prin transform. Cand primul card iese
