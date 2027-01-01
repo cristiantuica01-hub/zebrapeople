@@ -33,6 +33,12 @@ body.zp {
    mai ramane mai lung decat primul. Doar longhand-ul text-wrap-style, ca titlurile tinute intentionat pe un rand (white-space:
    nowrap) sa ramana pe un rand; !important pentru ca unele componente setau „wrap” sau „pretty” pe titluri. */
 h1, h2, h3 { text-wrap-style: balance !important; }
+/* Paginile EN pe telefon (1 ian 2027, cerut de Cristian): titlurile umplu primul rand, iar restul trece pe randul urmator (unul-doua
+   cuvinte e in regula); fara balance, care rupea titlurile scurte la jumatate si lasa gol in dreapta. Pe desktop raman
+   echilibrate, ca in romana (in grilele de carduri, fara balance ramanea cate un cuvant singur pe randul doi). */
+@media (max-width: 699px) { html[lang="en"] :is(h1, h2, h3) { text-wrap-style: auto !important; } }
+/* EN Acasa: „What does Zebra People do?” pe un rand pe telefon (~12.9em la 28px), altfel „do?” ramanea singur pe randul doi */
+@media (max-width: 599px) { html[lang="en"] #proof-title { font-size: min(1.75rem, calc((100vw - 2 * var(--gutter)) / 13.4)); white-space: nowrap; } }
 :where(.zp) :where(p, li) { text-wrap: pretty; }
 :where(.zp) :where(img) { max-width: 100%; display: block; }
 :where(.zp) :where(a) { color: inherit; }
@@ -3809,8 +3815,6 @@ html.zp-tmd-open { overflow: hidden; }
 @media (max-width: 599px) {
   html[lang="en"] .zp-lp-hero__title { font-size: calc((100vw - 2 * var(--gutter)) / 10.7); }
 }
-/* Titlu care umple randul (fara balance): primul rand plin, restul pe urmatorul (EN „Recruitment, a strategic decision.”) */
-.zp-wrap-fill { text-wrap-style: auto !important; }
 @media (min-width: 600px) {
   .zp-lp-br-sm { display: none; }
   .zp-lp-br-lg { display: inline; }
@@ -5002,6 +5006,8 @@ main .zp-co-hero__list.zp-co-hero__list strong { font-weight: inherit; }
   .zp-ab2-founder .zp-ab2-founder__title {
     margin-bottom: var(--space-4); font-size: clamp(19px, 5.5vw, 24px); white-space: nowrap; text-wrap: nowrap;
   }
+  /* EN: „A different perspective on recruitment” e mai lung decat varianta romaneasca; marimea urmeaza latimea (~17.5em), ca sa nu iasa din ecran */
+  html[lang="en"] .zp-ab2-founder .zp-ab2-founder__title { font-size: min(24px, calc((100vw - 2 * var(--gutter)) / 18)); }
   .zp-ab2-founder__sign {
     gap: var(--space-4); margin-top: var(--space-5); padding-top: var(--space-4);
     border-top: 1px solid rgba(255, 255, 255, 0.15);
