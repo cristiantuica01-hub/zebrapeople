@@ -4177,6 +4177,10 @@ html.zp-tmd-open { overflow: hidden; }
   .zp-jobs-hero .zp-sf-hero__content { align-items: center; padding: var(--space-5); text-align: center; }
   .zp-jobs-hero .zp-sf-hero__title { font-size: 1.6875rem; line-height: 1.12; }
   .zp-jobs-hero__count { display: block; margin-top: var(--space-2); font-size: .9375rem; line-height: 1.4; color: var(--color-text-muted); }
+  /* 1 ian 2027 (cerut de Cristian: „mai multă culoare”): cardul de sus antracit, ca CTA-urile, cu textul alb; restul paginii ramane alb */
+  .zp-jobs-hero .zp-sf-hero__panel { background: var(--color-surface-dark); }
+  .zp-jobs-hero .zp-sf-hero__title { color: var(--color-on-dark); }
+  .zp-jobs-hero__count { color: var(--color-on-dark-muted); }
   .zp-jobtable-wrap { padding-top: 0; }
 
   .zp-jobtable tbody tr { padding-right: 1.75rem; }

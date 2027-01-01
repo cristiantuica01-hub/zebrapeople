@@ -43,6 +43,8 @@
 .zp-home .zp-cta-split__title { white-space: normal; text-wrap: balance; }
 /* Copia de telefon a linkului „Despre Zebra People” (1 ian 2027): pe desktop ramane linkul de sub text */
 .zp-about__more--mob { display: none; }
+/* Ruptura de rand din titlul „Recrutarea, o decizie strategică.”: doar pe telefon */
+.zp-br-mob { display: none; }
 /* Runda 16, desktop (cerut de Cristian, 31 dec 2026): la „Recrutarea văzută din perspectiva businessului”, numele,
    functia si LinkedIn stau sub fotografie, in coloana din dreapta, nu sub text, centrate pe latimea fotografiei. LinkedIn ramane langa nume. */
 @media (min-width: 960px) {
@@ -181,7 +183,9 @@
   .zp-about__name { font-size: 1rem; }
   .zp-about__role::before { content: "|"; margin-right: var(--space-2); color: var(--color-border-strong); }
   .zp-about__intro .zp-about__more { display: none; }
-  .zp-about__more--mob { display: block; margin-top: 0; }
+  .zp-about__more--mob { display: block; margin-top: 0; text-align: right; }
+  /* Titlul: „Recrutarea, o decizie” pe primul rand, „strategică.” pe al doilea (ruptura fortata doar pe telefon) */
+  .zp-br-mob { display: inline; }
   /* Telefoanele inguste (sub 375px): spatii si fotografie putin mai mici, ca randul sa incapa */
   @media (max-width: 374px) {
     .zp-about__aside, .zp-about__signature { gap: var(--space-2); }
@@ -289,7 +293,8 @@
   .zp-home-sol .zp-sol-card:active .zp-sol-card__go { background: none; border: 0; color: var(--color-accent); }
   .zp-home-sol .zp-sol-card:hover .zp-sol-card__go svg { transform: translate(2px, -2px); }
   .zp-home-sol .zp-sol-card:has(.zp-sol-card__go:focus-visible) { outline: var(--focus-ring); outline-offset: -2px; border-color: var(--color-accent); }
-  .zp-home-sol .zp-sol-more { margin-top: var(--space-5); text-align: left; }
+  /* 1 ian 2027 (cerut de Cristian): linkul trece in dreapta, aliniat cu „Vezi toate joburile” si „Vezi toate resursele” */
+  .zp-home-sol .zp-sol-more { margin-top: var(--space-5); text-align: right; }
   .zp-home-sol .zp-sol-more .zp-link-arrow { font-size: var(--fs-body); }
   .zp-home .zp-home-proof { border-bottom: 0; }
   .zp-home .zp-home-sol { padding-top: 0; }

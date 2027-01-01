@@ -1,5 +1,10 @@
 {
-  "raw": [],
+  "raw": [
+    [
+      "<h2 class=\"zp-h2\" id=\"despre-title\">Recrutarea, o decizie<br class=\"zp-br-mob\"> strategică.</h2>",
+      "<h2 class=\"zp-h2\" id=\"despre-title\">Recruitment, a strategic decision.</h2>"
+    ]
+  ],
   "t": {
     "Recrutare Sales &amp; Finance în România | Zebra People": "Sales &amp; Finance Recruitment in Romania | Zebra People",
     "Specialistul tău pentru recrutarea rolurilor comerciale și financiare în România.": "Specialist sales and finance recruitment in Romania.",
@@ -209,11 +214,11 @@
     "Înainte de recrutare, am lucrat în corporate banking și consultanță de management, alături de antreprenori și echipe de conducere. Această experiență mi-a format perspectiva asupra recrutării. Înainte de a începe o căutare, vreau să înțeleg cum funcționează compania, ce obiective are și ce contribuție așteaptă de la viitorul angajat.": "Before recruitment, I worked in corporate banking and management consulting, alongside entrepreneurs and leadership teams. That experience shaped how I see recruitment. Before starting a search, I want to understand how the company works, what its goals are and what contribution it expects from the new hire.",
     "Despre Zebra People": "About Zebra People",
     "Ai un rol de ocupat?": "Have a role to fill?",
-    "Recrutarea, o decizie strategică.": "Recruitment, a strategic decision.",
     "Înainte de a intra în recrutare, am lucrat în corporate banking și consultanță de management, alături de antreprenori și echipe de conducere.": "Before moving into recruitment, I worked in corporate banking and management consulting, alongside entrepreneurs and leadership teams.",
     "Experiența din aceste domenii mi-a influențat modul în care abordez recrutarea. Pentru mine, fiecare proiect începe cu înțelegerea companiei, a obiectivelor sale și a rolului pe care viitorul angajat îl va avea în atingerea acestora.": "That experience has shaped the way I approach recruitment. For me, every project starts with understanding the company, its goals and the role the new hire will play in reaching them.",
     "Hai să discutăm despre planurile tale de recrutare.": "Let’s talk about your recruitment plans.",
     "Specialiști în recrutare": "Specialists in",
-    "comercială și financiară": "sales and finance recruitment"
+    "comercială și financiară": "sales and finance recruitment",
+    "Recruitment, a strategic decision.": "Recruitment, a strategic decision."
   }
 }
