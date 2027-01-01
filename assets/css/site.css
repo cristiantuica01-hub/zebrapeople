@@ -3463,6 +3463,9 @@ html.zp-tmd-open { overflow: hidden; }
   .zp-ab2-vals__item:last-child { padding-right: 0; }
   .zp-ab2-vals__item + .zp-ab2-vals__item { margin-top: 0; padding-top: 0; border-top: 0; border-left: 1px solid var(--color-border-neutral); }
 }
+/* 1 ian 2027 (textele noi): randuri de lungimi apropiate, fara un ultim rand scurt in coloana mai lunga. Doar de la 1100px:
+   sub, textele au peste 6 randuri si Chrome nu mai echilibreaza, asa ca ramane text-wrap: pretty. */
+@media (min-width: 1100px) { .zp-ab2-vals__text { text-wrap: balance; } }
 
 /* Homepage, 22 dec 2026: linie verticala discreta intre text si lista cu bife in CTA-ul final, ca pe Despre. Din 28 dec 2026
    si pe Consultanta, prin zp-cta-split--line (care aduce si marimile de text ale homepage-ului). */
