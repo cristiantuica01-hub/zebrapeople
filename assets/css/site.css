@@ -1959,6 +1959,10 @@ a.zp-cmp__name:active { color: var(--color-text); }
   .zp-res-intro { padding-top: var(--space-6); }
   .zp-res-intro__title { font-size: calc((95vw - 1rem) / 12); white-space: nowrap; }
   .zp-res-intro__text { margin-top: var(--space-3); font-size: 1rem; text-wrap: wrap; }
+  /* Pagina principala Resurse: „Resurse pentru recrutare și carieră” are ~15.6em pe un rand (fata de ~12 la angajatori/candidati),
+     deci impartim latimea dintre margini la 15.8: randul umple ecranul cu margini egale stanga-dreapta, fara scroll orizontal. */
+  .zp-res-intro__title--lung { font-size: calc((100vw - 2 * var(--gutter)) / 15.8); }
+  .zp-res-intro__text--mic { font-size: .9375rem; }
 }
 .zp-res-jumps { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); margin-top: var(--space-4); }
 .zp-res-jump { min-height: 44px; }
@@ -3775,6 +3779,13 @@ html.zp-tmd-open { overflow: hidden; }
   font-size: 1.06em; letter-spacing: -0.03em; padding-right: .04em;
 }
 .zp-lp-br-lg { display: none; }
+/* EN (1 ian 2027): doua randuri si pe telefon, „Sales & Finance / recruitment in Romania”; al doilea rand e cel lung,
+   deci marimea se calculeaza dupa el (~10.2em), ca sa nu iasa din ecran. */
+@media (max-width: 599px) {
+  html[lang="en"] .zp-lp-hero__title { font-size: calc((100vw - 2 * var(--gutter)) / 10.7); }
+}
+/* Titlu care umple randul (fara balance): primul rand plin, restul pe urmatorul (EN „Recruitment, a strategic decision.”) */
+.zp-wrap-fill { text-wrap-style: auto !important; }
 @media (min-width: 600px) {
   .zp-lp-br-sm { display: none; }
   .zp-lp-br-lg { display: inline; }

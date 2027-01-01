@@ -2,7 +2,11 @@
   "raw": [
     [
       "<h2 class=\"zp-h2\" id=\"despre-title\">Recrutarea, o decizie<br class=\"zp-br-mob\"> strategică.</h2>",
-      "<h2 class=\"zp-h2\" id=\"despre-title\">Recruitment, a strategic decision.</h2>"
+      "<h2 class=\"zp-h2 zp-wrap-fill\" id=\"despre-title\">Recruitment, a strategic decision.</h2>"
+    ],
+    [
+      "<h1 class=\"zp-lp-hero__title\" id=\"hero-title\">Recrutare Sales&nbsp;&amp; <br class=\"zp-lp-br-sm\">Finance <br class=\"zp-lp-br-lg\">în <em>România</em></h1>",
+      "<h1 class=\"zp-lp-hero__title\" id=\"hero-title\">Sales&nbsp;&amp; Finance <br>recruitment in <em>Romania</em></h1>"
     ]
   ],
   "t": {
@@ -14,7 +18,7 @@
     "Recrutare Sales&nbsp;&amp;": "Sales&nbsp;&amp;",
     "Finance": "Finance",
     "în România": "recruitment in Romania",
-    "Recrutăm oamenii care aduc și gestionează banii companiei tale.": "We recruit the people who win your revenue and manage your finances.",
+    "Recrutăm oamenii care aduc și gestionează banii companiei tale.": "We recruit the people who drive your revenue and run your finances.",
     "Găsește un job": "Find a job",
     "Derulează": "Scroll",
     "Joburi active": "Current vacancies",
@@ -217,7 +221,7 @@
     "Înainte de a intra în recrutare, am lucrat în corporate banking și consultanță de management, alături de antreprenori și echipe de conducere.": "Before moving into recruitment, I worked in corporate banking and management consulting, alongside entrepreneurs and leadership teams.",
     "Experiența din aceste domenii mi-a influențat modul în care abordez recrutarea. Pentru mine, fiecare proiect începe cu înțelegerea companiei, a obiectivelor sale și a rolului pe care viitorul angajat îl va avea în atingerea acestora.": "That experience has shaped the way I approach recruitment. For me, every project starts with understanding the company, its goals and the role the new hire will play in reaching them.",
     "Hai să discutăm despre planurile tale de recrutare.": "Let’s talk about your recruitment plans.",
-    "Specialiști în recrutare": "Specialists in",
+    "Specialiști în recrutare": "Your specialist in",
     "comercială și financiară": "sales and finance recruitment",
     "Recruitment, a strategic decision.": "Recruitment, a strategic decision."
   }
