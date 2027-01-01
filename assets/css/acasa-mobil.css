@@ -25,7 +25,6 @@
 /* Runda 14: „Vezi toate joburile” are acelasi stil ca „Vezi toate soluțiile” (aceeasi clasa .zp-link-arrow in HTML) */
 .zp-sol-more .zp-link-arrow, .zp-jobstrip--home .zp-jobstrip__foot .zp-link-arrow { font-family: var(--font-display); font-weight: var(--fw-bold); }
 /* CTA: titlul scurt apare doar pe mobil */
-.zp-cta-title--short { display: none; }
 /* Runda 9: la fel, titlurile scurte de la Specializari si Solutii (ca sa incapa pe 2 randuri la 28px) */
 .zp-m-short { display: none; }
 /* Runda 12, toate latimile: titlul de la Solutii (era 52px, extra-bold, mai strans) la fel ca celelalte titluri de
@@ -39,6 +38,11 @@
 .zp-sol-card__label { display: none; }
 /* Bulinele caruselului Resurse: doar pe mobil */
 .zp-res-dots { display: none; }
+/* CTA final, toate latimile (1 ian 2027): titlul nou „Hai să discutăm…” e lung; trece pe randuri echilibrate in coloana lui,
+   in loc de un singur rand fortat (white-space: nowrap din site.css) care iesea peste linia verticala */
+.zp-home .zp-cta-split__title { white-space: normal; text-wrap: balance; }
+/* Copia de telefon a linkului „Despre Zebra People” (1 ian 2027): pe desktop ramane linkul de sub text */
+.zp-about__more--mob { display: none; }
 /* Runda 16, desktop (cerut de Cristian, 31 dec 2026): la „Recrutarea văzută din perspectiva businessului”, numele,
    functia si LinkedIn stau sub fotografie, in coloana din dreapta, nu sub text, centrate pe latimea fotografiei. LinkedIn ramane langa nume. */
 @media (min-width: 960px) {
@@ -168,6 +172,27 @@
   }
   /* Runda 9: iconita LinkedIn imediat langa nume, nu impinsa in capatul randului */
   .zp-about__signature { flex: none; justify-content: flex-start; gap: var(--space-4); }
+  /* 1 ian 2027 (cerut de Cristian): sub text, un singur rand centrat: fotografia, „Cristian Tuica | Talent Partner”,
+     apoi LinkedIn. Linkul „Despre Zebra People” coboara la finalul sectiunii, aliniat la stanga (ca „Compară serviciile…”). */
+  .zp-about__aside { justify-content: center; gap: var(--space-3); }
+  .zp-about__photo { width: 44px; height: 44px; }
+  .zp-about__signature { gap: var(--space-3); }
+  .zp-about__signature > div { display: flex; align-items: baseline; gap: var(--space-2); white-space: nowrap; }
+  .zp-about__name { font-size: 1rem; }
+  .zp-about__role::before { content: "|"; margin-right: var(--space-2); color: var(--color-border-strong); }
+  .zp-about__intro .zp-about__more { display: none; }
+  .zp-about__more--mob { display: block; margin-top: 0; }
+  /* Telefoanele inguste (sub 375px): spatii si fotografie putin mai mici, ca randul sa incapa */
+  @media (max-width: 374px) {
+    .zp-about__aside, .zp-about__signature { gap: var(--space-2); }
+    .zp-about__photo { width: 40px; height: 40px; }
+    .zp-about__signature > div { gap: 6px; }
+    .zp-about__role::before { margin-right: 6px; }
+    .zp-about__name { font-size: .9375rem; }
+    .zp-about__role { font-size: .8125rem; }
+    .zp-about__signature .zp-icon-btn { width: 36px; height: 36px; }
+  }
+  @media (max-width: 339px) { .zp-about__photo { width: 36px; height: 36px; } }
 
   /* ---- Runda 2: Resurse: fara subtitlu pe mobil, ramane doar titlul ---- */
   .zp-home #resurse .zp-res-entries__sub { display: none; }
@@ -212,9 +237,8 @@
   /* ---- 8. CTA final: titlu, text, bife, apoi butonul; totul aliniat la stanga ---- */
   .zp-cta-split { gap: 0; }
   .zp-cta-split__main { display: contents; }
-  .zp-cta-split__title { order: 1; white-space: nowrap; }
-  .zp-cta-title--full { display: none; }
-  .zp-cta-title--short { display: inline; }
+  /* Titlul nou (1 ian 2027) e mai lung: pe mai multe randuri, echilibrate, fara un cuvant singur la final */
+  .zp-cta-split__title { order: 1; white-space: normal; text-wrap: balance; }
   .zp-cta-split__text { order: 2; }
   .zp-cta-split__list { order: 3; margin-top: var(--space-6); }
   .zp-cta-split__btn { order: 4; width: auto; margin-top: var(--space-6); }
