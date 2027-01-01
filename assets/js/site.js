@@ -328,6 +328,57 @@
     }, { threshold: 0.35 }).observe(card);
   });
 
+  /* Hero Despre: unde nu incap toate cele sase testimoniale (telefon: trei, tableta: patru), cele de pe ecran se schimba pe
+     rand, la ~3 s: unul se micsoreaza si dispare, iar in locul lui apare altul, ca o notificare. Cardurile ascunse sunt
+     coada de asteptare. Toate au inaltimea celui mai inalt, ca pagina sa nu sara. Se opreste cand hero-ul nu e pe ecran
+     si nu porneste deloc cu „reduced motion”. (1 ian 2027, cerut de Cristian) */
+  document.querySelectorAll('.zp-ab2-hero__stage').forEach(function (stage) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var tiles = Array.prototype.slice.call(stage.querySelectorAll('.zp-ab2-hero__tile'));
+    if (tiles.length < 2) return;
+    var shown = function (t) { return getComputedStyle(t).display !== 'none'; };
+    var slotI = 0, spareI = 0, visible = true, busy = false;
+    function fit() {
+      var slots = tiles.filter(shown);
+      var rotating = slots.length > 0 && slots.length < tiles.length;
+      stage.classList.toggle('is-rotating', rotating);
+      stage.style.removeProperty('--zp-tile-h');
+      if (!rotating) return;
+      // Inaltimea celui mai inalt card, masurata cu o copie a fiecaruia pusa pe rand in primul loc vizibil
+      var slot = slots[0], own = slot.firstElementChild, max = 0;
+      own.style.display = 'none';
+      tiles.forEach(function (t) {
+        var c = t.firstElementChild.cloneNode(true);
+        c.style.display = ''; c.style.animation = 'none';
+        slot.appendChild(c); max = Math.max(max, c.offsetHeight); slot.removeChild(c);
+      });
+      own.style.display = '';
+      stage.style.setProperty('--zp-tile-h', max + 'px');
+    }
+    function swap() {
+      if (busy || !visible || document.hidden) return;
+      var slots = tiles.filter(shown), spares = tiles.filter(function (t) { return !shown(t); });
+      if (!slots.length || !spares.length) return;
+      var slot = slots[slotI++ % slots.length], from = spares[spareI++ % spares.length];
+      busy = true;
+      slot.classList.add('is-out');
+      setTimeout(function () {
+        var a = slot.firstElementChild, b = from.firstElementChild;
+        slot.appendChild(b); from.appendChild(a);
+        slot.classList.remove('is-out');
+        busy = false;
+      }, 280);
+    }
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    var rt;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fit, 150); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(stage);
+    }
+    setTimeout(function () { swap(); setInterval(swap, 3000); }, 3200);
+  });
+
   /* Banda cu testimoniale (Despre): se misca de la dreapta la stanga, ~40px/s, doar prin transform. Cand primul card iese
      complet din ecran, e mutat la capat, deci banda nu se termina si nu are copii duplicate. Se opreste cu mouse-ul pe ea,
      cu focus in ea, cat timp un testimonial e deschis in prim-plan si cand nu e pe ecran. Click pe un card (sau pe
@@ -370,93 +421,78 @@
     }
 
     if (reduce || !window.requestAnimationFrame) return;
-    var offset = 0, last = 0, hover = false, focus = false, visible = true, SPEED = 40;
-    /* Pe telefon (sub 768px, 31 dec 2026): banda e un rand derulabil nativ (scroll orizontal cu scroll-snap). Se misca
-       singura ~55px/s prin scrollLeft (snap oprit cat se misca: clasa is-auto); cand e atinsa sau derulata se opreste,
-       poate fi glisata cu degetul si porneste din nou dupa 3 s fara atingere. Cardurile se rotesc la capete, deci bucla
-       nu se termina. Desktopul ramane pe varianta cu transform de mai jos. */
-    var mq = window.matchMedia('(max-width: 767px)');
-    var mobile = mq.matches, pos = 0, touching = false, lastUser = -Infinity, IDLE = 3000, MSPEED = 55;
-    function itemW() { var f = track.firstElementChild; return f.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0); }
-    // Tine pozitia intre primul si al treilea card, ca sa existe mereu carduri in ambele parti
-    // Intoarce false daca banda nu poate fi derulata din script (atunci se trece pe varianta cu transform). Buclele au o
-    // limita: fara ea, un browser care ignora scrollLeft ar bloca pagina (ecran negru pe iPhone, 31 dec).
-    var noScroll = false;
-    function balance() {
-      var w = itemW(); if (!w) return true;
-      var guard = track.children.length, before;
-      while (box.scrollLeft > 3 * w && guard-- > 0) {
-        before = box.scrollLeft;
-        track.appendChild(track.firstElementChild); box.scrollLeft = before - w;
-        if (box.scrollLeft >= before) { track.insertBefore(track.lastElementChild, track.firstElementChild); return false; }
-        pos -= w;
-      }
-      while (box.scrollLeft < w - 1 && guard-- > 0) {
-        before = box.scrollLeft;
-        track.insertBefore(track.lastElementChild, track.firstElementChild); box.scrollLeft = before + w;
-        if (box.scrollLeft <= before) { track.appendChild(track.firstElementChild); return false; }
-        pos += w;
-      }
-      return true;
+    /* Banda se misca singura spre stanga, doar prin transform, pe toate ecranele. Se poate trage cu degetul sau cu mouse-ul
+       in ambele directii si se poate derula cu trackpad-ul pe orizontala (1 ian 2027, cerut de Cristian: cine nu are rabdare
+       sa o astepte o da singur mai departe). Dupa tragere are putina inertie, apoi porneste din nou dupa 3 s fara atingere.
+       Cardurile se rotesc la ambele capete, deci banda nu se termina. Tragerea pe verticala ramane derularea paginii. */
+    var offset = 0, last = 0, hover = false, focus = false, visible = true;
+    var SPEED = 40, IDLE = 3000, lastUser = -Infinity, vel = 0, drag = null, moved = false;
+    box.classList.add('is-running');
+    function outer(el) { return el.getBoundingClientRect().width + (parseFloat(getComputedStyle(el).marginRight) || 0); }
+    function paint() {
+      var guard = track.children.length, el;
+      while (guard-- > 0 && -offset >= outer(track.firstElementChild)) { el = track.firstElementChild; offset += outer(el); track.appendChild(el); }
+      while (guard-- > 0 && offset > 0) { el = track.lastElementChild; offset -= outer(el); track.insertBefore(el, track.firstElementChild); }
+      track.style.transform = 'translate3d(' + offset.toFixed(2) + 'px,0,0)';
     }
-    function setMode() {
-      mobile = mq.matches && !noScroll;
-      offset = 0; track.style.transform = '';
-      box.classList.toggle('is-running', !mobile);
-      box.classList.toggle('is-auto', mobile);
-      if (mobile) {
-        box.scrollLeft = 0;
-        if (!balance()) { noScroll = true; setMode(); return; }
-        pos = box.scrollLeft;
+    box.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, t: performance.now(), axis: null };
+      moved = false; vel = 0; lastUser = performance.now();
+    });
+    box.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!drag.axis) {
+        var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        drag.axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+        if (drag.axis === 'x') {
+          moved = true; box.classList.add('is-dragging');
+          try { box.setPointerCapture(e.pointerId); } catch (err) {}
+        }
       }
+      if (drag.axis !== 'x') return;
+      var now = performance.now(), step = e.clientX - drag.lx, dt = Math.max(now - drag.t, 1);
+      vel = 0.7 * (step / dt) + 0.3 * vel;
+      drag.lx = e.clientX; drag.t = now;
+      offset += step; lastUser = now; paint();
+    });
+    function endDrag(e) {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      // Fara miscare in ultimele 80 ms (degetul a stat pe loc inainte sa se ridice): fara inertie
+      if (drag.axis !== 'x' || performance.now() - drag.t > 80) vel = 0;
+      drag = null; lastUser = performance.now(); box.classList.remove('is-dragging');
     }
-    function userActive() { return touching || (performance.now() - lastUser < IDLE); }
-    function markUser() {
-      lastUser = performance.now();
-      if (box.classList.contains('is-auto')) box.classList.remove('is-auto');
-    }
-    setMode();
-    if (mq.addEventListener) mq.addEventListener('change', setMode); else if (mq.addListener) mq.addListener(setMode);
-    box.addEventListener('touchstart', function () { touching = true; markUser(); }, { passive: true });
-    box.addEventListener('touchend', function () { touching = false; markUser(); }, { passive: true });
-    box.addEventListener('touchcancel', function () { touching = false; markUser(); }, { passive: true });
-    box.addEventListener('wheel', function () { if (mobile) markUser(); }, { passive: true });
-    var lastScroll = 0;
-    box.addEventListener('scroll', function () {
-      if (!mobile) return;
-      // Derulare facuta de utilizator (sau snap-ul de dupa ea), nu de animatie: pozitia s-a departat de cea setata de script
-      if (Math.abs(box.scrollLeft - pos) > 2) { pos = box.scrollLeft; lastScroll = performance.now(); markUser(); }
-    }, { passive: true });
+    box.addEventListener('pointerup', endDrag);
+    box.addEventListener('pointercancel', endDrag);
+    // Dupa o tragere, click-ul de la final nu deschide testimonialul
+    box.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    box.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    box.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault(); vel = 0; offset -= e.deltaX; lastUser = performance.now(); paint();
+    }, { passive: false });
     function anyOpen() { return modal || !!track.querySelector('.zp-tm__more[open]'); }
     function frame(t) {
-      var dt = last ? Math.min(t - last, 64) / 1000 : 0;
+      var dt = last ? Math.min(t - last, 64) : 0;
       last = t;
-      if (mobile) {
-        if (visible && !anyOpen() && !userActive()) {
-          if (!box.classList.contains('is-auto')) { box.classList.add('is-auto'); balance(); pos = box.scrollLeft; }
-          pos += MSPEED * dt;
-          box.scrollLeft = pos;
-          if (!balance()) { noScroll = true; setMode(); }
-        } else if (!touching && performance.now() - lastScroll > 250) {
-          // Oprita, dupa ce degetul s-a ridicat si snap-ul s-a asezat: cardurile se rotesc, ca glisarea sa nu dea de capat
-          balance(); pos = box.scrollLeft;
+      if (!drag) {
+        if (Math.abs(vel) > 0.03) {
+          offset += vel * dt; vel *= Math.pow(0.94, dt / 16); lastUser = performance.now(); paint();
+        } else if (!hover && !focus && visible && !anyOpen() && performance.now() - lastUser > IDLE) {
+          vel = 0; offset -= SPEED * dt / 1000; paint();
         }
-      } else if (!hover && !focus && visible && !anyOpen()) {
-        offset -= SPEED * dt;
-        var first = track.firstElementChild;
-        var w = first.getBoundingClientRect().width + parseFloat(getComputedStyle(first).marginRight);
-        if (-offset >= w) { track.appendChild(first); offset += w; }
-        track.style.transform = 'translate3d(' + offset.toFixed(2) + 'px,0,0)';
       }
       requestAnimationFrame(frame);
     }
-    box.addEventListener('mouseenter', function () { hover = true; });
-    box.addEventListener('mouseleave', function () { hover = false; });
+    box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+    box.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hover = false; });
     box.addEventListener('focusin', function () { focus = true; });
     box.addEventListener('focusout', function (e) { focus = box.contains(e.relatedTarget); });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(box);
     }
+    paint();
     requestAnimationFrame(frame);
   });
 

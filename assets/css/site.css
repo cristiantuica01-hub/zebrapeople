@@ -2969,6 +2969,10 @@ body.zp-type main .zp-co-other span { font-size: 1rem; }
 .zp-tm__title { margin-bottom: var(--space-7); text-align: center; }
 .zp-tm { overflow-x: auto; scrollbar-width: thin; padding-bottom: var(--space-2); }
 .zp-tm.is-running { overflow: hidden; padding-bottom: 0; }
+/* Banda se trage cu degetul sau cu mouse-ul (1 ian 2027); pe verticala degetul deruleaza pagina */
+.zp-tm.is-running { touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
+.zp-tm.is-running img { -webkit-user-drag: none; }
+.zp-tm.is-dragging, .zp-tm.is-dragging .zp-tm__card, .zp-tm.is-dragging .zp-tm__toggle { cursor: grabbing; }
 .zp-tm__track { display: flex; align-items: flex-start; gap: var(--space-5); width: max-content; margin: 0; padding: 0 var(--gutter); list-style: none; will-change: transform; }
 .zp-tm.is-running .zp-tm__track { padding: 0; }
 .zp-tm__item { flex: none; width: 380px; }
@@ -3124,14 +3128,31 @@ html.zp-tmd-open { overflow: hidden; }
   .zp-ab2-hero__tile--r3 { grid-area: b2; justify-self: start; margin-top: var(--space-5); }
   .zp-ab2-hero__tile--l2, .zp-ab2-hero__tile--r2 { display: none; }
 }
+/* Telefon (1 ian 2027, cerut de Cristian): trei carduri mai mici, in zigzag sub butoane (stanga, dreapta, stanga).
+   Celelalte trei asteapta ascunse; JavaScript-ul le schimba pe rand, ca notificarile (vezi mai jos). */
 @media (max-width: 599px) {
-  .zp-ab2-hero__stage { grid-template-columns: 1fr; grid-template-areas: "c" "b1" "b2"; row-gap: var(--space-4); padding-block: var(--space-8) var(--space-7); }
-  .zp-ab2-hero__content { margin-bottom: var(--space-4); }
+  .zp-ab2-hero__stage { grid-template-columns: 1fr; grid-template-areas: "c" "b1" "b2" "b3"; row-gap: var(--space-3); padding-block: var(--space-8) var(--space-7); }
+  .zp-ab2-hero__content { margin-bottom: var(--space-5); }
   .zp-ab2-hero__tile--l1, .zp-ab2-hero__tile--r1 { display: none; }
-  .zp-ab2-hero__tile { width: 88%; max-width: 340px; }
-  .zp-ab2-hero__tile--l3 { justify-self: start; }
-  .zp-ab2-hero__tile--r3 { justify-self: end; margin-top: 0; }
+  .zp-ab2-hero__tile { width: 80%; max-width: 300px; }
+  .zp-ab2-hero__tile--l3 { grid-area: b1; justify-self: start; }
+  .zp-ab2-hero__tile--r3 { grid-area: b2; justify-self: end; margin-top: 0; }
+  .zp-ab2-hero__tile--l2 { display: block; grid-area: b3; justify-self: start; }
+  .zp-ab2-hero__card { gap: 10px; padding: 12px 14px; border-radius: 14px; }
+  .zp-ab2-hero__avatar { width: 32px; height: 32px; }
+  .zp-ab2-hero__quote { font-size: 0.8125rem; line-height: 1.38; }
+  .zp-ab2-hero__name { margin-top: 6px; font-size: 0.6875rem; }
+  .zp-ab2-hero__role { font-size: 0.6875rem; }
   .zp-ab2-hero__text { font-size: 1.125rem; }
+}
+/* Cardurile care se schimba: toate au inaltimea celui mai inalt (--zp-tile-h, pusa din script), ca pagina sa nu sara.
+   Iesirea: se micsoreaza si dispar; intrarea: „pop” cu arc (doar opacity si transform). */
+.zp-ab2-hero__stage.is-rotating .zp-ab2-hero__card { min-height: var(--zp-tile-h, 0); align-items: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .zp-ab2-hero__stage.is-rotating .zp-ab2-hero__tile { transition: opacity 350ms ease-out, transform 650ms var(--ease-spring); }
+  .zp-ab2-hero__stage.is-rotating .zp-ab2-hero__tile.is-out {
+    opacity: 0; transform: translateY(10px) scale(.86); transition-duration: 260ms; transition-timing-function: ease-in;
+  }
 }
 
 /* ---- 2. Fondatorul: text 60% / fotografie 40%; baza fotografiei aliniata cu semnatura ---- */
@@ -4944,15 +4965,15 @@ main .zp-co-hero__list.zp-co-hero__list strong { font-weight: inherit; }
   .zp-mob-ctasplit .zp-cta-split__list { order: 3; margin-top: var(--space-6); }
   .zp-mob-ctasplit .zp-cta-split__btn { order: 4; width: auto; margin-top: var(--space-6); }
 
-  /* „Ce spun clienții noștri”: carduri mai mici (citatul scurt, numele, compania; rolul ramane in testimonialul deschis),
-     rand derulabil cu degetul, cu snap pe fiecare card. Cat banda se misca singura (is-auto), snap-ul e oprit. */
+  /* „Ce spun clienții noștri”: carduri mai mici (citatul scurt, numele, compania; rolul ramane in testimonialul deschis).
+     Cu JavaScript, banda se misca singura si se trage cu degetul (is-running); fara JavaScript, rand derulabil cu snap. */
   .zp-tm {
     overflow-x: auto; overflow-y: hidden; padding-bottom: 0;
     scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
     overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch;
   }
   .zp-tm::-webkit-scrollbar { display: none; }
-  .zp-tm.is-auto { scroll-snap-type: none; }
+  .zp-tm.is-running .zp-tm__item { margin-right: var(--space-4); }
   .zp-tm__track { align-items: stretch; gap: var(--space-4); padding: 0 var(--gutter); }
   .zp-tm__item { display: flex; width: 264px; scroll-snap-align: start; }
   .zp-tm__card { width: 100%; padding: var(--space-5); border-radius: 20px; }
